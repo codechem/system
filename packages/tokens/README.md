@@ -85,7 +85,7 @@ The fonts other than Kumbh Sans are not bundled; load the one you pick yourself,
 
 ## Deprecated names
 
-Tokens renamed in Figma keep their old name for one release as an alias of the new one, for example `--cc-accent-light` → `--cc-accent-highest-contrast` and `--cc-typeface-typeface` → `--cc-typeface-font-family`. Each alias is marked `Deprecated` in `dist/tokens.css`. Move to the new names; the aliases go in the next breaking release.
+Tokens renamed in Figma keep their old name for one release as an alias of the new one, for example `--cc-accent-dark` → `--cc-accent-low-contrast` and `--cc-typeface-typeface` → `--cc-typeface-font-family`. Each alias is marked `Deprecated` in `dist/tokens.css`. Move to the new names; the aliases go in the next breaking release.
 
 ## Links
 

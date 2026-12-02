@@ -1,8 +1,9 @@
 {
   "Accent": {
     "light": {
-      "$value": "{Accent.highest contrast}",
-      "$description": "Deprecated: use --cc-accent-highest-contrast. Removed in the next breaking release."
+      "$type": "color",
+      "$value": "#4ad99b",
+      "$description": "Deprecated: fixed at its old value. Components move to accent-low-contrast (fills), accent-high-contrast (text and icons) or accent-highest-contrast (link underline). Removed in the next breaking release."
     },
     "dark": {
       "$value": "{Accent.low contrast}",
