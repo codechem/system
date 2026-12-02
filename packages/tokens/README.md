@@ -26,7 +26,7 @@ Then use the tokens in your CSS:
   color: var(--cc-text-high-emphasis);
   padding: var(--cc-padding-padding-3);
   border-radius: var(--cc-radius);
-  font-family: var(--cc-typeface-typeface);
+  font-family: var(--cc-typeface-font-family);
 }
 ```
 
@@ -53,15 +53,39 @@ Because of the layer, any unlayered CSS of yours overrides these values without 
 | Surface and background | `--cc-background`, `--cc-surface-surface-0` … `--cc-surface-surface-2` |
 | Text | `--cc-text-high-emphasis`, `--cc-text-medium-emphasis`, `--cc-text-disabled` |
 | Border and divider | `--cc-border-medium-contrast`, `--cc-border-focus`, `--cc-divider-low-contrast` |
-| Accent | `--cc-accent-main`, `--cc-accent-light`, `--cc-accent-contrast` |
-| Alert and status | `--cc-alert-error-main`, `--cc-status-blue-light` |
+| Accent | `--cc-accent-main`, `--cc-accent-highest-contrast`, `--cc-accent-contrast` |
+| Alert and status | `--cc-alert-error-main`, `--cc-status-blue-high-contrast` |
 | Palette | `--cc-palette-gray-800`, `--cc-palette-green-600` |
 | Typography | `--cc-text-size-body-md`, `--cc-line-height-body-md`, `--cc-font-weight-semi-bold` |
 | Spacing | `--cc-padding-padding-3`, `--cc-gap-gap-2`, `--cc-margin-margin-1` (on an 8px unit) |
-| Radius | `--cc-radius`, `--cc-round` |
+| Radius | `--cc-radius`, `--cc-radius-sm`, `--cc-radius-lg`, `--cc-round` |
+| Brand | `--cc-brand-main`, `--cc-brand-light` (what the accent colours point at) |
 | Icon sizes | `--cc-icon-sm`, `--cc-icon-md` |
 
 Prefer the semantic tokens (surface, text, border, accent, …) over the palette. The full list is in `dist/tokens.css`.
+
+## Modes
+
+Some Figma collections have more than one mode. The default mode of each is what `:root` defines, so a page with no attributes looks the same as before. To switch a mode, set its attribute on `<html>`:
+
+```html
+<html data-cc-theme="light" data-cc-brand="blue" data-cc-radius="sharp" data-cc-font="inter">
+```
+
+| Attribute | Figma collection | Default (no attribute) | Other values |
+|---|---|---|---|
+| `data-cc-theme` | Color Tokens | Dark | `light` |
+| `data-cc-brand` | Theme Colors | Green | `blue`, `gray`, `red`, `teal` |
+| `data-cc-radius` | Radius Style | Soft | `sharp`, `round` |
+| `data-cc-font` | Typography Style | Kumbh Sans | `geist`, `ibm-plex-sans`, `inter`, `manrope`, `outfit`, `quicksand` |
+
+Values are the Figma mode names in kebab-case. Only collections with more than one mode have an attribute. Set them on `<html>`, not on an inner element: tokens such as `--cc-accent-main` point at others (`--cc-brand-main`) and are resolved where `:root` declares them, so a mode set lower in the page does not reach them.
+
+The fonts other than Kumbh Sans are not bundled; load the one you pick yourself, for example from Google Fonts.
+
+## Deprecated names
+
+Tokens renamed in Figma keep their old name for one release as an alias of the new one, for example `--cc-accent-light` → `--cc-accent-highest-contrast` and `--cc-typeface-typeface` → `--cc-typeface-font-family`. Each alias is marked `Deprecated` in `dist/tokens.css`. Move to the new names; the aliases go in the next breaking release.
 
 ## Links
 

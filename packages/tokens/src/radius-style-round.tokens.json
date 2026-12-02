@@ -1,0 +1,49 @@
+{
+  "radius-sm": {
+    "$type": "number",
+    "$value": 999,
+    "$extensions": {
+      "com.figma.variableId": "VariableID:5068:9576",
+      "com.figma.scopes": [
+        "ALL_SCOPES"
+      ]
+    }
+  },
+  "radius-lg": {
+    "$type": "number",
+    "$value": 20,
+    "$extensions": {
+      "com.figma.variableId": "VariableID:5069:12980",
+      "com.figma.scopes": [
+        "ALL_SCOPES"
+      ],
+      "com.figma.aliasData": {
+        "targetVariableId": "VariableID:f67aba46484fbe41eb416bd8e30a42c7d55f2ae3/-1:-1",
+        "targetVariableName": "Unit/2,5x",
+        "targetVariableSetId": "VariableCollectionId:4520893acb61e414132e48705e86766a27a6875d/-1:-1",
+        "targetVariableSetName": "Primitives"
+      }
+    }
+  },
+  "Badge": {
+    "BadgeRadius": {
+      "$type": "number",
+      "$value": 2,
+      "$extensions": {
+        "com.figma.variableId": "VariableID:6136:24979",
+        "com.figma.scopes": [
+          "ALL_SCOPES"
+        ],
+        "com.figma.aliasData": {
+          "targetVariableId": "VariableID:5f80d11aaef50b9a0b9d500bc0c162b6704375b7/-1:-1",
+          "targetVariableName": "Unit/0,25x",
+          "targetVariableSetId": "VariableCollectionId:4520893acb61e414132e48705e86766a27a6875d/-1:-1",
+          "targetVariableSetName": "Primitives"
+        }
+      }
+    }
+  },
+  "$extensions": {
+    "com.figma.modeName": "Round"
+  }
+}

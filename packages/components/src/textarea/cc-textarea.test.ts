@@ -16,6 +16,15 @@ async function render(markup: string) {
 const part = (el: CcTextarea, selector: string) => el.shadowRoot!.querySelector(selector) as HTMLElement;
 const field = (el: CcTextarea) => part(el, 'textarea') as HTMLTextAreaElement;
 
+const tokenRadius = (token: string) => {
+  const probe = document.createElement('div');
+  probe.style.borderRadius = `var(${token})`;
+  document.body.append(probe);
+  const radius = getComputedStyle(probe).borderTopLeftRadius;
+  probe.remove();
+  return radius;
+};
+
 const tokenColor = (token: string) => {
   const probe = document.createElement('div');
   probe.style.color = `var(${token})`;
@@ -81,7 +90,7 @@ describe('cc-textarea', () => {
     expect(rect('.field').top - rect('.label').bottom).toBe(8);
     expect(rect('.supporting').height).toBe(16);
     const style = getComputedStyle(part(el, '.field'));
-    expect([style.paddingTop, style.paddingRight, style.borderTopLeftRadius]).toEqual(['8px', '12px', '4px']);
+    expect([style.paddingTop, style.paddingRight, style.borderTopLeftRadius]).toEqual(['8px', '12px', tokenRadius('--cc-radius')]);
     expect(style.backgroundColor).toBe(tokenColor('--cc-surface-surface-2'));
     const iconRect = rect('.info');
     expect([iconRect.width, iconRect.height]).toEqual([16, 16]);

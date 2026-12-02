@@ -16,6 +16,15 @@ async function render(markup: string) {
 const part = (el: CcListItem, selector: string) => el.shadowRoot!.querySelector(selector) as HTMLElement;
 const checkbox = (el: CcListItem) => part(el, 'cc-checkbox') as HTMLElement & { checked: boolean };
 
+const tokenRadius = (token: string) => {
+  const probe = document.createElement('div');
+  probe.style.borderRadius = `var(${token})`;
+  document.body.append(probe);
+  const radius = getComputedStyle(probe).borderTopLeftRadius;
+  probe.remove();
+  return radius;
+};
+
 const tokenColor = (token: string) => {
   const probe = document.createElement('div');
   probe.style.color = `var(${token})`;
@@ -73,7 +82,7 @@ describe('cc-list-item', () => {
       `${padding}px`,
       '4px',
       `${paddingLeft}px`,
-      '4px',
+      tokenRadius('--cc-radius'),
     ]);
     expect(part(el, '.content').getBoundingClientRect().height).toBe(28);
   });

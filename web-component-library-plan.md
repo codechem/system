@@ -196,6 +196,19 @@ Tasks:
 
 **Exit criterion:** importing `@codechem/tokens/tokens.css` in a plain HTML page gives working variables, and switching `data-theme` swaps the theme.
 
+**Decision (2026-12-02): modes, as built.** This replaces item 3's `themes/dark.css` and `data-theme`. It is the library's first mode mechanism; see the [tokens sync write-up](docs/superpowers/2026-12-02-tokens-sync.md).
+
+- The default mode of every Figma collection is built into `:root` in `tokens.css`, so a page with no attributes renders as before. The defaults are Dark, the Green brand, Soft radius and Kumbh Sans.
+- Every other mode is an override block in the same `tokens.css`, under `:root[data-cc-<collection>='<mode>']`. The value is the Figma mode name in kebab-case. Only collections with more than one mode get an attribute, one per collection:
+  - `data-cc-theme` (Color Tokens: `light`)
+  - `data-cc-brand` (Theme Colors: `blue`, `gray`, `red`, `teal`)
+  - `data-cc-radius` (Radius Style: `sharp`, `round`)
+  - `data-cc-font` (Typography Style: `geist`, `ibm-plex-sans`, `inter`, `manrope`, `outfit`, `quicksand`)
+- The attributes go on `<html>`. Semantic tokens point at other tokens and are resolved where `:root` declares them, so a mode set on an inner element does not reach them.
+- The Typography collection's Mobile mode is still not built, as before.
+- Documented in `packages/tokens/README.md` (Modes). The site's theming lab shows them after the first tokens release that contains them, because the site pins published versions.
+- Tokens renamed in Figma keep their old name for one release, as deprecated aliases in `packages/tokens/aliases/deprecated.tokens.json`.
+
 ### Phase 3 — Foundations and icons
 
 **Goal:** everything that isn't a component.
@@ -443,7 +456,7 @@ A component is finished when:
 1. Which frameworks and versions will consume the library?
 2. Public npm or private registry?
 3. Which Figma plan does the team have (affects REST Variables API and Code Connect access)?
-4. Are multiple themes or brands needed beyond light/dark?
+4. Are multiple themes or brands needed beyond light/dark? **Answered (2026-12-02):** yes. Figma has Light/Dark, five brands, three radius styles and seven fonts, built as `data-cc-*` modes (Phase 2 decision).
 5. Is server-side rendering required anywhere?
 6. What is "Presentation" in the Figma inventory?
 7. Does the Calendar need range selection or only single dates?
