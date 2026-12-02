@@ -102,3 +102,13 @@ The first build cycled none → ascending → descending → ascending, so a cli
 - `SortableTable` story restores the original row order when a column returns to unsorted.
 - Tests: the cycle test now expects `ascending, descending, none, ascending`; a new test checks the arrow disappears and `aria-sort` is cleared on the return to unsorted.
 - Verification: `tsc` passes; 24 files, 544 tests pass (30 for `cc-table-header`).
+
+## Follow-up: Storybook docs page and guides (2026-12-02)
+
+- `apps/storybook/src/docs/component-guides.ts`: added the `cc-table-header` guide (summary, usage, accessibility, a live three-column `<table>` example, a `change` handler that keeps one sorted column, related links, a `sort` note). This fills the Usage, Accessibility and import sections of the Docs page.
+- `apps/storybook/tests/documentation.test.mjs`: the component docs count is now 22.
+- `GettingStarted.mdx`: Table header added to the "Browse or filter a collection" row. `FormsAndEvents.mdx`: a `change` / `element.sort` row in the events table, and table headers added to the list of components that don't submit state.
+- Not changed: the docs page's live event inspector reads `checked`, `page`, `value` or `selected`, so it shows `cc-table-header → change` without the sort value.
+- The website (`apps/site`) is not updated: it uses the published packages, so it needs a components release first.
+- Verification: `npm run build`, `npm run build-storybook` and `npm run test:docs -w @codechem/storybook` (12/12) pass.
+- Fix: the focus ring was clipped in the docs live example. The docs stylesheet turns every `.sbdocs-content table` into a scrolling block (`display: block; overflow-x: auto`) for Markdown tables, which cut off the outline. `docs.css` now gives tables inside `.cc-example-controls` normal `display: table`, as `.cc-table-scroll` tables already have; the example container still scrolls horizontally. Checked in Chrome; `test:docs` 12/12 pass.
