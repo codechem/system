@@ -111,6 +111,10 @@
       "types": "./dist/avatar/cc-avatar.d.ts",
       "default": "./dist/avatar/cc-avatar.js"
     },
+    "./table-header.js": {
+      "types": "./dist/table-header/cc-table-header.d.ts",
+      "default": "./dist/table-header/cc-table-header.js"
+    },
     "./custom-elements.json": "./custom-elements.json",
     "./package.json": "./package.json"
   },
