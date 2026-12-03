@@ -383,6 +383,7 @@ Tasks:
 | Pagination | Component | Wave D | M | Done: `<cc-pagination>`; compact/ellipsis mode not started, awaiting designer ([write-up](docs/superpowers/2026-11-10-pagination.md)) |
 | Navigation drawer – rail | Component | Wave D | L | Done: `<cc-navigation-drawer>` with a `collapsed` attribute ([write-up](docs/superpowers/2026-11-11-navigation-drawer.md)); rail mirrors the expanded drawer (Figma's copy error resolved); collapsed-group flyouts and the responsive behaviour not built |
 | Calendar component | Component | Wave E | XL | Done: `<cc-calendar>` single-date picker ([write-up](docs/superpowers/2026-11-11-calendar.md)); Figma's Month dropdown and year chip not built (prev/next buttons instead); range selection and the input-plus-popover picker not started |
+| Table header | Component | Added after the plan (Wave D-sized) | M | Done: `<cc-table-header>` sortable column header ([write-up](docs/superpowers/2026-12-01-table-header.md)); syncs `aria-sort` on its parent `<th>`; table component, non-sortable header style and column alignment not started; `disabled` is a non-sortable plain label (confirmed with design); pressed fill and the missing `radius-lg` token await the designer |
 
 **Status** is updated whenever a component is finished (the `create-cc-component` skill does this). Each "Done" links to its write-up in `docs/superpowers/`.
 

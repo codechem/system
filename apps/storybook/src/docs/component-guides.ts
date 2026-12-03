@@ -397,4 +397,27 @@ export const guides: Record<string, ComponentGuide> = {
       "const calendar = document.querySelector('cc-calendar');\ncalendar.addEventListener('change', () => {\n  console.log(calendar.value); // Confirmed YYYY-MM-DD date\n});",
     related: ['Number input stepper', 'Text input'],
   },
+  'cc-table-header': {
+    name: 'Table header',
+    entry: 'table-header',
+    summary: 'Label a table column and let people sort by it.',
+    usage: [
+      'Place each header directly inside a <th scope="col">. The header keeps that cell’s aria-sort in sync with sort.',
+      'Clicking cycles sort from none to ascending, to descending, and back to none, then emits change. The component does not reorder rows; sort the data in your application.',
+      'Each header owns its own sort state. To sort by one column at a time, set sort="none" on the other headers when one changes.',
+      'Set disabled for a column that cannot be sorted. It renders as a plain label with no hover, pressed or focus states.',
+    ],
+    accessibility: [
+      'Use a real <table> with <th scope="col"> cells (or role="columnheader") so screen readers announce the column and its sort direction.',
+      'The sort button is named by the column label. Add aria-label only when the visible label is not enough.',
+    ],
+    markup:
+      '<table>\n  <thead>\n    <tr>\n      <th scope="col"><cc-table-header sort="ascending">Name</cc-table-header></th>\n      <th scope="col"><cc-table-header>Role</cc-table-header></th>\n      <th scope="col"><cc-table-header disabled>Notes</cc-table-header></th>\n    </tr>\n  </thead>\n</table>',
+    javascript:
+      "const headers = document.querySelectorAll('cc-table-header');\nheaders.forEach((header) =>\n  header.addEventListener('change', () => {\n    headers.forEach((other) => {\n      if (other !== header) other.sort = 'none';\n    });\n    console.log(header.textContent, header.sort);\n    // Sort the rows in your application.\n  }),\n);",
+    related: ['Pagination', 'Search bar'],
+    notes: {
+      sort: 'Current sort direction: none, ascending or descending.',
+    },
+  },
 };
