@@ -11,11 +11,12 @@ afterEach(() => {
 
 describe('default tokens', () => {
   it('are available once a component is imported, without importing tokens.css', async () => {
-    expect(rootVar('--cc-radius')).toBe('4px');
+    const radius = rootVar('--cc-radius');
+    expect(radius).toMatch(/^[1-9]\d*px$/);
     document.body.innerHTML = '<cc-textarea label="Label"></cc-textarea>';
     const el = document.querySelector('cc-textarea') as CcTextarea;
     await el.updateComplete;
-    expect(getComputedStyle(el.shadowRoot!.querySelector('.field')!).borderTopLeftRadius).toBe('4px');
+    expect(getComputedStyle(el.shadowRoot!.querySelector('.field')!).borderTopLeftRadius).toBe(radius);
   });
 
   it('are added to the document only once', async () => {

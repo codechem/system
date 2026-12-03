@@ -1,0 +1,55 @@
+{
+  "radius-sm": {
+    "$type": "number",
+    "$value": 0,
+    "$extensions": {
+      "com.figma.variableId": "VariableID:5068:9576",
+      "com.figma.scopes": [
+        "ALL_SCOPES"
+      ],
+      "com.figma.aliasData": {
+        "targetVariableId": "VariableID:01f25c2548f5e35d0d29fb66fed75d3c769638aa/-1:-1",
+        "targetVariableName": "Unit/0",
+        "targetVariableSetId": "VariableCollectionId:4520893acb61e414132e48705e86766a27a6875d/-1:-1",
+        "targetVariableSetName": "Primitives"
+      }
+    }
+  },
+  "radius-lg": {
+    "$type": "number",
+    "$value": 0,
+    "$extensions": {
+      "com.figma.variableId": "VariableID:5069:12980",
+      "com.figma.scopes": [
+        "ALL_SCOPES"
+      ],
+      "com.figma.aliasData": {
+        "targetVariableId": "VariableID:01f25c2548f5e35d0d29fb66fed75d3c769638aa/-1:-1",
+        "targetVariableName": "Unit/0",
+        "targetVariableSetId": "VariableCollectionId:4520893acb61e414132e48705e86766a27a6875d/-1:-1",
+        "targetVariableSetName": "Primitives"
+      }
+    }
+  },
+  "Badge": {
+    "BadgeRadius": {
+      "$type": "number",
+      "$value": 0,
+      "$extensions": {
+        "com.figma.variableId": "VariableID:6136:24979",
+        "com.figma.scopes": [
+          "ALL_SCOPES"
+        ],
+        "com.figma.aliasData": {
+          "targetVariableId": "VariableID:01f25c2548f5e35d0d29fb66fed75d3c769638aa/-1:-1",
+          "targetVariableName": "Unit/0",
+          "targetVariableSetId": "VariableCollectionId:4520893acb61e414132e48705e86766a27a6875d/-1:-1",
+          "targetVariableSetName": "Primitives"
+        }
+      }
+    }
+  },
+  "$extensions": {
+    "com.figma.modeName": "Sharp"
+  }
+}

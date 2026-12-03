@@ -23,6 +23,15 @@ const field = (el: CcTextInput) => part(el, 'input') as HTMLInputElement;
 const root = (el: CcTextInput) => part(el, '.root');
 const box = (el: CcTextInput) => part(el, '.field');
 
+const tokenRadius = (token: string) => {
+  const probe = document.createElement('div');
+  probe.style.borderRadius = `var(${token})`;
+  document.body.append(probe);
+  const radius = getComputedStyle(probe).borderTopLeftRadius;
+  probe.remove();
+  return radius;
+};
+
 const tokenColor = (token: string) => {
   const probe = document.createElement('div');
   probe.style.color = `var(${token})`;
@@ -132,7 +141,7 @@ describe('cc-text-input', () => {
       '8px',
       '8px',
       '12px',
-      '4px',
+      tokenRadius('--cc-radius'),
     ]);
     expect(style.backgroundColor).toBe(tokenColor('--cc-surface-surface-2'));
     expect(rect('.supporting').height).toBe(16);

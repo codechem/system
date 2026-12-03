@@ -34,7 +34,7 @@
     "dist"
   ],
   "scripts": {
-    "build": "style-dictionary build --config style-dictionary.config.mjs && node scripts/build-sheet.mjs"
+    "build": "style-dictionary build --config style-dictionary.config.mjs && node scripts/build-modes.mjs && node scripts/build-sheet.mjs"
   },
   "devDependencies": {
     "style-dictionary": "^5.8.0"
