@@ -45,6 +45,8 @@ checkbox.addEventListener('change', () => {
 | Radio group | `input` / `change` | `group.value` |
 | Pagination | `change` | `element.page` (one-based) |
 | Table header | `change` | `element.sort` (`none`, `ascending` or `descending`) |
+| Table | `change` | `element.sortKey`, `element.sortDirection` |
+| Table | `row-click` | `event.detail.row`, `event.detail.index` |
 | Filter chip | `change` | `element.selected` |
 | Calendar | `change` after Done | `element.value` (`YYYY-MM-DD`) |
 | Navigation drawer | `select` | `event.detail` (the activated item) |
