@@ -25,7 +25,7 @@ The new file is a copy of the old one (`K7Z7bb2IjqiyDjik5qjEoN`): page ids and v
   - `src/theme.ts` read `Accent.main` and `Accent.light` from `color.tokens.json`. The new export has `Accent.Main` and no `Accent.light`, which crashed every Storybook page. It now reads `Accent.Main`, and the sidebar's selected item uses `Accent/high contrast` (the text role from the `accent-light` remap rule). A missing path now fails with a clear message.
   - `src/tokens.ts` (the Tokens page) parsed every `--cc-*` line in `tokens.css`, so the last mode block won and 88 tokens showed a non-default value (Light background, Teal brand, Quicksand, Round radius). It now reads only the default `:root` block, keeps the deprecated names for resolving references, and leaves them off the page.
   - `src/docs/Tokens.mdx`: a Modes section, the default modes named in the intro, and `--cc-typeface-font-family` instead of the old name. `.storybook/preview-head.html` uses the new name too.
-  - `.storybook/preview.ts`: a toolbar switcher with Theme, Brand, Radius and Font menus. It sets the `data-cc-*` attributes on the preview's `<html>`, through a decorator for stories and the globals channel for MDX pages (which run no decorators). The default value removes the attribute.
+  - `.storybook/preview.ts`: a toolbar switcher with Radius and Font menus (Theme and Brand were built too, then hidden on 2026-12-03 until the components support them; see Triage notes). It sets the `data-cc-*` attributes on the preview's `<html>`, through a decorator for stories and the globals channel for MDX pages (which run no decorators). The default value removes the attribute.
 
 ## Decisions (2026-12-02)
 
@@ -232,6 +232,9 @@ Settled during review, not questions: `radius-sm` and `radius-lg` differ only in
 ## Triage notes for Step 3
 
 Recorded for the component owners: the Step 2 bucket and the change each component makes in Step 3.
+
+- **Light theme and brands (checked 2026-12-03).** The tokens switch correctly, but components were built for Dark. In Light: the subtle Alert variants put fixed white text on the now-pale `*/low contrast` background (1.5–1.7:1); the navigation drawer's `accent-light` text is 1.7:1 on the light surface; outlined cyan and pink badges drop to about 2.8–3:1. Under another brand only 7 of 21 components change (those on `accent-main` / `accent-dark`); the `accent-light` users stay green until remapped. The Storybook Theme and Brand menus come back once these are fixed.
+- **Already in Dark, not caused by this update:** filled status badges put white text on the light status colours (about 1.7–3:1), unchanged from the baseline.
 
 - **`cc-tooltip` (Style tweak, Step 3):** background `palette-black` (today via the `surface-black` fallback) → `surface-surface-floating`, text `text-high-emphasis` → `text-inverse`. Kept here as a triage note; it is not a designer question.
 - **`accent-light` users (Step 3):** remap by role (fills → `accent-low-contrast`, text and icons → `accent-high-contrast`, link underline → `accent-highest-contrast`).

@@ -15,7 +15,7 @@ import './docs.css';
 
 # Tokens
 
-Every colour, size and spacing value in the components comes from a design token. Tokens are CSS custom properties named `--cc-*`, published as [`@codechem/tokens`](https://www.npmjs.com/package/@codechem/tokens) and exported from the Figma Variables. This page reads the built `tokens.css`, so it always shows the current values. It lists the defaults (Dark theme, Green brand, Soft radius, Kumbh Sans); the Theme, Brand, Radius and Font menus in the toolbar switch the stories and pages to another mode. See [Modes](#modes).
+Every colour, size and spacing value in the components comes from a design token. Tokens are CSS custom properties named `--cc-*`, published as [`@codechem/tokens`](https://www.npmjs.com/package/@codechem/tokens) and exported from the Figma Variables. This page reads the built `tokens.css`, so it always shows the current values. It lists the defaults (Dark theme, Green brand, Soft radius, Kumbh Sans); the Radius and Font menus in the toolbar switch the stories and pages to another mode. See [Modes](#modes).
 
 Use them in your own CSS so your app matches the components:
 
@@ -94,6 +94,8 @@ Some token collections come in more than one mode. The default of each is what `
 | `data-cc-brand` | `green` | `blue`, `gray`, `red`, `teal` |
 | `data-cc-radius` | `soft` | `sharp`, `round` |
 | `data-cc-font` | `kumbh-sans` | `geist`, `ibm-plex-sans`, `inter`, `manrope`, `outfit`, `quicksand` |
+
+The theme and brand modes are in `tokens.css` but not in the toolbar yet: the components adopt them as they are updated to the new Figma file.
 
 Only Kumbh Sans is bundled. The other fonts show only if they are installed or loaded, otherwise the browser falls back to `sans-serif`. Renamed tokens keep their old name for one release; they still work but are not listed here.
 

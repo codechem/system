@@ -12,10 +12,10 @@ import { documentationTheme } from '../src/theme';
 setCustomElementsManifest(manifest);
 
 // The @codechem/tokens modes (packages/tokens/README.md, Modes). The first value is the
-// default, which needs no attribute.
+// default, which needs no attribute. Theme (data-cc-theme) and Brand (data-cc-brand) are left
+// out until the components support them (Step 3 of docs/figma-update-workflow.md): today
+// several components are built for Dark only and use the fixed --cc-accent-light.
 const modes = {
-  theme: { title: 'Theme', icon: 'contrast', values: ['dark', 'light'] },
-  brand: { title: 'Brand', icon: 'paintbrush', values: ['green', 'blue', 'gray', 'red', 'teal'] },
   radius: { title: 'Radius', icon: 'component', values: ['soft', 'sharp', 'round'] },
   font: {
     title: 'Font',
