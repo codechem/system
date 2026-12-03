@@ -19,9 +19,10 @@ Install the components in an app with a JavaScript bundler, such as Vite:
 npm install @codechem/components
 ```
 
-Import the components you need in your app's JavaScript entry point:
+Import the fonts and the components you need in your app's JavaScript entry point:
 
 ```js
+import '@codechem/components/fonts.css';
 import '@codechem/components/text-input.js';
 import '@codechem/components/button.js';
 ```
@@ -35,7 +36,7 @@ Then use their tags in your markup:
 
 Prefer to register everything? Use `import '@codechem/components'` instead.
 
-Component imports load the design tokens and bundled **Kumbh Sans** and **Material Icons Round** fonts automatically—no separate stylesheet or font setup needed.
+Component imports load the design tokens automatically. `fonts.css` loads the bundled **Kumbh Sans** and **Material Icons Round** fonts and the `material-icons-round` icon class, with no Google Fonts request. Components also load the fonts themselves, but that fallback breaks when a dev server pre-bundles the package (Vite dev shows icon names as words), so import `fonts.css` once in every app.
 
 For framework setup, forms, events and component APIs, see the [getting started guide](https://system.codechem.dev/getting-started/) and [Storybook](https://storybook.system.codechem.dev/).
 

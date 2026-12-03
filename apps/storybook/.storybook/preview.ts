@@ -4,6 +4,7 @@ import manifest from '@codechem/components/custom-elements.json';
 import '@codechem/tokens/tokens.css';
 import { MarkdownCode, MarkdownPre } from '../src/docs/CodeBlock';
 import '../src/docs/docs.css';
+import '@codechem/components/fonts.css';
 import '@codechem/components';
 import { ComponentDocs } from '../src/docs/ComponentDocs';
 import { documentationTheme } from '../src/theme';
