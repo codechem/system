@@ -36,6 +36,15 @@ async function mouse(target: HTMLElement, type: 'mousePressed' | 'mouseReleased'
   });
 }
 
+const tokenRadius = (token: string) => {
+  const probe = document.createElement('div');
+  probe.style.borderRadius = `var(${token})`;
+  document.body.append(probe);
+  const radius = getComputedStyle(probe).borderTopLeftRadius;
+  probe.remove();
+  return radius;
+};
+
 const tokenColor = (token: string) => {
   const probe = document.createElement('div');
   probe.style.color = `var(${token})`;
@@ -195,7 +204,7 @@ describe('cc-chip', () => {
       document.body.innerHTML = '<cc-chip type="input">Label</cc-chip>';
       const plain = document.querySelector('cc-chip') as CcChip;
       await plain.updateComplete;
-      expect(getComputedStyle(chip(plain)).borderTopLeftRadius).toBe('4px');
+      expect(getComputedStyle(chip(plain)).borderTopLeftRadius).toBe(tokenRadius('--cc-radius'));
     });
 
     it('fires remove and not change when the close button is clicked', async () => {

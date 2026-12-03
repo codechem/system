@@ -1,6 +1,6 @@
 {
   "Typeface": {
-    "typeface": {
+    "font-family": {
       "$type": "string",
       "$value": "Kumbh Sans",
       "$extensions": {
@@ -8,7 +8,13 @@
         "com.figma.scopes": [
           "ALL_SCOPES"
         ],
-        "com.figma.type": "string"
+        "com.figma.type": "string",
+        "com.figma.aliasData": {
+          "targetVariableId": "VariableID:61bced5a55f6b340a0cff04a48517f7b48e664fe/-1:-1",
+          "targetVariableName": "font-family",
+          "targetVariableSetId": "VariableCollectionId:f62625e593244279a34d5c76a34295331d0950e8/-1:-1",
+          "targetVariableSetName": "Typography Style"
+        }
       }
     }
   },
@@ -23,9 +29,9 @@
             "ALL_SCOPES"
           ],
           "com.figma.aliasData": {
-            "targetVariableId": "VariableID:bb293d88edc9dd789a5ea56f6bfa3242ec3a3254/-1:-1",
+            "targetVariableId": "VariableID:3de047b4f76ed5eb95aea9c73fce89598b64f84b/-1:-1",
             "targetVariableName": "Unit/6x",
-            "targetVariableSetId": "VariableCollectionId:2a596808b73ed6c047548aa2d01c7ec1e90ff88c/-1:-1",
+            "targetVariableSetId": "VariableCollectionId:4520893acb61e414132e48705e86766a27a6875d/-1:-1",
             "targetVariableSetName": "Primitives"
           }
         }
@@ -41,9 +47,9 @@
             "ALL_SCOPES"
           ],
           "com.figma.aliasData": {
-            "targetVariableId": "VariableID:42b679d17c499e11efdbadb4a930090d5c977692/-1:-1",
+            "targetVariableId": "VariableID:b946597b24ed34a02c6d71b52816b8ac27d04434/-1:-1",
             "targetVariableName": "Unit/5x",
-            "targetVariableSetId": "VariableCollectionId:2a596808b73ed6c047548aa2d01c7ec1e90ff88c/-1:-1",
+            "targetVariableSetId": "VariableCollectionId:4520893acb61e414132e48705e86766a27a6875d/-1:-1",
             "targetVariableSetName": "Primitives"
           }
         }
@@ -57,9 +63,9 @@
             "ALL_SCOPES"
           ],
           "com.figma.aliasData": {
-            "targetVariableId": "VariableID:fcb97f152758a5d47d8f7991b90f112babfa8d2b/-1:-1",
+            "targetVariableId": "VariableID:66923473248250e9b1bb3cc30f5c572ce6c46c26/-1:-1",
             "targetVariableName": "Unit/4x",
-            "targetVariableSetId": "VariableCollectionId:2a596808b73ed6c047548aa2d01c7ec1e90ff88c/-1:-1",
+            "targetVariableSetId": "VariableCollectionId:4520893acb61e414132e48705e86766a27a6875d/-1:-1",
             "targetVariableSetName": "Primitives"
           }
         }
@@ -73,9 +79,9 @@
             "ALL_SCOPES"
           ],
           "com.figma.aliasData": {
-            "targetVariableId": "VariableID:00d83e09e1e45dcd7bda4ebdc6d76d1fdf4272ff/-1:-1",
+            "targetVariableId": "VariableID:89755bb2b4ffed76b2e0ea6759aecf8791ec464c/-1:-1",
             "targetVariableName": "Unit/3,5x",
-            "targetVariableSetId": "VariableCollectionId:2a596808b73ed6c047548aa2d01c7ec1e90ff88c/-1:-1",
+            "targetVariableSetId": "VariableCollectionId:4520893acb61e414132e48705e86766a27a6875d/-1:-1",
             "targetVariableSetName": "Primitives"
           }
         }
@@ -89,9 +95,9 @@
             "ALL_SCOPES"
           ],
           "com.figma.aliasData": {
-            "targetVariableId": "VariableID:b70e010832569b5e350539526252166ba51b2335/-1:-1",
+            "targetVariableId": "VariableID:604042538bec55a3eb0eae4039416ab0e2d23d26/-1:-1",
             "targetVariableName": "Unit/3x",
-            "targetVariableSetId": "VariableCollectionId:2a596808b73ed6c047548aa2d01c7ec1e90ff88c/-1:-1",
+            "targetVariableSetId": "VariableCollectionId:4520893acb61e414132e48705e86766a27a6875d/-1:-1",
             "targetVariableSetName": "Primitives"
           }
         }
@@ -105,9 +111,9 @@
             "ALL_SCOPES"
           ],
           "com.figma.aliasData": {
-            "targetVariableId": "VariableID:0ed081d425978f8c3b82055876f065d59241c8df/-1:-1",
+            "targetVariableId": "VariableID:f67aba46484fbe41eb416bd8e30a42c7d55f2ae3/-1:-1",
             "targetVariableName": "Unit/2,5x",
-            "targetVariableSetId": "VariableCollectionId:2a596808b73ed6c047548aa2d01c7ec1e90ff88c/-1:-1",
+            "targetVariableSetId": "VariableCollectionId:4520893acb61e414132e48705e86766a27a6875d/-1:-1",
             "targetVariableSetName": "Primitives"
           }
         }
@@ -121,9 +127,9 @@
             "ALL_SCOPES"
           ],
           "com.figma.aliasData": {
-            "targetVariableId": "VariableID:3a7a9d0df8befd68836b6af619849ac41475f117/-1:-1",
+            "targetVariableId": "VariableID:68b9ab71b50aae8884f2564102eec61571b3b24a/-1:-1",
             "targetVariableName": "Unit/2x",
-            "targetVariableSetId": "VariableCollectionId:2a596808b73ed6c047548aa2d01c7ec1e90ff88c/-1:-1",
+            "targetVariableSetId": "VariableCollectionId:4520893acb61e414132e48705e86766a27a6875d/-1:-1",
             "targetVariableSetName": "Primitives"
           }
         }
@@ -139,9 +145,9 @@
             "ALL_SCOPES"
           ],
           "com.figma.aliasData": {
-            "targetVariableId": "VariableID:3a7a9d0df8befd68836b6af619849ac41475f117/-1:-1",
+            "targetVariableId": "VariableID:68b9ab71b50aae8884f2564102eec61571b3b24a/-1:-1",
             "targetVariableName": "Unit/2x",
-            "targetVariableSetId": "VariableCollectionId:2a596808b73ed6c047548aa2d01c7ec1e90ff88c/-1:-1",
+            "targetVariableSetId": "VariableCollectionId:4520893acb61e414132e48705e86766a27a6875d/-1:-1",
             "targetVariableSetName": "Primitives"
           }
         }
@@ -155,9 +161,9 @@
             "ALL_SCOPES"
           ],
           "com.figma.aliasData": {
-            "targetVariableId": "VariableID:0ed081d425978f8c3b82055876f065d59241c8df/-1:-1",
+            "targetVariableId": "VariableID:f67aba46484fbe41eb416bd8e30a42c7d55f2ae3/-1:-1",
             "targetVariableName": "Unit/2,5x",
-            "targetVariableSetId": "VariableCollectionId:2a596808b73ed6c047548aa2d01c7ec1e90ff88c/-1:-1",
+            "targetVariableSetId": "VariableCollectionId:4520893acb61e414132e48705e86766a27a6875d/-1:-1",
             "targetVariableSetName": "Primitives"
           }
         }
@@ -171,9 +177,9 @@
             "ALL_SCOPES"
           ],
           "com.figma.aliasData": {
-            "targetVariableId": "VariableID:b70e010832569b5e350539526252166ba51b2335/-1:-1",
+            "targetVariableId": "VariableID:604042538bec55a3eb0eae4039416ab0e2d23d26/-1:-1",
             "targetVariableName": "Unit/3x",
-            "targetVariableSetId": "VariableCollectionId:2a596808b73ed6c047548aa2d01c7ec1e90ff88c/-1:-1",
+            "targetVariableSetId": "VariableCollectionId:4520893acb61e414132e48705e86766a27a6875d/-1:-1",
             "targetVariableSetName": "Primitives"
           }
         }
@@ -187,9 +193,9 @@
             "ALL_SCOPES"
           ],
           "com.figma.aliasData": {
-            "targetVariableId": "VariableID:00d83e09e1e45dcd7bda4ebdc6d76d1fdf4272ff/-1:-1",
+            "targetVariableId": "VariableID:89755bb2b4ffed76b2e0ea6759aecf8791ec464c/-1:-1",
             "targetVariableName": "Unit/3,5x",
-            "targetVariableSetId": "VariableCollectionId:2a596808b73ed6c047548aa2d01c7ec1e90ff88c/-1:-1",
+            "targetVariableSetId": "VariableCollectionId:4520893acb61e414132e48705e86766a27a6875d/-1:-1",
             "targetVariableSetName": "Primitives"
           }
         }
@@ -205,9 +211,9 @@
             "ALL_SCOPES"
           ],
           "com.figma.aliasData": {
-            "targetVariableId": "VariableID:cb71586dbe5421c75bbc8f649cab6e693bc0ebe5/-1:-1",
+            "targetVariableId": "VariableID:1c541327cb709d9a1a50784b149548ee7bffd5c7/-1:-1",
             "targetVariableName": "Unit/1,5x",
-            "targetVariableSetId": "VariableCollectionId:2a596808b73ed6c047548aa2d01c7ec1e90ff88c/-1:-1",
+            "targetVariableSetId": "VariableCollectionId:4520893acb61e414132e48705e86766a27a6875d/-1:-1",
             "targetVariableSetName": "Primitives"
           }
         }
@@ -221,9 +227,9 @@
             "ALL_SCOPES"
           ],
           "com.figma.aliasData": {
-            "targetVariableId": "VariableID:29c39ace948c37d5c038bf1752864f1967bfc6e7/-1:-1",
+            "targetVariableId": "VariableID:86c1686be1f9c81f3c91a31fb199b0bd8e51199a/-1:-1",
             "targetVariableName": "Unit/1,75x",
-            "targetVariableSetId": "VariableCollectionId:2a596808b73ed6c047548aa2d01c7ec1e90ff88c/-1:-1",
+            "targetVariableSetId": "VariableCollectionId:4520893acb61e414132e48705e86766a27a6875d/-1:-1",
             "targetVariableSetName": "Primitives"
           }
         }
@@ -237,9 +243,9 @@
             "ALL_SCOPES"
           ],
           "com.figma.aliasData": {
-            "targetVariableId": "VariableID:3a7a9d0df8befd68836b6af619849ac41475f117/-1:-1",
+            "targetVariableId": "VariableID:68b9ab71b50aae8884f2564102eec61571b3b24a/-1:-1",
             "targetVariableName": "Unit/2x",
-            "targetVariableSetId": "VariableCollectionId:2a596808b73ed6c047548aa2d01c7ec1e90ff88c/-1:-1",
+            "targetVariableSetId": "VariableCollectionId:4520893acb61e414132e48705e86766a27a6875d/-1:-1",
             "targetVariableSetName": "Primitives"
           }
         }
@@ -253,9 +259,9 @@
             "ALL_SCOPES"
           ],
           "com.figma.aliasData": {
-            "targetVariableId": "VariableID:0ed081d425978f8c3b82055876f065d59241c8df/-1:-1",
+            "targetVariableId": "VariableID:f67aba46484fbe41eb416bd8e30a42c7d55f2ae3/-1:-1",
             "targetVariableName": "Unit/2,5x",
-            "targetVariableSetId": "VariableCollectionId:2a596808b73ed6c047548aa2d01c7ec1e90ff88c/-1:-1",
+            "targetVariableSetId": "VariableCollectionId:4520893acb61e414132e48705e86766a27a6875d/-1:-1",
             "targetVariableSetName": "Primitives"
           }
         }
@@ -271,9 +277,9 @@
             "ALL_SCOPES"
           ],
           "com.figma.aliasData": {
-            "targetVariableId": "VariableID:cb71586dbe5421c75bbc8f649cab6e693bc0ebe5/-1:-1",
+            "targetVariableId": "VariableID:1c541327cb709d9a1a50784b149548ee7bffd5c7/-1:-1",
             "targetVariableName": "Unit/1,5x",
-            "targetVariableSetId": "VariableCollectionId:2a596808b73ed6c047548aa2d01c7ec1e90ff88c/-1:-1",
+            "targetVariableSetId": "VariableCollectionId:4520893acb61e414132e48705e86766a27a6875d/-1:-1",
             "targetVariableSetName": "Primitives"
           }
         }
@@ -287,9 +293,9 @@
             "ALL_SCOPES"
           ],
           "com.figma.aliasData": {
-            "targetVariableId": "VariableID:29c39ace948c37d5c038bf1752864f1967bfc6e7/-1:-1",
+            "targetVariableId": "VariableID:86c1686be1f9c81f3c91a31fb199b0bd8e51199a/-1:-1",
             "targetVariableName": "Unit/1,75x",
-            "targetVariableSetId": "VariableCollectionId:2a596808b73ed6c047548aa2d01c7ec1e90ff88c/-1:-1",
+            "targetVariableSetId": "VariableCollectionId:4520893acb61e414132e48705e86766a27a6875d/-1:-1",
             "targetVariableSetName": "Primitives"
           }
         }
@@ -303,9 +309,9 @@
             "ALL_SCOPES"
           ],
           "com.figma.aliasData": {
-            "targetVariableId": "VariableID:3a7a9d0df8befd68836b6af619849ac41475f117/-1:-1",
+            "targetVariableId": "VariableID:68b9ab71b50aae8884f2564102eec61571b3b24a/-1:-1",
             "targetVariableName": "Unit/2x",
-            "targetVariableSetId": "VariableCollectionId:2a596808b73ed6c047548aa2d01c7ec1e90ff88c/-1:-1",
+            "targetVariableSetId": "VariableCollectionId:4520893acb61e414132e48705e86766a27a6875d/-1:-1",
             "targetVariableSetName": "Primitives"
           }
         }
@@ -319,9 +325,9 @@
             "ALL_SCOPES"
           ],
           "com.figma.aliasData": {
-            "targetVariableId": "VariableID:0ed081d425978f8c3b82055876f065d59241c8df/-1:-1",
+            "targetVariableId": "VariableID:f67aba46484fbe41eb416bd8e30a42c7d55f2ae3/-1:-1",
             "targetVariableName": "Unit/2,5x",
-            "targetVariableSetId": "VariableCollectionId:2a596808b73ed6c047548aa2d01c7ec1e90ff88c/-1:-1",
+            "targetVariableSetId": "VariableCollectionId:4520893acb61e414132e48705e86766a27a6875d/-1:-1",
             "targetVariableSetName": "Primitives"
           }
         }
@@ -391,9 +397,9 @@
             "ALL_SCOPES"
           ],
           "com.figma.aliasData": {
-            "targetVariableId": "VariableID:3f6631c7ec2556c0a39a01acbcb266820fa63c23/-1:-1",
+            "targetVariableId": "VariableID:113032766de3798c629e292f06395175bdf31ffc/-1:-1",
             "targetVariableName": "Unit/7x",
-            "targetVariableSetId": "VariableCollectionId:2a596808b73ed6c047548aa2d01c7ec1e90ff88c/-1:-1",
+            "targetVariableSetId": "VariableCollectionId:4520893acb61e414132e48705e86766a27a6875d/-1:-1",
             "targetVariableSetName": "Primitives"
           }
         }
@@ -409,9 +415,9 @@
             "ALL_SCOPES"
           ],
           "com.figma.aliasData": {
-            "targetVariableId": "VariableID:bb293d88edc9dd789a5ea56f6bfa3242ec3a3254/-1:-1",
+            "targetVariableId": "VariableID:3de047b4f76ed5eb95aea9c73fce89598b64f84b/-1:-1",
             "targetVariableName": "Unit/6x",
-            "targetVariableSetId": "VariableCollectionId:2a596808b73ed6c047548aa2d01c7ec1e90ff88c/-1:-1",
+            "targetVariableSetId": "VariableCollectionId:4520893acb61e414132e48705e86766a27a6875d/-1:-1",
             "targetVariableSetName": "Primitives"
           }
         }
@@ -425,9 +431,9 @@
             "ALL_SCOPES"
           ],
           "com.figma.aliasData": {
-            "targetVariableId": "VariableID:42b679d17c499e11efdbadb4a930090d5c977692/-1:-1",
+            "targetVariableId": "VariableID:b946597b24ed34a02c6d71b52816b8ac27d04434/-1:-1",
             "targetVariableName": "Unit/5x",
-            "targetVariableSetId": "VariableCollectionId:2a596808b73ed6c047548aa2d01c7ec1e90ff88c/-1:-1",
+            "targetVariableSetId": "VariableCollectionId:4520893acb61e414132e48705e86766a27a6875d/-1:-1",
             "targetVariableSetName": "Primitives"
           }
         }
@@ -441,9 +447,9 @@
             "ALL_SCOPES"
           ],
           "com.figma.aliasData": {
-            "targetVariableId": "VariableID:42b679d17c499e11efdbadb4a930090d5c977692/-1:-1",
+            "targetVariableId": "VariableID:b946597b24ed34a02c6d71b52816b8ac27d04434/-1:-1",
             "targetVariableName": "Unit/5x",
-            "targetVariableSetId": "VariableCollectionId:2a596808b73ed6c047548aa2d01c7ec1e90ff88c/-1:-1",
+            "targetVariableSetId": "VariableCollectionId:4520893acb61e414132e48705e86766a27a6875d/-1:-1",
             "targetVariableSetName": "Primitives"
           }
         }
@@ -457,9 +463,9 @@
             "ALL_SCOPES"
           ],
           "com.figma.aliasData": {
-            "targetVariableId": "VariableID:fcb97f152758a5d47d8f7991b90f112babfa8d2b/-1:-1",
+            "targetVariableId": "VariableID:66923473248250e9b1bb3cc30f5c572ce6c46c26/-1:-1",
             "targetVariableName": "Unit/4x",
-            "targetVariableSetId": "VariableCollectionId:2a596808b73ed6c047548aa2d01c7ec1e90ff88c/-1:-1",
+            "targetVariableSetId": "VariableCollectionId:4520893acb61e414132e48705e86766a27a6875d/-1:-1",
             "targetVariableSetName": "Primitives"
           }
         }
@@ -473,9 +479,9 @@
             "ALL_SCOPES"
           ],
           "com.figma.aliasData": {
-            "targetVariableId": "VariableID:fcb97f152758a5d47d8f7991b90f112babfa8d2b/-1:-1",
+            "targetVariableId": "VariableID:66923473248250e9b1bb3cc30f5c572ce6c46c26/-1:-1",
             "targetVariableName": "Unit/4x",
-            "targetVariableSetId": "VariableCollectionId:2a596808b73ed6c047548aa2d01c7ec1e90ff88c/-1:-1",
+            "targetVariableSetId": "VariableCollectionId:4520893acb61e414132e48705e86766a27a6875d/-1:-1",
             "targetVariableSetName": "Primitives"
           }
         }
@@ -489,9 +495,9 @@
             "ALL_SCOPES"
           ],
           "com.figma.aliasData": {
-            "targetVariableId": "VariableID:b70e010832569b5e350539526252166ba51b2335/-1:-1",
+            "targetVariableId": "VariableID:604042538bec55a3eb0eae4039416ab0e2d23d26/-1:-1",
             "targetVariableName": "Unit/3x",
-            "targetVariableSetId": "VariableCollectionId:2a596808b73ed6c047548aa2d01c7ec1e90ff88c/-1:-1",
+            "targetVariableSetId": "VariableCollectionId:4520893acb61e414132e48705e86766a27a6875d/-1:-1",
             "targetVariableSetName": "Primitives"
           }
         }
@@ -507,9 +513,9 @@
             "ALL_SCOPES"
           ],
           "com.figma.aliasData": {
-            "targetVariableId": "VariableID:b70e010832569b5e350539526252166ba51b2335/-1:-1",
+            "targetVariableId": "VariableID:604042538bec55a3eb0eae4039416ab0e2d23d26/-1:-1",
             "targetVariableName": "Unit/3x",
-            "targetVariableSetId": "VariableCollectionId:2a596808b73ed6c047548aa2d01c7ec1e90ff88c/-1:-1",
+            "targetVariableSetId": "VariableCollectionId:4520893acb61e414132e48705e86766a27a6875d/-1:-1",
             "targetVariableSetName": "Primitives"
           }
         }
@@ -523,9 +529,9 @@
             "ALL_SCOPES"
           ],
           "com.figma.aliasData": {
-            "targetVariableId": "VariableID:b70e010832569b5e350539526252166ba51b2335/-1:-1",
+            "targetVariableId": "VariableID:604042538bec55a3eb0eae4039416ab0e2d23d26/-1:-1",
             "targetVariableName": "Unit/3x",
-            "targetVariableSetId": "VariableCollectionId:2a596808b73ed6c047548aa2d01c7ec1e90ff88c/-1:-1",
+            "targetVariableSetId": "VariableCollectionId:4520893acb61e414132e48705e86766a27a6875d/-1:-1",
             "targetVariableSetName": "Primitives"
           }
         }
@@ -539,9 +545,9 @@
             "ALL_SCOPES"
           ],
           "com.figma.aliasData": {
-            "targetVariableId": "VariableID:fcb97f152758a5d47d8f7991b90f112babfa8d2b/-1:-1",
+            "targetVariableId": "VariableID:66923473248250e9b1bb3cc30f5c572ce6c46c26/-1:-1",
             "targetVariableName": "Unit/4x",
-            "targetVariableSetId": "VariableCollectionId:2a596808b73ed6c047548aa2d01c7ec1e90ff88c/-1:-1",
+            "targetVariableSetId": "VariableCollectionId:4520893acb61e414132e48705e86766a27a6875d/-1:-1",
             "targetVariableSetName": "Primitives"
           }
         }
@@ -555,9 +561,9 @@
             "ALL_SCOPES"
           ],
           "com.figma.aliasData": {
-            "targetVariableId": "VariableID:42b679d17c499e11efdbadb4a930090d5c977692/-1:-1",
+            "targetVariableId": "VariableID:b946597b24ed34a02c6d71b52816b8ac27d04434/-1:-1",
             "targetVariableName": "Unit/5x",
-            "targetVariableSetId": "VariableCollectionId:2a596808b73ed6c047548aa2d01c7ec1e90ff88c/-1:-1",
+            "targetVariableSetId": "VariableCollectionId:4520893acb61e414132e48705e86766a27a6875d/-1:-1",
             "targetVariableSetName": "Primitives"
           }
         }
@@ -573,9 +579,9 @@
             "ALL_SCOPES"
           ],
           "com.figma.aliasData": {
-            "targetVariableId": "VariableID:3a7a9d0df8befd68836b6af619849ac41475f117/-1:-1",
+            "targetVariableId": "VariableID:68b9ab71b50aae8884f2564102eec61571b3b24a/-1:-1",
             "targetVariableName": "Unit/2x",
-            "targetVariableSetId": "VariableCollectionId:2a596808b73ed6c047548aa2d01c7ec1e90ff88c/-1:-1",
+            "targetVariableSetId": "VariableCollectionId:4520893acb61e414132e48705e86766a27a6875d/-1:-1",
             "targetVariableSetName": "Primitives"
           }
         }
@@ -589,9 +595,9 @@
             "ALL_SCOPES"
           ],
           "com.figma.aliasData": {
-            "targetVariableId": "VariableID:0ed081d425978f8c3b82055876f065d59241c8df/-1:-1",
+            "targetVariableId": "VariableID:f67aba46484fbe41eb416bd8e30a42c7d55f2ae3/-1:-1",
             "targetVariableName": "Unit/2,5x",
-            "targetVariableSetId": "VariableCollectionId:2a596808b73ed6c047548aa2d01c7ec1e90ff88c/-1:-1",
+            "targetVariableSetId": "VariableCollectionId:4520893acb61e414132e48705e86766a27a6875d/-1:-1",
             "targetVariableSetName": "Primitives"
           }
         }
@@ -605,9 +611,9 @@
             "ALL_SCOPES"
           ],
           "com.figma.aliasData": {
-            "targetVariableId": "VariableID:00d83e09e1e45dcd7bda4ebdc6d76d1fdf4272ff/-1:-1",
+            "targetVariableId": "VariableID:89755bb2b4ffed76b2e0ea6759aecf8791ec464c/-1:-1",
             "targetVariableName": "Unit/3,5x",
-            "targetVariableSetId": "VariableCollectionId:2a596808b73ed6c047548aa2d01c7ec1e90ff88c/-1:-1",
+            "targetVariableSetId": "VariableCollectionId:4520893acb61e414132e48705e86766a27a6875d/-1:-1",
             "targetVariableSetName": "Primitives"
           }
         }
@@ -621,9 +627,9 @@
             "ALL_SCOPES"
           ],
           "com.figma.aliasData": {
-            "targetVariableId": "VariableID:b70e010832569b5e350539526252166ba51b2335/-1:-1",
+            "targetVariableId": "VariableID:604042538bec55a3eb0eae4039416ab0e2d23d26/-1:-1",
             "targetVariableName": "Unit/3x",
-            "targetVariableSetId": "VariableCollectionId:2a596808b73ed6c047548aa2d01c7ec1e90ff88c/-1:-1",
+            "targetVariableSetId": "VariableCollectionId:4520893acb61e414132e48705e86766a27a6875d/-1:-1",
             "targetVariableSetName": "Primitives"
           }
         }
@@ -637,9 +643,9 @@
             "ALL_SCOPES"
           ],
           "com.figma.aliasData": {
-            "targetVariableId": "VariableID:fcb97f152758a5d47d8f7991b90f112babfa8d2b/-1:-1",
+            "targetVariableId": "VariableID:66923473248250e9b1bb3cc30f5c572ce6c46c26/-1:-1",
             "targetVariableName": "Unit/4x",
-            "targetVariableSetId": "VariableCollectionId:2a596808b73ed6c047548aa2d01c7ec1e90ff88c/-1:-1",
+            "targetVariableSetId": "VariableCollectionId:4520893acb61e414132e48705e86766a27a6875d/-1:-1",
             "targetVariableSetName": "Primitives"
           }
         }
@@ -655,9 +661,9 @@
             "ALL_SCOPES"
           ],
           "com.figma.aliasData": {
-            "targetVariableId": "VariableID:cb71586dbe5421c75bbc8f649cab6e693bc0ebe5/-1:-1",
+            "targetVariableId": "VariableID:1c541327cb709d9a1a50784b149548ee7bffd5c7/-1:-1",
             "targetVariableName": "Unit/1,5x",
-            "targetVariableSetId": "VariableCollectionId:2a596808b73ed6c047548aa2d01c7ec1e90ff88c/-1:-1",
+            "targetVariableSetId": "VariableCollectionId:4520893acb61e414132e48705e86766a27a6875d/-1:-1",
             "targetVariableSetName": "Primitives"
           }
         }
@@ -671,9 +677,9 @@
             "ALL_SCOPES"
           ],
           "com.figma.aliasData": {
-            "targetVariableId": "VariableID:3a7a9d0df8befd68836b6af619849ac41475f117/-1:-1",
+            "targetVariableId": "VariableID:68b9ab71b50aae8884f2564102eec61571b3b24a/-1:-1",
             "targetVariableName": "Unit/2x",
-            "targetVariableSetId": "VariableCollectionId:2a596808b73ed6c047548aa2d01c7ec1e90ff88c/-1:-1",
+            "targetVariableSetId": "VariableCollectionId:4520893acb61e414132e48705e86766a27a6875d/-1:-1",
             "targetVariableSetName": "Primitives"
           }
         }
@@ -687,9 +693,9 @@
             "ALL_SCOPES"
           ],
           "com.figma.aliasData": {
-            "targetVariableId": "VariableID:0ed081d425978f8c3b82055876f065d59241c8df/-1:-1",
+            "targetVariableId": "VariableID:f67aba46484fbe41eb416bd8e30a42c7d55f2ae3/-1:-1",
             "targetVariableName": "Unit/2,5x",
-            "targetVariableSetId": "VariableCollectionId:2a596808b73ed6c047548aa2d01c7ec1e90ff88c/-1:-1",
+            "targetVariableSetId": "VariableCollectionId:4520893acb61e414132e48705e86766a27a6875d/-1:-1",
             "targetVariableSetName": "Primitives"
           }
         }
@@ -703,9 +709,9 @@
             "ALL_SCOPES"
           ],
           "com.figma.aliasData": {
-            "targetVariableId": "VariableID:b70e010832569b5e350539526252166ba51b2335/-1:-1",
+            "targetVariableId": "VariableID:604042538bec55a3eb0eae4039416ab0e2d23d26/-1:-1",
             "targetVariableName": "Unit/3x",
-            "targetVariableSetId": "VariableCollectionId:2a596808b73ed6c047548aa2d01c7ec1e90ff88c/-1:-1",
+            "targetVariableSetId": "VariableCollectionId:4520893acb61e414132e48705e86766a27a6875d/-1:-1",
             "targetVariableSetName": "Primitives"
           }
         }
@@ -719,9 +725,9 @@
             "ALL_SCOPES"
           ],
           "com.figma.aliasData": {
-            "targetVariableId": "VariableID:b70e010832569b5e350539526252166ba51b2335/-1:-1",
+            "targetVariableId": "VariableID:604042538bec55a3eb0eae4039416ab0e2d23d26/-1:-1",
             "targetVariableName": "Unit/3x",
-            "targetVariableSetId": "VariableCollectionId:2a596808b73ed6c047548aa2d01c7ec1e90ff88c/-1:-1",
+            "targetVariableSetId": "VariableCollectionId:4520893acb61e414132e48705e86766a27a6875d/-1:-1",
             "targetVariableSetName": "Primitives"
           }
         }

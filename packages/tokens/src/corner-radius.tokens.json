@@ -1,17 +1,17 @@
 {
   "radius": {
     "$type": "number",
-    "$value": 4,
+    "$value": 8,
     "$extensions": {
       "com.figma.variableId": "VariableID:304:11008",
       "com.figma.scopes": [
         "ALL_SCOPES"
       ],
       "com.figma.aliasData": {
-        "targetVariableId": "VariableID:8532af74d5b160afafa64ab1cdc0fd5f22880851/-1:-1",
-        "targetVariableName": "Unit/0,5x",
-        "targetVariableSetId": "VariableCollectionId:2a596808b73ed6c047548aa2d01c7ec1e90ff88c/-1:-1",
-        "targetVariableSetName": "Primitives"
+        "targetVariableId": "VariableID:65d6ccf6df97fd95944b81deafb0c2e8a80c7f2d/-1:-1",
+        "targetVariableName": "radius-sm",
+        "targetVariableSetId": "VariableCollectionId:c497dd5ffa992c6d85e785899a5bebddbcb7a1aa/-1:-1",
+        "targetVariableSetName": "Radius Style"
       }
     }
   },

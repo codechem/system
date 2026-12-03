@@ -1,0 +1,16 @@
+{
+  "font-family": {
+    "$type": "string",
+    "$value": "Outfit",
+    "$extensions": {
+      "com.figma.variableId": "VariableID:5046:2236",
+      "com.figma.scopes": [
+        "ALL_SCOPES"
+      ],
+      "com.figma.type": "string"
+    }
+  },
+  "$extensions": {
+    "com.figma.modeName": "Outfit"
+  }
+}

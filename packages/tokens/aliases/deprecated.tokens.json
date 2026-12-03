@@ -1,0 +1,183 @@
+{
+  "Accent": {
+    "light": {
+      "$type": "color",
+      "$value": "#4ad99b",
+      "$description": "Deprecated: fixed at its old value. Components move to accent-low-contrast (fills), accent-high-contrast (text and icons) or accent-highest-contrast (link underline). Removed in the next breaking release."
+    },
+    "dark": {
+      "$value": "{Accent.low contrast}",
+      "$description": "Deprecated: use --cc-accent-low-contrast. Removed in the next breaking release."
+    },
+    "shade": {
+      "$value": "{Accent.lowest contrast}",
+      "$description": "Deprecated: use --cc-accent-lowest-contrast. Removed in the next breaking release."
+    }
+  },
+  "Alert": {
+    "error": {
+      "lightest": {
+        "$value": "{Alert.error.highest contrast}",
+        "$description": "Deprecated: use --cc-alert-error-highest-contrast. Removed in the next breaking release."
+      },
+      "light": {
+        "$value": "{Alert.error.high contrast}",
+        "$description": "Deprecated: use --cc-alert-error-high-contrast. Removed in the next breaking release."
+      },
+      "dark": {
+        "$value": "{Alert.error.low contrast}",
+        "$description": "Deprecated: use --cc-alert-error-low-contrast. Removed in the next breaking release."
+      }
+    },
+    "warning": {
+      "lightest": {
+        "$value": "{Alert.warning.highest contrast}",
+        "$description": "Deprecated: use --cc-alert-warning-highest-contrast. Removed in the next breaking release."
+      },
+      "light": {
+        "$value": "{Alert.warning.high contrast}",
+        "$description": "Deprecated: use --cc-alert-warning-high-contrast. Removed in the next breaking release."
+      },
+      "dark": {
+        "$value": "{Alert.warning.low contrast}",
+        "$description": "Deprecated: use --cc-alert-warning-low-contrast. Removed in the next breaking release."
+      }
+    },
+    "info": {
+      "lightest": {
+        "$value": "{Alert.info.highest contrast}",
+        "$description": "Deprecated: use --cc-alert-info-highest-contrast. Removed in the next breaking release."
+      },
+      "light": {
+        "$value": "{Alert.info.high contrast}",
+        "$description": "Deprecated: use --cc-alert-info-high-contrast. Removed in the next breaking release."
+      },
+      "dark": {
+        "$value": "{Alert.info.low contrast}",
+        "$description": "Deprecated: use --cc-alert-info-low-contrast. Removed in the next breaking release."
+      }
+    },
+    "success": {
+      "lightest": {
+        "$value": "{Alert.success.highest contrast}",
+        "$description": "Deprecated: use --cc-alert-success-highest-contrast. Removed in the next breaking release."
+      },
+      "light": {
+        "$value": "{Alert.success.high contrast}",
+        "$description": "Deprecated: use --cc-alert-success-high-contrast. Removed in the next breaking release."
+      },
+      "dark": {
+        "$value": "{Alert.success.low contrast}",
+        "$description": "Deprecated: use --cc-alert-success-low-contrast. Removed in the next breaking release."
+      }
+    }
+  },
+  "Status": {
+    "gray": {
+      "light": {
+        "$value": "{Status.gray.high contrast}",
+        "$description": "Deprecated: use --cc-status-gray-high-contrast. Removed in the next breaking release."
+      },
+      "dark": {
+        "$value": "{Status.gray.low contrast}",
+        "$description": "Deprecated: use --cc-status-gray-low-contrast. Removed in the next breaking release."
+      }
+    },
+    "purple": {
+      "light": {
+        "$value": "{Status.purple.high contrast}",
+        "$description": "Deprecated: use --cc-status-purple-high-contrast. Removed in the next breaking release."
+      },
+      "dark": {
+        "$value": "{Status.purple.low contrast}",
+        "$description": "Deprecated: use --cc-status-purple-low-contrast. Removed in the next breaking release."
+      }
+    },
+    "blue": {
+      "light": {
+        "$value": "{Status.blue.high contrast}",
+        "$description": "Deprecated: use --cc-status-blue-high-contrast. Removed in the next breaking release."
+      },
+      "dark": {
+        "$value": "{Status.blue.low contrast}",
+        "$description": "Deprecated: use --cc-status-blue-low-contrast. Removed in the next breaking release."
+      }
+    },
+    "cyan": {
+      "light": {
+        "$value": "{Status.cyan.high contrast}",
+        "$description": "Deprecated: use --cc-status-cyan-high-contrast. Removed in the next breaking release."
+      },
+      "dark": {
+        "$value": "{Status.cyan.low contrast}",
+        "$description": "Deprecated: use --cc-status-cyan-low-contrast. Removed in the next breaking release."
+      }
+    },
+    "teal": {
+      "light": {
+        "$value": "{Status.teal.high contrast}",
+        "$description": "Deprecated: use --cc-status-teal-high-contrast. Removed in the next breaking release."
+      },
+      "dark": {
+        "$value": "{Status.teal.low contrast}",
+        "$description": "Deprecated: use --cc-status-teal-low-contrast. Removed in the next breaking release."
+      }
+    },
+    "green": {
+      "light": {
+        "$value": "{Status.green.high contrast}",
+        "$description": "Deprecated: use --cc-status-green-high-contrast. Removed in the next breaking release."
+      },
+      "dark": {
+        "$value": "{Status.green.low contrast}",
+        "$description": "Deprecated: use --cc-status-green-low-contrast. Removed in the next breaking release."
+      }
+    },
+    "yellow": {
+      "light": {
+        "$value": "{Status.yellow.high contrast}",
+        "$description": "Deprecated: use --cc-status-yellow-high-contrast. Removed in the next breaking release."
+      },
+      "dark": {
+        "$value": "{Status.yellow.low contrast}",
+        "$description": "Deprecated: use --cc-status-yellow-low-contrast. Removed in the next breaking release."
+      }
+    },
+    "orange": {
+      "light": {
+        "$value": "{Status.orange.high contrast}",
+        "$description": "Deprecated: use --cc-status-orange-high-contrast. Removed in the next breaking release."
+      },
+      "dark": {
+        "$value": "{Status.orange.low contrast}",
+        "$description": "Deprecated: use --cc-status-orange-low-contrast. Removed in the next breaking release."
+      }
+    },
+    "red": {
+      "light": {
+        "$value": "{Status.red.high contrast}",
+        "$description": "Deprecated: use --cc-status-red-high-contrast. Removed in the next breaking release."
+      },
+      "dark": {
+        "$value": "{Status.red.low contrast}",
+        "$description": "Deprecated: use --cc-status-red-low-contrast. Removed in the next breaking release."
+      }
+    },
+    "pink": {
+      "light": {
+        "$value": "{Status.pink.high contrast}",
+        "$description": "Deprecated: use --cc-status-pink-high-contrast. Removed in the next breaking release."
+      },
+      "dark": {
+        "$value": "{Status.pink.low contrast}",
+        "$description": "Deprecated: use --cc-status-pink-low-contrast. Removed in the next breaking release."
+      }
+    }
+  },
+  "Typeface": {
+    "typeface": {
+      "$value": "{Typeface.font-family}",
+      "$description": "Deprecated: use --cc-typeface-font-family. Removed in the next breaking release."
+    }
+  }
+}
