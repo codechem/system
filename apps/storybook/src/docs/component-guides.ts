@@ -397,4 +397,67 @@ export const guides: Record<string, ComponentGuide> = {
       "const calendar = document.querySelector('cc-calendar');\ncalendar.addEventListener('change', () => {\n  console.log(calendar.value); // Confirmed YYYY-MM-DD date\n});",
     related: ['Number input stepper', 'Text input'],
   },
+  'cc-table': {
+    name: 'Table',
+    entry: 'table',
+    summary: 'Show rows of data in columns, with optional sorting and row actions.',
+    usage: [
+      'Set columns and rows from JavaScript. Each column has a key and a label; by default a cell shows row[key] as text. Use value() to derive the value and render() to return text, a DOM node or a Lit template.',
+      'Mark columns sortable to make their headers sort buttons. Clicking cycles none, ascending, descending, then emits change with sortKey and sortDirection. Numbers, dates and text sort naturally, booleans sort false first, lists compare item by item, and empty values and empty lists stay last.',
+      'For objects, or lists of objects, decide what the sort means: value: (e) => e.projects.length sorts by count, value: (e) => e.projects.map((p) => p.name).sort() sorts by the names. Pass compare(a, b) (ascending) for anything else. A sortable column whose values are objects logs a console warning, because objects cannot be compared.',
+      'Set manual-sort when the server sorts: the table keeps rows in the given order and only reports the sort.',
+      'Set clickable-rows to make rows focusable and fire row-click with the row and its index. Clicks on buttons or links inside a row do not trigger it.',
+      'Cells render inside the component, so page CSS does not reach custom cell content. Use cc-* components, inline styles or <span class="material-icon"> icons.',
+      "TypeScript types (TableColumn, TableSortDirection, TableRowClickDetail) are exported from '@codechem/components/table.js'.",
+    ],
+    accessibility: [
+      'Give the table an aria-label that describes its data. Mark the column that identifies each row with rowHeader so screen readers announce it with every cell.',
+      'Clickable rows need another way to reach the same action, such as a link or button in the row, because not every assistive technology announces row activation.',
+    ],
+    markup: '<cc-table aria-label="Projects" sort-key="hours" sort-direction="descending"></cc-table>',
+    setup: (root) => {
+      const table = root.querySelector('cc-table') as HTMLElement & { columns: unknown; rows: unknown };
+      table.columns = [
+        { key: 'project', label: 'Project', sortable: true, rowHeader: true },
+        { key: 'owner', label: 'Owner' },
+        { key: 'hours', label: 'Hours', sortable: true, align: 'end' },
+      ];
+      table.rows = [
+        { project: 'Website redesign', owner: 'John Doe', hours: 120 },
+        { project: 'Mobile app', owner: 'John Doe', hours: 340 },
+        { project: 'Data migration', owner: 'John Doe', hours: 48 },
+      ];
+    },
+    javascript:
+      "const table = document.querySelector('cc-table');\ntable.columns = [\n  { key: 'project', label: 'Project', sortable: true, rowHeader: true },\n  { key: 'owner', label: 'Owner' },\n  { key: 'hours', label: 'Hours', sortable: true, align: 'end' },\n];\ntable.rows = projects; // any array of objects\ntable.addEventListener('change', () => console.log(table.sortKey, table.sortDirection));",
+    related: ['Table header', 'Pagination'],
+    notes: {
+      columns: 'Column definitions: key, label, sortable, rowHeader, align, width, value(), render(), compare().',
+      rows: 'Array of plain objects of any shape. It is never modified.',
+      displayRows: 'The rows in display order, after sorting.',
+    },
+  },
+  'cc-table-header': {
+    name: 'Table header',
+    entry: 'table-header',
+    summary: 'Label a table column and let people sort by it.',
+    usage: [
+      'Place each header directly inside a <th scope="col">. The header keeps that cell’s aria-sort in sync with sort.',
+      'Clicking cycles sort from none to ascending, to descending, and back to none, then emits change. The component does not reorder rows; sort the data in your application.',
+      'Each header owns its own sort state. To sort by one column at a time, set sort="none" on the other headers when one changes.',
+      'Set disabled for a column that cannot be sorted. It renders as a plain label with no hover, pressed or focus states.',
+    ],
+    accessibility: [
+      'Use a real <table> with <th scope="col"> cells (or role="columnheader") so screen readers announce the column and its sort direction.',
+      'The sort button is named by the column label. Add aria-label only when the visible label is not enough.',
+    ],
+    markup:
+      '<table>\n  <thead>\n    <tr>\n      <th scope="col"><cc-table-header sort="ascending">Name</cc-table-header></th>\n      <th scope="col"><cc-table-header>Role</cc-table-header></th>\n      <th scope="col"><cc-table-header disabled>Notes</cc-table-header></th>\n    </tr>\n  </thead>\n</table>',
+    javascript:
+      "const headers = document.querySelectorAll('cc-table-header');\nheaders.forEach((header) =>\n  header.addEventListener('change', () => {\n    headers.forEach((other) => {\n      if (other !== header) other.sort = 'none';\n    });\n    console.log(header.textContent, header.sort);\n    // Sort the rows in your application.\n  }),\n);",
+    related: ['Pagination', 'Search bar'],
+    notes: {
+      sort: 'Current sort direction: none, ascending or descending.',
+    },
+  },
 };

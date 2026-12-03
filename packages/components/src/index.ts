@@ -19,3 +19,5 @@ export { CcSwitch } from './switch/cc-switch.js';
 export { CcTab } from './tab/cc-tab.js';
 export { CcCalendar } from './calendar/cc-calendar.js';
 export { CcNavigationDrawer } from './navigation-drawer/cc-navigation-drawer.js';
+export { CcTableHeader } from './table-header/cc-table-header.js';
+export { CcTable } from './table/cc-table.js';

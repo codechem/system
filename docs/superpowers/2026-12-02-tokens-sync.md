@@ -79,8 +79,26 @@ All keep their value: `accent-light` → none, kept as the literal #4ad99b and r
 
 ## Consumers of renamed tokens
 
-98 uses in `packages/components/src` and `apps` (Storybook docs and the site). They all still resolve through the aliases; each is a Step 2 triage entry and should move to the new name in its component's Step 3.
+101 uses in `packages/components/src` and `apps` (Storybook docs and the site), counted after merging `main` with the table and table header (2026-12-03). They all still resolve through the aliases; each is a Step 2 triage entry and should move to the new name in its component's Step 3.
 
+- `--cc-accent-light` (literal; remap by role in Step 3: fills → `accent-low-contrast`, text/icons → `accent-high-contrast`, link underline → `accent-highest-contrast`): 22 uses in 17 files
+  - `apps/storybook/.storybook/preview.ts` (1)
+  - `apps/storybook/src/docs/StylingAndTheming.mdx` (1)
+  - `apps/storybook/src/docs/docs.css` (1)
+  - `packages/components/src/button/cc-button.test.ts` (1)
+  - `packages/components/src/button/cc-button.ts` (2)
+  - `packages/components/src/checkbox/cc-checkbox.test.ts` (1)
+  - `packages/components/src/checkbox/cc-checkbox.ts` (1)
+  - `packages/components/src/chip/cc-chip.test.ts` (1)
+  - `packages/components/src/chip/cc-chip.ts` (1)
+  - `packages/components/src/link/cc-link.test.ts` (1)
+  - `packages/components/src/link/cc-link.ts` (2)
+  - `packages/components/src/navigation-drawer/cc-navigation-drawer.test.ts` (1)
+  - `packages/components/src/navigation-drawer/cc-navigation-drawer.ts` (2)
+  - `packages/components/src/radio/cc-radio.test.ts` (1)
+  - `packages/components/src/radio/cc-radio.ts` (1)
+  - `packages/components/src/tab/cc-tab.test.ts` (2)
+  - `packages/components/src/tab/cc-tab.ts` (2)
 - `--cc-alert-error-lightest` → `--cc-alert-error-highest-contrast`: 0 uses in 0 files
 - `--cc-alert-error-light` → `--cc-alert-error-high-contrast`: 6 uses in 5 files
   - `packages/components/src/alert/cc-alert.ts` (1)
@@ -149,11 +167,10 @@ All keep their value: `accent-light` → none, kept as the literal #4ad99b and r
   - `packages/components/src/badge/cc-badge.ts` (1)
 - `--cc-status-pink-dark` → `--cc-status-pink-low-contrast`: 1 uses in 1 files
   - `packages/components/src/badge/cc-badge.ts` (1)
-- `--cc-typeface-typeface` → `--cc-typeface-font-family`: 31 uses in 26 files
+- `--cc-typeface-typeface` → `--cc-typeface-font-family`: 33 uses in 28 files
   - `apps/site/src/pages/index.astro` (1)
   - `apps/storybook/src/docs/GettingStarted.mdx` (1)
   - `apps/storybook/src/docs/StylingAndTheming.mdx` (1)
-  - `apps/storybook/src/docs/Tokens.mdx` (1)
   - `apps/storybook/src/docs/docs.css` (3)
   - `packages/components/src/accordion/cc-accordion.ts` (1)
   - `packages/components/src/alert/cc-alert.ts` (1)
@@ -173,26 +190,12 @@ All keep their value: `accent-light` → none, kept as the literal #4ad99b and r
   - `packages/components/src/search-bar/cc-search-bar.ts` (1)
   - `packages/components/src/switch/cc-switch.ts` (1)
   - `packages/components/src/tab/cc-tab.ts` (1)
+  - `packages/components/src/table-header/cc-table-header.stories.ts` (1)
+  - `packages/components/src/table-header/cc-table-header.ts` (1)
+  - `packages/components/src/table/cc-table.ts` (1)
   - `packages/components/src/text-input/cc-text-input.ts` (1)
   - `packages/components/src/textarea/cc-textarea.ts` (1)
   - `packages/components/src/tooltip/cc-tooltip.ts` (1)
-- `--cc-accent-light` (literal; remap by role in Step 3: fills → `accent-low-contrast`, text/icons → `accent-high-contrast`, link underline → `accent-highest-contrast`): 21 uses in 16 files
-  - `apps/storybook/src/docs/StylingAndTheming.mdx` (1)
-  - `apps/storybook/src/docs/docs.css` (1)
-  - `packages/components/src/button/cc-button.test.ts` (1)
-  - `packages/components/src/button/cc-button.ts` (2)
-  - `packages/components/src/checkbox/cc-checkbox.test.ts` (1)
-  - `packages/components/src/checkbox/cc-checkbox.ts` (1)
-  - `packages/components/src/chip/cc-chip.test.ts` (1)
-  - `packages/components/src/chip/cc-chip.ts` (1)
-  - `packages/components/src/link/cc-link.test.ts` (1)
-  - `packages/components/src/link/cc-link.ts` (2)
-  - `packages/components/src/navigation-drawer/cc-navigation-drawer.test.ts` (1)
-  - `packages/components/src/navigation-drawer/cc-navigation-drawer.ts` (2)
-  - `packages/components/src/radio/cc-radio.test.ts` (1)
-  - `packages/components/src/radio/cc-radio.ts` (1)
-  - `packages/components/src/tab/cc-tab.test.ts` (2)
-  - `packages/components/src/tab/cc-tab.ts` (2)
 - `--cc-accent-dark` → `--cc-accent-low-contrast`: 8 uses in 7 files
   - `apps/storybook/src/docs/StylingAndTheming.mdx` (1)
   - `packages/components/src/button/cc-button.ts` (1)
@@ -214,6 +217,7 @@ All keep their value: `accent-light` → none, kept as the literal #4ad99b and r
 - Those tests now read the token (decided 2026-12-02): a `tokenRadius('--cc-radius')` probe, built like each file's `tokenColor`, in the chip, list item, text input and textarea tests; `load-tokens` checks that `--cc-radius` is a non-zero pixel length and that the textarea uses it, since comparing the token to itself would not prove the sheet loaded. Only test files changed. After: `tsc` clean, 23 files, 514 tests pass. Mutation: pointing the textarea at a wrong radius fails both the textarea layout and the load-tokens test.
 
 - Storybook: `npm run build-storybook` passes and `test:docs` passes 12/12 (before the `theme.ts` fix, all 12 failed because the preview crashed). In Chrome: Light, Blue and Sharp on the Button story apply to the canvas; Light, Teal and Inter on the Tokens docs page apply too, while the page still prints the defaults (#1a202c, #008854, `radius-sm` 8px, Kumbh Sans) and lists no deprecated names; switching back to the defaults removes every attribute. Outlined and text buttons stay green under other brands because they use the `accent-light` literal until Step 3.
+- After merging `main` (table and table header, docs and baseline; 2026-12-03): no conflicts. `npm run build` and `tsc` pass; 25 files and 595 component tests pass, 51 of them `cc-table`, now running on the new tokens; `build-storybook` passes and `test:docs` 12/12; release-script tests (`node --test scripts/*.test.mjs`) 32/32. The alias grep finds all 35 aliases and the `accent-light` literal in `dist/tokens.css` (36 `Deprecated` entries), and `removedTokens()` against `tokens.before.css` finds 0.
 
 ## Left out
 
