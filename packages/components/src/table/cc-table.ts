@@ -27,7 +27,10 @@ export type TableColumn<Row extends object = object> = {
   value?(row: Row): unknown;
   /** Cell content: text, a DOM node or a Lit template. Strings are shown as text, never parsed as HTML. */
   render?(row: Row, index: number): TableCellContent;
-  /** Custom ascending comparison. Defaults to comparing `value`: numbers, dates, then text; empty values always last. */
+  /**
+   * Custom ascending comparison. Defaults to comparing `value`: numbers, dates, booleans (false first), lists item by
+   * item, then text; empty values and empty lists always last. Objects cannot be compared: use `value` or `compare`.
+   */
   compare?(a: Row, b: Row): number;
 };
 
@@ -38,12 +41,31 @@ const collator = new Intl.Collator(undefined, { numeric: true, sensitivity: 'bas
 const fieldValue = (column: TableColumn, row: object) =>
   column.value ? column.value(row) : (row as Record<string, unknown>)[column.key];
 
-const isEmpty = (value: unknown) =>
-  value === null || value === undefined || value === '' || (typeof value === 'number' && Number.isNaN(value));
+const isEmpty = (value: unknown): boolean =>
+  value === null ||
+  value === undefined ||
+  value === '' ||
+  (typeof value === 'number' && Number.isNaN(value)) ||
+  (Array.isArray(value) && value.every(isEmpty));
+
+const isObject = (value: unknown) =>
+  typeof value === 'object' && value !== null && !(value instanceof Date) && !Array.isArray(value);
+
+const hasObjects = (value: unknown) => isObject(value) || (Array.isArray(value) && value.some(isObject));
 
 const directions: readonly TableSortDirection[] = ['none', 'ascending', 'descending'];
 
-const compareValues = (a: unknown, b: unknown) => {
+const compareValues = (a: unknown, b: unknown): number => {
+  if (Array.isArray(a) || Array.isArray(b)) {
+    const x = Array.isArray(a) ? a : [a];
+    const y = Array.isArray(b) ? b : [b];
+    for (let i = 0; i < Math.min(x.length, y.length); i++) {
+      const order = compareValues(x[i], y[i]);
+      if (order) return order;
+    }
+    return x.length - y.length;
+  }
+  if (typeof a === 'boolean' && typeof b === 'boolean') return Number(a) - Number(b);
   if (typeof a === 'number' && typeof b === 'number') return a - b;
   if (a instanceof Date && b instanceof Date) return a.getTime() - b.getTime();
   return collator.compare(String(a), String(b));
@@ -121,6 +143,9 @@ export class CcTable extends LitElement {
   }
 
   /** @internal */
+  private warnedColumns = new Set<string>();
+
+  /** @internal */
   private displayOrder(): number[] {
     const order = this.rows.map((_, index) => index);
     const column = this.columns.find((c) => c.key === this.sortKey && c.sortable);
@@ -128,6 +153,13 @@ export class CcTable extends LitElement {
     const sign = this.sortDirection === 'descending' ? -1 : 1;
     if (column.compare) return order.sort((a, b) => sign * column.compare!(this.rows[a], this.rows[b]));
     const values = this.rows.map((row) => fieldValue(column, row));
+    if (!this.warnedColumns.has(column.key) && values.some(hasObjects)) {
+      this.warnedColumns.add(column.key);
+      console.warn(
+        `<cc-table>: column "${column.key}" is sortable but its values are objects, which cannot be compared. ` +
+          'Return a number, string, date or boolean (or a list of them) from value(), or add compare().',
+      );
+    }
     return order.sort((a, b) => {
       const empty = Number(isEmpty(values[a])) - Number(isEmpty(values[b]));
       return empty || sign * compareValues(values[a], values[b]);

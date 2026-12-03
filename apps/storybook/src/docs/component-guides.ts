@@ -403,7 +403,8 @@ export const guides: Record<string, ComponentGuide> = {
     summary: 'Show rows of data in columns, with optional sorting and row actions.',
     usage: [
       'Set columns and rows from JavaScript. Each column has a key and a label; by default a cell shows row[key] as text. Use value() to derive the value and render() to return text, a DOM node or a Lit template.',
-      'Mark columns sortable to make their headers sort buttons. Clicking cycles none, ascending, descending, then emits change with sortKey and sortDirection. Numbers, dates and text sort naturally and empty values stay last; pass compare() for anything else.',
+      'Mark columns sortable to make their headers sort buttons. Clicking cycles none, ascending, descending, then emits change with sortKey and sortDirection. Numbers, dates and text sort naturally, booleans sort false first, lists compare item by item, and empty values and empty lists stay last.',
+      'For objects, or lists of objects, decide what the sort means: value: (e) => e.projects.length sorts by count, value: (e) => e.projects.map((p) => p.name).sort() sorts by the names. Pass compare(a, b) (ascending) for anything else. A sortable column whose values are objects logs a console warning, because objects cannot be compared.',
       'Set manual-sort when the server sorts: the table keeps rows in the given order and only reports the sort.',
       'Set clickable-rows to make rows focusable and fire row-click with the row and its index. Clicks on buttons or links inside a row do not trigger it.',
       'Cells render inside the component, so page CSS does not reach custom cell content. Use cc-* components, inline styles or <span class="material-icon"> icons.',

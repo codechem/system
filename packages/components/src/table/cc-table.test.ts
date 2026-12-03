@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
 import { html } from 'lit';
 import '@codechem/tokens/tokens.css';
@@ -194,6 +194,122 @@ describe('cc-table', () => {
       const rows = [3, NaN, 1, null, 0].map((n) => ({ n }));
       const el = await render({ columns: [{ key: 'n', label: 'N', sortable: true }], rows }, 'sort-key="n" sort-direction="ascending"');
       expect(column(el, 0)).toEqual(['0', '1', '3', 'NaN', '']);
+    });
+
+    it('sorts booleans false before true, with null last in both directions', async () => {
+      const rows = [true, null, false, true, false].map((active) => ({ active }));
+      const el = await render({ columns: [{ key: 'active', label: 'Active', sortable: true }], rows }, 'sort-key="active" sort-direction="ascending"');
+      expect(column(el, 0)).toEqual(['false', 'false', 'true', 'true', '']);
+      el.sortDirection = 'descending';
+      await el.updateComplete;
+      expect(column(el, 0)).toEqual(['true', 'true', 'false', 'false', '']);
+    });
+
+    describe('lists', () => {
+      type Person = { name: string; projects: string[] };
+      const people: Person[] = [
+        { name: 'A', projects: ['Web', 'Mobile'] },
+        { name: 'B', projects: ['Api'] },
+        { name: 'C', projects: [] },
+        { name: 'D', projects: ['Api', 'Web'] },
+        { name: 'E', projects: ['Mobile'] },
+      ];
+      const projects: TableColumn<Person> = {
+        key: 'projects',
+        label: 'Projects',
+        sortable: true,
+        render: (p) => p.projects.join(', '),
+      };
+
+      it('compare item by item and put empty lists last in both directions', async () => {
+        const el = await render({ columns: [projects] as TableColumn[], rows: people }, 'sort-key="projects" sort-direction="ascending"');
+        expect(column(el, 0)).toEqual(['Api', 'Api, Web', 'Mobile', 'Web, Mobile', '']);
+        el.sortDirection = 'descending';
+        await el.updateComplete;
+        expect(column(el, 0)).toEqual(['Web, Mobile', 'Mobile', 'Api, Web', 'Api', '']);
+      });
+
+      it('compare numbers in lists as numbers', async () => {
+        const rows = [{ v: [2, 10] }, { v: [2, 9] }, { v: [1] }];
+        const el = await render(
+          { columns: [{ key: 'v', label: 'V', sortable: true, render: (r: { v: number[] }) => r.v.join(' ') }], rows },
+          'sort-key="v" sort-direction="ascending"',
+        );
+        expect(column(el, 0)).toEqual(['1', '2 9', '2 10']);
+      });
+
+      it('compare dates in lists by time, not as text', async () => {
+        const rows = [{ v: [new Date('2027-01-01')] }, { v: [new Date('2026-12-31')] }];
+        const el = await render(
+          { columns: [{ key: 'v', label: 'V', sortable: true, render: (r: { v: Date[] }) => r.v[0].toISOString().slice(0, 10) }], rows },
+          'sort-key="v" sort-direction="ascending"',
+        );
+        expect(column(el, 0)).toEqual(['2026-12-31', '2027-01-01']);
+      });
+
+      it('treat a list of empty values as empty', async () => {
+        const rows = [{ v: [null, ''] }, { v: ['b'] }, { v: ['a'] }];
+        const el = await render(
+          { columns: [{ key: 'v', label: 'V', sortable: true, render: (r: { v: unknown[] }) => r.v.filter(Boolean).join(' ') }], rows },
+          'sort-key="v" sort-direction="descending"',
+        );
+        expect(column(el, 0)).toEqual(['b', 'a', '']);
+      });
+    });
+
+    describe('object values', () => {
+      type Person = { name: string; projects: { name: string }[] };
+      const rows: Person[] = [
+        { name: 'A', projects: [{ name: 'Web' }] },
+        { name: 'B', projects: [{ name: 'Api' }] },
+      ];
+
+      it('warn once per column when sorted without value() or compare(), and keep the order', async () => {
+        const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+        try {
+          const el = await render({
+            columns: [{ key: 'projects', label: 'Projects', sortable: true, render: (p: Person) => p.projects[0].name }],
+            rows,
+          });
+          expect(warn).not.toHaveBeenCalled();
+          el.sortKey = 'projects';
+          el.sortDirection = 'ascending';
+          await el.updateComplete;
+          el.sortDirection = 'descending';
+          await el.updateComplete;
+          expect(warn).toHaveBeenCalledTimes(1);
+          expect(warn.mock.calls[0][0]).toContain('column "projects"');
+          expect(warn.mock.calls[0][0]).toContain('value()');
+          expect(column(el, 0)).toEqual(['Web', 'Api']);
+        } finally {
+          warn.mockRestore();
+        }
+      });
+
+      it('sort and stay quiet with value()', async () => {
+        const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+        try {
+          const el = await render(
+            {
+              columns: [
+                {
+                  key: 'projects',
+                  label: 'Projects',
+                  sortable: true,
+                  value: (p: Person) => p.projects.map((x) => x.name),
+                  render: (p: Person) => p.projects[0].name,
+                },
+              ],
+              rows,
+            },
+            'sort-key="projects" sort-direction="ascending"',
+          );
+          expect(column(el, 0)).toEqual(['Api', 'Web']);
+          expect(warn).not.toHaveBeenCalled();
+        } finally {
+          warn.mockRestore();
+        }
+      });
     });
 
     it('treats an unknown sort-direction as none', async () => {
