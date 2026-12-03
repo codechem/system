@@ -169,7 +169,7 @@ test('every component has consumer guidance, an import example and a public API 
     const entries = Object.values(index.entries).filter(
       (entry) => entry.type === 'docs' && entry.title.startsWith('Components/'),
     );
-    assert.equal(entries.length, 21);
+    assert.equal(entries.length, 23);
     for (const entry of entries) {
       await page.goto(`${base}/iframe.html?id=${entry.id}&viewMode=docs`);
       await page.locator('#storybook-docs h1').waitFor();

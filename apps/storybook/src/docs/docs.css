@@ -229,7 +229,8 @@ body {
   background: var(--cc-background);
   border-color: var(--cc-border-low-contrast);
 }
-.sbdocs-content .cc-table-scroll table {
+.sbdocs-content .cc-table-scroll table,
+.sbdocs-content .cc-example-controls table {
   display: table;
 }
 

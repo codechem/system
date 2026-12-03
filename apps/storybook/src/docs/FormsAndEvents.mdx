@@ -44,6 +44,9 @@ checkbox.addEventListener('change', () => {
 | Checkbox, Switch | `input` / `change` | `element.checked` (boolean) |
 | Radio group | `input` / `change` | `group.value` |
 | Pagination | `change` | `element.page` (one-based) |
+| Table header | `change` | `element.sort` (`none`, `ascending` or `descending`) |
+| Table | `change` | `element.sortKey`, `element.sortDirection` |
+| Table | `row-click` | `event.detail.row`, `event.detail.index` |
 | Filter chip | `change` | `element.selected` |
 | Calendar | `change` after Done | `element.value` (`YYYY-MM-DD`) |
 | Navigation drawer | `select` | `event.detail` (the activated item) |
@@ -80,7 +83,7 @@ form.addEventListener('submit', (event) => {
 
 Disabled controls are not submitted. Checkbox and Switch submit their `value` only when checked. Repeated names can produce multiple entries; use `data.getAll(name)` for a group of checkboxes.
 
-The Calendar currently has no public `name` API. Mirror its committed value into a named hidden input when including it in `FormData`. Chips, tabs, pagination and list items do not submit your application’s selection state automatically.
+The Calendar currently has no public `name` API. Mirror its committed value into a named hidden input when including it in `FormData`. Chips, tabs, pagination, table headers and list items do not submit your application’s selection state automatically.
 
 ## Validate without replacing native behavior
 
