@@ -53,8 +53,8 @@
         "$description": "Deprecated: use --cc-alert-info-high-contrast. Removed in the next breaking release."
       },
       "dark": {
-        "$value": "{Alert.info.lowest contrast}",
-        "$description": "Deprecated: use --cc-alert-info-lowest-contrast. Removed in the next breaking release."
+        "$value": "{Alert.info.low contrast}",
+        "$description": "Deprecated: use --cc-alert-info-low-contrast. Removed in the next breaking release."
       }
     },
     "success": {
@@ -67,8 +67,8 @@
         "$description": "Deprecated: use --cc-alert-success-high-contrast. Removed in the next breaking release."
       },
       "dark": {
-        "$value": "{Alert.success.lowest contrast}",
-        "$description": "Deprecated: use --cc-alert-success-lowest-contrast. Removed in the next breaking release."
+        "$value": "{Alert.success.low contrast}",
+        "$description": "Deprecated: use --cc-alert-success-low-contrast. Removed in the next breaking release."
       }
     }
   },

@@ -81,7 +81,11 @@ Some Figma collections have more than one mode. The default mode of each is what
 
 Values are the Figma mode names in kebab-case. Only collections with more than one mode have an attribute. Set them on `<html>`, not on an inner element: tokens such as `--cc-accent-main` point at others (`--cc-brand-main`) and are resolved where `:root` declares them, so a mode set lower in the page does not reach them.
 
-The fonts other than Kumbh Sans are not bundled; load the one you pick yourself, for example from Google Fonts.
+Only Kumbh Sans is bundled (by `@codechem/components`). `data-cc-font` changes the family name only: if you pick another font, load it yourself, for example from Google Fonts, or the browser falls back to `sans-serif`.
+
+Read the font from `--cc-typeface-font-family`, the canonical token that components use. `--cc-font-family` is its source, the value `data-cc-font` switches.
+
+The Typography collection's Mobile mode is not built yet, so there is no attribute for it.
 
 ## Deprecated names
 

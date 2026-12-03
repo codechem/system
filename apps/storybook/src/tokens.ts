@@ -10,10 +10,18 @@ export type Token = {
   resolved: string;
   /** Token this one points at, if it is an alias */
   alias?: string;
+  /** Kept for one release under its old name; not listed on the page */
+  deprecated: boolean;
 };
 
+// Only the default :root block: tokens.css also holds the data-cc-* mode overrides after it.
+const defaults = /^:root \{([\s\S]*?)^\}/m.exec(raw)?.[1] ?? '';
 const declared = new Map<string, string>();
-for (const [, name, value] of raw.matchAll(/^\s*(--cc-[\w-]+):\s*(.+?);\s*$/gm)) declared.set(name, value);
+const deprecated = new Set<string>();
+for (const [, name, value, comment] of defaults.matchAll(/^\s*(--cc-[\w-]+):\s*(.+?);\s*(\/\*\*.*\*\/)?\s*$/gm)) {
+  declared.set(name, value);
+  if (comment?.includes('Deprecated')) deprecated.add(name);
+}
 
 const resolve = (value: string, seen = new Set<string>()): string =>
   value.replace(/var\((--cc-[\w-]+)\)/g, (match, name: string) => {
@@ -27,15 +35,16 @@ export const tokens: Token[] = [...declared].map(([name, value]) => ({
   value,
   resolved: resolve(value),
   alias: /^var\((--cc-[\w-]+)\)$/.exec(value)?.[1],
+  deprecated: deprecated.has(name),
 }));
 
 const byName = new Map(tokens.map((t) => [t.name, t]));
 
 export const token = (name: string) => byName.get(name);
 
-/** Tokens named `--cc-<prefix>` or `--cc-<prefix>-…`, in tokens.css order. */
+/** Current tokens named `--cc-<prefix>` or `--cc-<prefix>-…`, in tokens.css order. */
 export const group = (prefix: string) =>
-  tokens.filter((t) => t.name === `--cc-${prefix}` || t.name.startsWith(`--cc-${prefix}-`));
+  tokens.filter((t) => !t.deprecated && (t.name === `--cc-${prefix}` || t.name.startsWith(`--cc-${prefix}-`)));
 
 /** Colour tokens only: `text-size-*` shares the `text` prefix with text colours. */
 const isColor = (t: Token) => /^(#|rgba?\()/.test(t.resolved);
