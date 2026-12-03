@@ -75,31 +75,34 @@ For each component, open the old and new component sets side by side: `get_scree
 
 | Component | Code folder | Figma page (old and new file) | Bucket | Owner | Status |
 | --- | --- | --- | --- | --- | --- |
-| Accordion | `accordion` | 920:3154 |  |  | Not triaged |
-| Alert | `alert` | 829:3878 |  |  | Not triaged |
-| Avatar | `avatar` | 337:2711 |  |  | Not triaged |
-| Badge | `badge` | 472:3646 |  |  | Not triaged |
-| Button | `button` | 304:85127 |  |  | Not triaged |
-| Calendar | `calendar` | 1115:293 |  |  | Not triaged |
-| Checkbox | `checkbox` | 373:2255 |  |  | Not triaged |
-| Chip | `chip` | 472:2135 |  |  | Not triaged |
-| Dialog | `dialog` | 373:2257 |  |  | Not triaged |
-| Link | `link` | 1188:3571 |  |  | Not triaged |
-| List item | `list-item` | 330:1871 |  |  | Not triaged |
-| Navigation drawer | `navigation-drawer` | 386:1149 |  |  | Not triaged |
-| Number input stepper | `number-input-stepper` | 337:653 |  |  | Not triaged |
-| Pagination | `pagination` | 337:2638 |  |  | Not triaged |
-| Radio group | `radio` | 513:2383 |  |  | Not triaged |
-| Search bar | `search-bar` | 313:2181 |  |  | Not triaged |
-| Switch | `switch` | 337:2699 |  |  | Not triaged |
-| Tabs | `tab` | 337:2560 |  |  | Not triaged |
-| Table header | `table-header` | 6274:26762 (new file only; already built from it) |  |  | Not triaged |
-| Table | `table` | none: built from the Absence Platform file (`iqdWuxk7IWGg6PbPIYUJ6T`, 2182:22062) |  |  | Not triaged |
-| Text input | `text-input` | 306:19096 |  |  | Not triaged |
-| Textarea | `textarea` | 337:2559 |  |  | Not triaged |
-| Tooltip | `tooltip` | 373:2956 |  |  | Not triaged |
+| Accordion | `accordion` | 920:3154 | Token-only |  | Triaged 2026-12-03 |
+| Alert | `alert` | 829:3878 | Style tweak |  | Triaged 2026-12-03 |
+| Avatar | `avatar` | 337:2711 | Token-only |  | Triaged 2026-12-03 |
+| Badge | `badge` | 472:3646 | Structural |  | Triaged 2026-12-03 |
+| Button | `button` | 304:85127 | Style tweak |  | Triaged 2026-12-03 |
+| Calendar | `calendar` | 1115:293 | Style tweak |  | Triaged 2026-12-03 |
+| Checkbox | `checkbox` | 373:2255 | Style tweak |  | Triaged 2026-12-03 |
+| Chip | `chip` | 472:2135 | Style tweak |  | Triaged 2026-12-03 |
+| Dialog | `dialog` | 373:2257 | Style tweak |  | Triaged 2026-12-03 |
+| Link | `link` | 1188:3571 | Structural |  | Triaged 2026-12-03 |
+| List item | `list-item` | 330:1871 | Style tweak |  | Triaged 2026-12-03 |
+| Navigation drawer | `navigation-drawer` | 386:1149 | Style tweak |  | Triaged 2026-12-03 |
+| Number input stepper | `number-input-stepper` | 337:653 | Style tweak |  | Triaged 2026-12-03 |
+| Pagination | `pagination` | 337:2638 | Structural |  | Triaged 2026-12-03 |
+| Radio group | `radio` | 513:2383 | Style tweak |  | Triaged 2026-12-03 |
+| Search bar | `search-bar` | 313:2181 | Style tweak |  | Triaged 2026-12-03 |
+| Switch | `switch` | 337:2699 | Style tweak |  | Triaged 2026-12-03 |
+| Tabs | `tab` | 337:2560 | Style tweak |  | Triaged 2026-12-03 |
+| Table header | `table-header` | 6274:26762 (new file only; already built from it) | Style tweak |  | Triaged 2026-12-03 |
+| Table | `table` | none: built from the Absence Platform file (`iqdWuxk7IWGg6PbPIYUJ6T`, 2182:22062) | Unchanged |  | Triaged 2026-12-03 |
+| Text input | `text-input` | 306:19096 | Style tweak |  | Triaged 2026-12-03 |
+| Textarea | `textarea` | 337:2559 | Style tweak |  | Triaged 2026-12-03 |
+| Tooltip | `tooltip` | 373:2956 | Structural |  | Triaged 2026-12-03 |
+| Favourite button | none yet | 304:85127 (set 3866:9187) | New component |  | Triaged 2026-12-03 |
+| Split button | none yet | 304:85127 (set 6275:27663, new file only) | New component |  | Triaged 2026-12-03 |
+| Scrollbar | none yet | 769:2687 (set 769:2698) | New component |  | Triaged 2026-12-03 |
 
-The new file is a copy of the old one, so every page keeps its id; one column covers both. Scrollbar (769:2687) is the only component page with no code; it is out of scope unless the team decides otherwise. Table has no page in the design-system file: triage it against the Table header page and the token diff only.
+The new file is a copy of the old one, so every page keeps its id; one column covers both. Table has no page in the design-system file: triage it against the Table header page and the token diff only. Favourite button, Split button and Scrollbar have no code yet and go through `create-cc-component` (decided 2026-12-03). The per-component differences behind each bucket are in [the 2026-12-03 triage](superpowers/2026-12-03-component-triage.md).
 
 ## Step 3: Update a component
 
