@@ -37,3 +37,6 @@ storybook-static/
 
 # Astro generated types
 .astro/
+
+# Figma update baselines: screenshots are regenerated from the tagged commit, not committed
+docs/baseline/**/*.png
