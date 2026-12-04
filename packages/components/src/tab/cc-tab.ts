@@ -50,15 +50,25 @@ export class CcTab extends LitElement {
       --_edge: inset 0 -2px 0 var(--_stroke);
     }
     :host([selected]) {
-      --_fg: var(--cc-accent-light);
+      --_fg: var(--cc-accent-high-contrast);
     }
     :host([type='enclosed'][selected]) {
       --_edge:
         inset 2px 0 0 var(--_stroke), inset -2px 0 0 var(--_stroke), inset 0 2px 0 var(--_stroke);
     }
     :host([type='line'][selected]) {
-      --_stroke: var(--cc-accent-light);
+      --_stroke: var(--cc-accent-high-contrast);
       --_edge: inset 0 -3px 0 var(--_stroke);
+    }
+    :host([disabled]) {
+      --_fg: var(--cc-text-disabled);
+      --_stroke: var(--cc-border-lowest-contrast);
+    }
+    :host([disabled][selected]) {
+      --_fg: var(--cc-accent-lowest-contrast);
+    }
+    :host([type='line'][disabled][selected]) {
+      --_stroke: var(--cc-accent-lowest-contrast);
     }
     :host([hidden]) {
       display: none;
@@ -75,7 +85,7 @@ export class CcTab extends LitElement {
       background: transparent;
       color: var(--_fg);
       box-shadow: var(--_edge);
-      font-family: var(--cc-typeface-typeface);
+      font-family: var(--cc-typeface-font-family);
       font-weight: var(--cc-font-weight-medium);
       font-size: var(--cc-text-size-body-md);
       line-height: var(--cc-line-height-body-md);
@@ -94,7 +104,6 @@ export class CcTab extends LitElement {
       outline-offset: var(--cc-unit-0-5x);
     }
     button:disabled {
-      opacity: 0.4;
       cursor: not-allowed;
     }
   `;
