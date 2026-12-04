@@ -65,6 +65,9 @@ export class CcRadio extends LitElement {
         --_color: var(--cc-accent-high-contrast);
         --_color-hover: var(--cc-accent-main);
       }
+      :host(:focus-visible:not([checked])) {
+        --_color: var(--cc-border-low-contrast);
+      }
       :host([hidden]) {
         display: none;
       }
@@ -99,9 +102,9 @@ export class CcRadio extends LitElement {
 
       :host([disabled]) {
         cursor: not-allowed;
-        opacity: 0.4;
-        --_color: var(--cc-border-medium-contrast);
-        --_color-hover: var(--cc-border-medium-contrast);
+        color: var(--cc-text-disabled);
+        --_color: var(--cc-border-lowest-contrast);
+        --_color-hover: var(--cc-border-lowest-contrast);
       }
       :host([disabled]:active) .box {
         opacity: 1;

@@ -206,11 +206,18 @@ describe('cc-radio', () => {
     expect(getComputedStyle(icon(radio('phone'))).color).toBe(tokenColor('--cc-border-low-contrast'));
   });
 
-  it('turns grey when disabled and selected, like Figma', async () => {
-    await render(`<cc-radio-group value="a"><cc-radio value="a" disabled>A</cc-radio></cc-radio-group>`);
-    expect(getComputedStyle(icon(radio('a'))).color).toBe(tokenColor('--cc-border-medium-contrast'));
-    expect(getComputedStyle(radio('a')).opacity).toBe('0.4');
-  });
+  it.each(['a', ''])(
+    'uses border-lowest-contrast and a text-disabled label without opacity when disabled (group value="%s")',
+    async (value) => {
+      await render(`<cc-radio-group value="${value}"><cc-radio value="a" disabled>A</cc-radio></cc-radio-group>`);
+      expect(radio('a').checked).toBe(value === 'a');
+      expect(getComputedStyle(icon(radio('a'))).color).toBe(tokenColor('--cc-border-lowest-contrast'));
+      expect(getComputedStyle(radio('a')).opacity).toBe('1');
+      expect(getComputedStyle(radio('a')).color).toBe(tokenColor('--cc-text-disabled'));
+      await userEvent.hover(radio('a'), { force: true });
+      expect(getComputedStyle(icon(radio('a'))).color).toBe(tokenColor('--cc-border-lowest-contrast'));
+    },
+  );
 
   it('is a 40px box with a 24px icon, like Figma', async () => {
     const el = (await render(`<cc-radio-group>${options}</cc-radio-group>`)) && radio('email');
@@ -237,8 +244,8 @@ describe('cc-radio', () => {
 
   it.each([
     ['phone', 'phone', '--cc-accent-high-contrast'],
-    ['', 'email', '--cc-border-medium-contrast'],
-  ])('with value="%s", keyboard focus on %s keeps %s', async (value, focused, token) => {
+    ['', 'email', '--cc-border-low-contrast'],
+  ])('with value="%s", keyboard focus on %s shows %s', async (value, focused, token) => {
     document.body.innerHTML = `<button>Before</button><cc-radio-group value="${value}">${options}</cc-radio-group>`;
     await document.querySelector<CcRadioGroup>('cc-radio-group')!.updateComplete;
     document.querySelector('button')!.focus();
