@@ -52,7 +52,7 @@ export class CcRadio extends LitElement {
         align-items: center;
         cursor: pointer;
         outline: none;
-        font-family: var(--cc-typeface-typeface);
+        font-family: var(--cc-typeface-font-family);
         font-weight: var(--cc-font-weight-regular);
         font-size: var(--cc-text-size-label-m);
         line-height: var(--cc-line-height-label-m);
@@ -62,7 +62,7 @@ export class CcRadio extends LitElement {
         --_color-hover: var(--cc-border-low-contrast);
       }
       :host([checked]) {
-        --_color: var(--cc-accent-light);
+        --_color: var(--cc-accent-high-contrast);
         --_color-hover: var(--cc-accent-main);
       }
       :host([hidden]) {

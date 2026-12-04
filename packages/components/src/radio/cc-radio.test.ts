@@ -199,7 +199,7 @@ describe('cc-radio', () => {
   it('uses the Figma colours', async () => {
     await render(`<cc-radio-group value="email">${options}</cc-radio-group>`);
     expect(getComputedStyle(icon(radio('phone'))).color).toBe(tokenColor('--cc-border-medium-contrast'));
-    expect(getComputedStyle(icon(radio('email'))).color).toBe(tokenColor('--cc-accent-light'));
+    expect(getComputedStyle(icon(radio('email'))).color).toBe(tokenColor('--cc-accent-high-contrast'));
     await userEvent.hover(radio('email'));
     expect(getComputedStyle(icon(radio('email'))).color).toBe(tokenColor('--cc-accent-main'));
     await userEvent.hover(radio('phone'));
@@ -233,5 +233,17 @@ describe('cc-radio', () => {
     const ring = getComputedStyle(icon(radio('email')), '::after');
     expect(ring.outlineStyle).toBe('solid');
     expect(ring.outlineColor).toBe(tokenColor('--cc-border-focus'));
+  });
+
+  it.each([
+    ['phone', 'phone', '--cc-accent-high-contrast'],
+    ['', 'email', '--cc-border-medium-contrast'],
+  ])('with value="%s", keyboard focus on %s keeps %s', async (value, focused, token) => {
+    document.body.innerHTML = `<button>Before</button><cc-radio-group value="${value}">${options}</cc-radio-group>`;
+    await document.querySelector<CcRadioGroup>('cc-radio-group')!.updateComplete;
+    document.querySelector('button')!.focus();
+    await userEvent.tab();
+    expect(radio(focused).matches(':focus-visible')).toBe(true);
+    expect(getComputedStyle(icon(radio(focused))).color).toBe(tokenColor(token));
   });
 });
