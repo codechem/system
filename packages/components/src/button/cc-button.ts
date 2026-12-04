@@ -66,25 +66,30 @@ export class CcButton extends LitElement {
     :host {
       display: inline-block;
       --_bg: var(--cc-accent-main);
-      --_bg-hover: var(--cc-accent-dark);
-      --_fg: var(--cc-text-high-emphasis);
-      --_tone: var(--cc-accent-light);
-      --_stroke: var(--cc-accent-light);
-      --_tint: color-mix(in srgb, var(--cc-accent-transparent) 60%, transparent); 
+      --_bg-hover: var(--cc-accent-low-contrast);
+      --_bg-pressed: var(--_bg-hover);
+      --_fg: var(--cc-text-constant-white);
+      --_tone: var(--cc-accent-high-contrast);
+      --_stroke: var(--cc-accent-high-contrast);
+      --_tint: color-mix(in srgb, var(--cc-accent-transparent) 50%, transparent);
+      --_tint-hover: var(--_tint);
     }
     :host([color='destructive']) {
       --_bg: var(--cc-alert-error-main);
-      --_bg-hover: var(--cc-alert-error-dark);
-      --_tone: var(--cc-alert-error-light);
-      --_stroke: var(--cc-alert-error-light);
+      --_bg-hover: var(--cc-alert-error-low-contrast);
+      --_tone: var(--cc-alert-error-high-contrast);
+      --_stroke: var(--cc-alert-error-high-contrast);
       --_tint: color-mix(in srgb, var(--cc-alert-error-transparent) 60%, transparent);
     }
     :host([color='secondary']) {
       --_bg: var(--cc-surface-surface-highlight);
-      --_bg-hover: var(--cc-surface-surface-2);
+      --_bg-hover: var(--cc-surface-surface-1);
+      --_bg-pressed: var(--cc-surface-surface-2);
+      --_fg: var(--cc-text-high-emphasis);
       --_tone: var(--cc-text-medium-emphasis);
       --_stroke: var(--cc-border-medium-contrast);
       --_tint: color-mix(in srgb, var(--cc-surface-surface-highlight-transparent) 50%, transparent);
+      --_tint-hover: var(--cc-surface-surface-1);
     }
     :host([variant='accent']) {
       --_bg: var(--cc-surface-surface-2);
@@ -128,7 +133,7 @@ export class CcButton extends LitElement {
       padding: var(--_py) var(--_px);
       border: none;
       border-radius: var(--cc-radius);
-      font-family: var(--cc-typeface-typeface);
+      font-family: var(--cc-typeface-font-family);
       font-weight: var(--cc-font-weight-semi-bold);
       font-size: var(--_font-size);
       line-height: var(--_line-height);
@@ -152,11 +157,16 @@ export class CcButton extends LitElement {
     }
     :host([variant='outlined']) button:hover,
     :host([variant='text']) button:hover {
-      background: var(--_tint);
+      background: var(--_tint-hover);
     }
 
     button:active {
       opacity: 0.7;
+      background: var(--_bg-pressed);
+    }
+    :host([variant='outlined']) button:active,
+    :host([variant='text']) button:active {
+      background: var(--_tint);
     }
     :host([variant='accent']) button:active:not(:disabled) {
       background: var(--cc-surface-surface-shade);
