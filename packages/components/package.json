@@ -111,6 +111,7 @@
       "types": "./dist/avatar/cc-avatar.d.ts",
       "default": "./dist/avatar/cc-avatar.js"
     },
+    "./fonts.css": "./dist/fonts/fonts.css",
     "./table-header.js": {
       "types": "./dist/table-header/cc-table-header.d.ts",
       "default": "./dist/table-header/cc-table-header.js"
