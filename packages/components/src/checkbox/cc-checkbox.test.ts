@@ -24,7 +24,8 @@ const tokenColor = (token: string) => {
   return getComputedStyle(probe).color;
 };
 
-afterEach(() => {
+afterEach(async () => {
+  await userEvent.unhover(document.body);
   document.body.innerHTML = '';
 });
 
@@ -99,7 +100,66 @@ describe('cc-checkbox', () => {
     expect(getComputedStyle(icon(el)).color).toBe(tokenColor('--cc-border-medium-contrast'));
     el.checked = true;
     await el.updateComplete;
-    expect(getComputedStyle(icon(el)).color).toBe(tokenColor('--cc-accent-light'));
+    expect(getComputedStyle(icon(el)).color).toBe(tokenColor('--cc-accent-high-contrast'));
+  });
+
+  describe('state colours, as bound in the new Figma file', () => {
+    const color = (el: CcCheckbox) => getComputedStyle(icon(el)).color;
+    const label = (el: CcCheckbox) => getComputedStyle(el.shadowRoot!.querySelector('label')!);
+
+    it.each([
+      [false, '--cc-border-low-contrast'],
+      [true, '--cc-accent-low-contrast'],
+    ])('hover with checked=%s turns the box %s', async (checked, token) => {
+      const el = await render(`<cc-checkbox ${checked ? 'checked' : ''}>Remember me</cc-checkbox>`);
+      el.checked = checked;
+      await el.updateComplete;
+      await userEvent.hover(el);
+      expect(color(el)).toBe(tokenColor(token));
+    });
+
+    it('keyboard focus turns an unchecked box low-contrast and keeps a checked box high-contrast', async () => {
+      const el = await render('<cc-checkbox>Remember me</cc-checkbox>');
+      await userEvent.tab();
+      expect(input(el).matches(':focus-visible')).toBe(true);
+      expect(color(el)).toBe(tokenColor('--cc-border-low-contrast'));
+      await userEvent.keyboard(' ');
+      await el.updateComplete;
+      expect(color(el)).toBe(tokenColor('--cc-accent-high-contrast'));
+    });
+
+    it.each([
+      [false, '--cc-border-lowest-contrast'],
+      [true, '--cc-accent-lowest-contrast'],
+    ])('disabled with checked=%s uses %s and no opacity', async (checked, token) => {
+      const el = await render('<cc-checkbox disabled>Remember me</cc-checkbox>');
+      el.checked = checked;
+      await el.updateComplete;
+      expect(color(el)).toBe(tokenColor(token));
+      expect(label(el).opacity).toBe('1');
+      expect(label(el).color).toBe(tokenColor('--cc-text-disabled'));
+      await userEvent.hover(el, { force: true });
+      expect(color(el)).toBe(tokenColor(token));
+    });
+
+    it('uses the disabled colours inside a disabled fieldset', async () => {
+      document.body.innerHTML = '<fieldset disabled><cc-checkbox checked>Remember me</cc-checkbox></fieldset>';
+      const el = document.querySelector('cc-checkbox')!;
+      await el.updateComplete;
+      expect(color(el)).toBe(tokenColor('--cc-accent-lowest-contrast'));
+      expect(label(el).color).toBe(tokenColor('--cc-text-disabled'));
+    });
+
+    it('keeps the enabled label in text-high-emphasis', async () => {
+      document.documentElement.setAttribute('data-cc-theme', 'light');
+      try {
+        const el = await render('<cc-checkbox>Remember me</cc-checkbox>');
+        expect(label(el).color).toBe(tokenColor('--cc-text-high-emphasis'));
+        expect(label(el).color).not.toBe(tokenColor('--cc-text-disabled'));
+      } finally {
+        document.documentElement.removeAttribute('data-cc-theme');
+      }
+    });
   });
 
   it.each([
@@ -146,7 +206,8 @@ describe('cc-checkbox', () => {
       expect(el.checked).toBe(false);
       expect(onInput).not.toHaveBeenCalled();
       expect(onChange).not.toHaveBeenCalled();
-      expect(getComputedStyle(el.shadowRoot!.querySelector('label')!).opacity).toBe('0.4');
+      expect(getComputedStyle(el.shadowRoot!.querySelector('label')!).color).toBe(tokenColor('--cc-text-disabled'));
+      expect(getComputedStyle(icon(el)).color).toBe(tokenColor('--cc-border-lowest-contrast'));
     });
 
     it('follows fieldset changes without changing its own disabled attribute', async () => {
