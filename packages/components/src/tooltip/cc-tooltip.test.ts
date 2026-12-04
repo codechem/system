@@ -39,6 +39,7 @@ const tokenColor = (prop: 'color' | 'backgroundColor', value: string) => {
 afterEach(async () => {
   await userEvent.unhover(document.body);
   document.body.innerHTML = '';
+  document.documentElement.removeAttribute('data-cc-theme');
 });
 
 describe('cc-tooltip', () => {
@@ -106,11 +107,74 @@ describe('cc-tooltip', () => {
     const el = await render('<button id="save">Save</button><cc-tooltip for="save">Save the draft</cc-tooltip>');
     el.show();
     const style = getComputedStyle(bubble(el));
-    expect(style.backgroundColor).toBe(tokenColor('backgroundColor', 'var(--cc-palette-black)'));
-    expect(style.color).toBe(tokenColor('color', 'var(--cc-text-high-emphasis)'));
+    expect(style.backgroundColor).toBe(tokenColor('backgroundColor', 'var(--cc-surface-surface-floating)'));
+    expect(style.color).toBe(tokenColor('color', 'var(--cc-text-inverse)'));
     expect(style.fontSize).toBe('14px');
     expect(style.padding).toBe('4px 8px');
     expect(bubble(el).getBoundingClientRect().height).toBe(28);
+  });
+
+  it('inverts in the Light theme: dark bubble, light text', async () => {
+    document.documentElement.setAttribute('data-cc-theme', 'light');
+    const el = await render('<button id="save">Save</button><cc-tooltip for="save" supporting-text="Last saved">Save the draft</cc-tooltip>');
+    el.show();
+    const style = getComputedStyle(bubble(el));
+    expect(style.backgroundColor).toBe(tokenColor('backgroundColor', 'var(--cc-surface-surface-floating)'));
+    expect(style.color).toBe(tokenColor('color', 'var(--cc-text-inverse)'));
+    expect(style.backgroundColor).not.toBe(tokenColor('backgroundColor', 'var(--cc-palette-white)'));
+    expect(style.color).toBe(tokenColor('color', 'var(--cc-palette-white)'));
+    const supporting = getComputedStyle(el.shadowRoot!.querySelector('.supporting')!).color;
+    expect(supporting).toBe(tokenColor('color', 'var(--cc-text-inverse-low-emphasis)'));
+    expect(supporting).not.toBe(tokenColor('color', 'var(--cc-text-low-emphasis)'));
+  });
+
+  it('draws no supporting text by default', async () => {
+    const el = await render('<button id="save">Save</button><cc-tooltip for="save">Save the draft</cc-tooltip>');
+    expect(el.supportingText).toBe('');
+    expect(el.shadowRoot!.querySelector('.supporting')).toBeNull();
+  });
+
+  it('draws the supporting text under the label with its own colour and text style', async () => {
+    const el = await render(
+      '<button id="save">Save</button><cc-tooltip for="save" supporting-text="Last saved 2 minutes ago">Save the draft</cc-tooltip>',
+    );
+    el.show();
+    const supporting = el.shadowRoot!.querySelector<HTMLElement>('.supporting')!;
+    expect(supporting.textContent).toBe('Last saved 2 minutes ago');
+    const style = getComputedStyle(supporting);
+    expect(style.color).toBe(tokenColor('color', 'var(--cc-text-inverse-low-emphasis)'));
+    expect(style.fontSize).toBe('12px');
+    expect(style.lineHeight).toBe('16px');
+    expect(style.whiteSpace).toBe('nowrap');
+    const label = el.shadowRoot!.querySelector('.label')!.getBoundingClientRect();
+    const line = supporting.getBoundingClientRect();
+    expect(line.top - label.bottom).toBeCloseTo(2, 1);
+    expect(line.left).toBeCloseTo(label.left, 1);
+    expect(bubble(el).getBoundingClientRect().height).toBeCloseTo(46, 1);
+  });
+
+  it.each(['<button id="save">Save</button>', '<cc-button id="save">Save</cc-button>'])(
+    'adds the supporting text to the description of %s and follows changes',
+    async (trigger) => {
+      const el = await render(`${trigger}<cc-tooltip for="save" supporting-text="Last saved 2 minutes ago">Save the draft</cc-tooltip>`);
+      expect(await axDescription('button', 'Save')).toBe('Save the draft Last saved 2 minutes ago');
+      el.supportingText = 'Not saved yet';
+      await el.updateComplete;
+      expect(await axDescription('button', 'Save')).toBe('Save the draft Not saved yet');
+      el.supportingText = '';
+      await el.updateComplete;
+      expect(await axDescription('button', 'Save')).toBe('Save the draft');
+    },
+  );
+
+  it('updates and removes the supporting text when the attribute changes', async () => {
+    const el = await render('<button id="save">Save</button><cc-tooltip for="save" supporting-text="One">Tip</cc-tooltip>');
+    el.supportingText = 'Two';
+    await el.updateComplete;
+    expect(el.shadowRoot!.querySelector('.supporting')!.textContent).toBe('Two');
+    el.removeAttribute('supporting-text');
+    await el.updateComplete;
+    expect(el.shadowRoot!.querySelector('.supporting')).toBeNull();
   });
 
   it.each([
