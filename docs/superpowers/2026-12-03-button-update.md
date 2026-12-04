@@ -19,7 +19,7 @@ Compared with the old file by variable ID. The Medium variants of both sets, for
 | Filled Secondary pressed | opacity only | `surface-2` background |
 | Text Secondary hover, Button and Icon Button | transparent tint | `surface-1` |
 | Outlined Secondary hover, Icon Button | transparent tint | `surface-1` |
-| Outlined Secondary hover, Button | transparent tint | unchanged (see Designer questions) |
+| Outlined Secondary hover, Button | transparent tint | unchanged, coded as `surface-1` (see Figma fixes for the designer) |
 | Accent icon-only icon | `Accent/light` | `Accent/high contrast` |
 | Filled Secondary background | `surface-highlight` (stale id `182:12370`) | `surface-highlight` (`5125:21162`), same token |
 | Filled states, all colors | no stroke | 1 px `Border/subtle` at 0 % opacity, not coded (decision 2) |
@@ -78,8 +78,10 @@ No change to attributes, defaults, slots, parts, events or stories.
   - Dark: Outlined Secondary hover fills with `surface-1`; Text Primary hover shows the 50 % green tint.
   - Tab shows the green focus ring.
 
-## Designer questions
+## Figma fixes for the designer
 
-1. **Outlined Secondary hover:** the Icon Button set moved it to `surface-1`, but the Button set left it on the transparent tint. Every other Secondary hover (Filled and Text, in both sets) moved to `surface-1`, so the code uses `surface-1` for Outlined in both sets. Should the Button set be updated to match?
-2. **Icon Button Small, Filled Secondary, Hovered** (Square and Round) is still bound to `surface-2`, while every other size and the Button set use `surface-1`. Coded as `surface-1` for all sizes. Slip?
-3. **Invisible stroke:** the Filled states carry a 1 px `Border/subtle` stroke at 0 % opacity. Not coded (decision 2). Placeholder for a real border, or can it be removed?
+All three were confirmed with the designer. The code stays as it is, and the Figma file should be updated to match it.
+
+1. **Outlined Secondary hover, Button set:** rebind it from the transparent tint to `surface-1`, as the Icon Button set and every other Secondary hover already are. Code: `surface-1` in both sets.
+2. **Icon Button Small, Filled Secondary, Hovered** (Square and Round): rebind it from `surface-2` to `surface-1`, like every other size and the Button set. Code: `surface-1` for all sizes.
+3. **Invisible stroke:** remove the 1 px `Border/subtle` stroke at 0 % opacity from the Filled states. It isn't coded (decision 2), and nothing changes in code.
