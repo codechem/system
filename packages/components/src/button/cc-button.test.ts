@@ -35,6 +35,14 @@ async function mouse(target: HTMLElement, type: 'mousePressed' | 'mouseReleased'
 
 const icon = '<span class="material-icon" aria-hidden="true">close</span>';
 
+const mix = (token: string, percent: number) => {
+  const probe = document.createElement('div');
+  probe.style.backgroundColor = `color-mix(in srgb, var(${token}) ${percent}%, transparent)`;
+  document.body.append(probe);
+  return getComputedStyle(probe).backgroundColor;
+};
+const bg = (b: CcButton) => getComputedStyle(inner(b)).backgroundColor;
+
 afterEach(async () => {
   document.body.innerHTML = '';
   await userEvent.unhover(document.body);
@@ -171,9 +179,9 @@ describe('cc-button', () => {
 
   describe('accent variant', () => {
     it.each([
-      ['primary', '--cc-accent-light'],
+      ['primary', '--cc-accent-high-contrast'],
       ['secondary', '--cc-text-high-emphasis'],
-      ['destructive', '--cc-alert-error-light'],
+      ['destructive', '--cc-alert-error-high-contrast'],
     ] as const)('color=%s uses surface-2 and the Figma icon colour', async (color, token) => {
       const [b] = await render(`<cc-button icon-only variant="accent" color="${color}" aria-label="Add">${icon}</cc-button>`);
       expect(getComputedStyle(inner(b)).backgroundColor).toBe(tokenValue('backgroundColor', '--cc-surface-surface-2'));
@@ -193,6 +201,84 @@ describe('cc-button', () => {
     it('stays at surface-2 when disabled', async () => {
       const [b] = await render(`<cc-button icon-only variant="accent" disabled aria-label="Add">${icon}</cc-button>`);
       expect(getComputedStyle(inner(b)).backgroundColor).toBe(tokenValue('backgroundColor', '--cc-surface-surface-2'));
+    });
+  });
+
+  describe('colours, as bound in the new Figma file', () => {
+    it.each([
+      ['primary', '--cc-text-constant-white'],
+      ['destructive', '--cc-text-constant-white'],
+      ['secondary', '--cc-text-high-emphasis'],
+    ] as const)('filled %s label uses %s', async (color, token) => {
+      const [b] = await render(`<cc-button color="${color}">Save</cc-button>`);
+      expect(getComputedStyle(inner(b)).color).toBe(tokenValue('color', token));
+    });
+
+    it('keeps primary and destructive filled labels white in the Light theme, and secondary dark', async () => {
+      // In Dark, constant-white and high-emphasis are both white; only Light tells them apart.
+      document.documentElement.setAttribute('data-cc-theme', 'light');
+      try {
+        const [primary, destructive, secondary] = await render(
+          '<cc-button>Save</cc-button><cc-button color="destructive">Delete</cc-button><cc-button color="secondary">Cancel</cc-button>',
+        );
+        expect(getComputedStyle(inner(primary)).color).toBe('rgb(255, 255, 255)');
+        expect(getComputedStyle(inner(destructive)).color).toBe('rgb(255, 255, 255)');
+        expect(getComputedStyle(inner(secondary)).color).toBe(tokenValue('color', '--cc-text-high-emphasis'));
+        expect(getComputedStyle(inner(secondary)).color).not.toBe('rgb(255, 255, 255)');
+      } finally {
+        document.documentElement.removeAttribute('data-cc-theme');
+      }
+    });
+
+    it.each(['outlined', 'text'])('%s primary label uses accent-high-contrast', async (variant) => {
+      const [b] = await render(`<cc-button variant="${variant}">Save</cc-button>`);
+      expect(getComputedStyle(inner(b)).color).toBe(tokenValue('color', '--cc-accent-high-contrast'));
+    });
+
+    it('outlined primary stroke uses accent-high-contrast', async () => {
+      const [b] = await render('<cc-button variant="outlined">Save</cc-button>');
+      expect(getComputedStyle(inner(b)).boxShadow).toContain(tokenValue('color', '--cc-accent-high-contrast'));
+    });
+
+    it.each(['outlined', 'text'])('%s primary hover tint is accent-transparent at 50%%', async (variant) => {
+      const [b] = await render(`<cc-button variant="${variant}">Save</cc-button>`);
+      await userEvent.hover(inner(b));
+      await expect.poll(() => bg(b)).toBe(mix('--cc-accent-transparent', 50));
+    });
+
+    it('destructive hover tint stays at 60%', async () => {
+      const [b] = await render('<cc-button variant="text" color="destructive">Delete</cc-button>');
+      await userEvent.hover(inner(b));
+      await expect.poll(() => bg(b)).toBe(mix('--cc-alert-error-transparent', 60));
+    });
+
+    it('filled primary hover uses accent-low-contrast', async () => {
+      const [b] = await render('<cc-button>Save</cc-button>');
+      await userEvent.hover(inner(b));
+      await expect.poll(() => bg(b)).toBe(tokenValue('backgroundColor', '--cc-accent-low-contrast'));
+    });
+
+    it('filled secondary goes to surface-1 on hover and surface-2 while pressed', async () => {
+      const [b] = await render('<cc-button color="secondary">Cancel</cc-button>');
+      await userEvent.hover(inner(b));
+      await expect.poll(() => bg(b)).toBe(tokenValue('backgroundColor', '--cc-surface-surface-1'));
+      await mouse(inner(b), 'mousePressed');
+      expect(bg(b)).toBe(tokenValue('backgroundColor', '--cc-surface-surface-2'));
+      await mouse(inner(b), 'mouseReleased');
+    });
+
+    it.each([
+      ['text', ''],
+      ['outlined', ''],
+      ['text', ' icon-only aria-label="Add"'],
+      ['outlined', ' icon-only aria-label="Add"'],
+    ])('%s secondary%s goes to surface-1 on hover and keeps the tint while pressed', async (variant, extra) => {
+      const [b] = await render(`<cc-button variant="${variant}" color="secondary"${extra}>${extra ? icon : 'Cancel'}</cc-button>`);
+      await userEvent.hover(inner(b));
+      await expect.poll(() => bg(b)).toBe(tokenValue('backgroundColor', '--cc-surface-surface-1'));
+      await mouse(inner(b), 'mousePressed');
+      expect(bg(b)).toBe(mix('--cc-surface-surface-highlight-transparent', 50));
+      await mouse(inner(b), 'mouseReleased');
     });
   });
 });
