@@ -101,13 +101,13 @@ describe('cc-tab', () => {
   it('disables the inner button', async () => {
     const el = await render('<cc-tab disabled>Overview</cc-tab>');
     expect(button(el).disabled).toBe(true);
-    expect(getComputedStyle(button(el)).opacity).toBe('0.4');
+    expect(getComputedStyle(button(el)).opacity).toBe('1');
     expect(getComputedStyle(button(el)).cursor).toBe('not-allowed');
   });
 
   it('colours the label accent when selected and low emphasis otherwise', async () => {
     const selected = await render('<cc-tab selected>Overview</cc-tab>');
-    expect(getComputedStyle(button(selected)).color).toBe(tokenColor('--cc-accent-light'));
+    expect(getComputedStyle(button(selected)).color).toBe(tokenColor('--cc-accent-high-contrast'));
     const unselected = await render('<cc-tab>Overview</cc-tab>');
     expect(getComputedStyle(button(unselected)).color).toBe(tokenColor('--cc-text-low-emphasis'));
   });
@@ -124,8 +124,47 @@ describe('cc-tab', () => {
 
   it('draws the selected line underline as 3px accent', async () => {
     const el = await render('<cc-tab type="line" selected>Overview</cc-tab>');
-    const accent = tokenColor('--cc-accent-light');
+    const accent = tokenColor('--cc-accent-high-contrast');
     expect(getComputedStyle(button(el)).boxShadow).toBe(`${accent} 0px -3px 0px 0px inset`);
+  });
+
+  it.each(['enclosed', 'line'])('keeps the selected %s label accent-high-contrast on hover', async (type) => {
+    const el = await render(`<cc-tab type="${type}" selected>Overview</cc-tab>`);
+    await userEvent.hover(el);
+    expect(getComputedStyle(button(el)).color).toBe(tokenColor('--cc-accent-high-contrast'));
+    await userEvent.unhover(document.body);
+  });
+
+  describe('disabled colours, as bound in the new Figma file', () => {
+    const style = (el: CcTab) => getComputedStyle(button(el));
+
+    it.each(['enclosed', 'line'])('unselected %s: text-disabled label and a lowest-contrast underline', async (type) => {
+      const el = await render(`<cc-tab type="${type}" disabled>Overview</cc-tab>`);
+      expect(style(el).color).toBe(tokenColor('--cc-text-disabled'));
+      expect(style(el).boxShadow).toBe(`${tokenColor('--cc-border-lowest-contrast')} 0px -2px 0px 0px inset`);
+    });
+
+    it('selected line: accent-lowest-contrast label and underline', async () => {
+      const el = await render('<cc-tab type="line" selected disabled>Overview</cc-tab>');
+      const accent = tokenColor('--cc-accent-lowest-contrast');
+      expect(style(el).color).toBe(accent);
+      expect(style(el).boxShadow).toBe(`${accent} 0px -3px 0px 0px inset`);
+    });
+
+    it('selected enclosed: accent-lowest-contrast label and lowest-contrast edges', async () => {
+      const el = await render('<cc-tab type="enclosed" selected disabled>Overview</cc-tab>');
+      const edge = tokenColor('--cc-border-lowest-contrast');
+      expect(style(el).color).toBe(tokenColor('--cc-accent-lowest-contrast'));
+      expect(style(el).boxShadow).toContain(`${edge} 2px 0px 0px 0px inset`);
+      expect(style(el).boxShadow).toContain(`${edge} 0px 2px 0px 0px inset`);
+    });
+
+    it('returns to the enabled colours when re-enabled', async () => {
+      const el = await render('<cc-tab type="line" selected disabled>Overview</cc-tab>');
+      el.disabled = false;
+      await el.updateComplete;
+      expect(style(el).color).toBe(tokenColor('--cc-accent-high-contrast'));
+    });
   });
 
   it.each(['enclosed', 'line'])('draws the unselected %s underline as 2px low-contrast', async (type) => {
