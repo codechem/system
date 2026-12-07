@@ -15,18 +15,18 @@ git tag components-v0.3.1 && git push origin components-v0.3.1
 
 The `publish` job in `.github/workflows/release.yml` runs after the tests pass and publishes only the package named in the tag, with provenance. Stable versions publish with `--tag latest`; prereleases such as `tokens-v1.0.0-beta.1` publish with `--tag next`. To find the next version, look at the last tag (`git describe --tags --match 'tokens-v*'`) and what changed since (`git diff --stat <tag> HEAD -- packages/tokens`).
 
-Choose the version using these rules. Below 1.0.0, a breaking change bumps the minor instead of the major.
+Choose the version using these rules. Below 1.0.0, everything moves one place to the right: a breaking change bumps the minor, and everything else bumps the patch. This keeps non-breaking tokens releases inside the components' tokens range.
 
-| Change | Bump |
-|---|---|
-| Token renamed or removed; component attribute, slot, event or part removed or renamed | major |
-| New token or component; new option on a component | minor |
-| Token value tweak, bugfix | patch |
+| Change | From 1.0.0 | Below 1.0.0 |
+|---|---|---|
+| Token renamed or removed; component attribute, slot, event or part removed or renamed | major | minor |
+| New token or component; new option on a component | minor | patch |
+| Token value tweak, bugfix | patch | patch |
 
 Rules the pipeline enforces:
 
 - A tokens release fails if a `--cc-*` token disappeared from the last published version without a breaking bump.
-- Components publishes with `@codechem/tokens` pinned to `^<latest published tokens>` (the repo keeps `*` for workspace linking), and fails if `packages/tokens` changed since the last `tokens-v*` tag. Release tokens first, then components.
+- `@codechem/tokens` is a **peer dependency** of components, so an app has only one copy of the tokens. Components publishes with the peer range set from the latest published tokens: `>=0.0.X <0.1.0` while tokens are 0.0.x, then `^X.Y.Z`. So components accept newer non-breaking tokens without a components release, and a breaking tokens release makes `npm install` fail with `ERESOLVE` until components is released against it (the repo keeps `*` for workspace linking). Components also fails to publish if `packages/tokens` changed since the last `tokens-v*` tag. Release tokens first, then components.
 - After a release, `.github/workflows/bump-site.yml` pins both packages in `apps/site/package.json` to the latest published versions (together, to avoid two copies of tokens), checks the site builds, then either commits patch bumps to `main` and triggers the site deploy, or opens a pull request for a reviewer to merge when the minor or major version changed. It can also be run by hand from the Actions tab.
 
 The full setup is in [CI/CD](superpowers/2026-11-09-ci-cd.md); the per-package design is in [Independent package releases](superpowers/2026-11-12-independent-package-releases.md).
