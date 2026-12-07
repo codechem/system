@@ -1,4 +1,4 @@
-import { LitElement, css, html, type PropertyValues } from 'lit';
+import { LitElement, css, html, nothing, type PropertyValues } from 'lit';
 import '../shared/load-tokens.js';
 
 let count = 0;
@@ -21,10 +21,13 @@ export class CcTooltip extends LitElement {
   static properties = {
     for: { type: String, reflect: true },
     placement: { type: String, reflect: true },
+    supportingText: { type: String, attribute: 'supporting-text' },
   };
 
   declare for: string;
   declare placement: 'top' | 'bottom' | 'left' | 'right';
+  /** Secondary line under the tooltip text. Not drawn when empty. */
+  declare supportingText: string;
 
   /** @internal */
   private anchor: HTMLElement | null = null;
@@ -43,6 +46,7 @@ export class CcTooltip extends LitElement {
     super();
     this.for = '';
     this.placement = 'top';
+    this.supportingText = '';
     this.addEventListener('mouseenter', () => this.setHovered(true));
     this.addEventListener('mouseleave', () => this.setHovered(false));
   }
@@ -196,16 +200,24 @@ export class CcTooltip extends LitElement {
 
     .bubble {
       position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: var(--cc-gap-gap-0-25);
       padding: var(--cc-padding-padding-0-5) var(--cc-padding-padding-1);
       border-radius: var(--cc-radius);
-      background: var(--cc-surface-surface-black, var(--cc-palette-black));
-      color: var(--cc-text-high-emphasis);
-      font-family: var(--cc-typeface-typeface);
+      background: var(--cc-surface-surface-floating);
+      color: var(--cc-text-inverse);
+      font-family: var(--cc-typeface-font-family);
       font-weight: var(--cc-font-weight-regular);
       font-size: var(--cc-text-size-label-m);
       line-height: var(--cc-line-height-label-m);
       font-variation-settings: 'YOPQ' 300;
       white-space: nowrap;
+    }
+    .supporting {
+      color: var(--cc-text-inverse-low-emphasis);
+      font-size: var(--cc-text-size-label-s);
+      line-height: var(--cc-line-height-label-s);
     }
     .bubble::after {
       content: '';
@@ -241,7 +253,10 @@ export class CcTooltip extends LitElement {
   `;
 
   render() {
-    return html`<div class="bubble" part="bubble"><slot></slot></div>`;
+    return html`<div class="bubble" part="bubble">
+      <div class="label"><slot></slot></div>
+      ${this.supportingText ? html`<div class="supporting">${this.supportingText}</div>` : nothing}
+    </div>`;
   }
 }
 

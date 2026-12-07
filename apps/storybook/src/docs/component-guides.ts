@@ -370,13 +370,14 @@ export const guides: Record<string, ComponentGuide> = {
       'Give the trigger a unique id and set for to that id. Keep the tooltip and trigger in the same document or shadow root.',
       'The tooltip appears on pointer hover and keyboard focus. placement chooses the preferred side.',
       'Do not put buttons or links in a tooltip, and do not hide essential instructions there.',
+      'supporting-text adds a smaller second line under the text. Keep both lines short: they do not wrap, so long text makes the tooltip wider.',
     ],
     accessibility: [
       'A tooltip describes a trigger; it does not replace its accessible name. Icon buttons still need aria-label.',
       'Ensure the trigger can receive keyboard focus. Use visible helper text for information everyone needs.',
     ],
     markup:
-      '<cc-button id="archive-project" variant="outlined">Archive project</cc-button>\n<cc-tooltip for="archive-project" placement="bottom">Archived projects remain available in search.</cc-tooltip>',
+      '<cc-button id="archive-project" variant="outlined">Archive project</cc-button>\n<cc-tooltip for="archive-project" placement="bottom" supporting-text="Restore them from Settings.">Archived projects remain available in search.</cc-tooltip>',
     related: ['Button', 'Text input'],
   },
   'cc-calendar': {
