@@ -19,9 +19,9 @@ try {
   }
   const file = 'packages/components/package.json';
   const pkg = JSON.parse(readFileSync(file, 'utf8'));
-  pkg.dependencies['@codechem/tokens'] = `^${published}`;
+  pkg.peerDependencies['@codechem/tokens'] = `^${published}`;
   writeFileSync(file, `${JSON.stringify(pkg, null, 2)}\n`);
-  console.log(`@codechem/tokens pinned to ^${published}`);
+  console.log(`@codechem/tokens peer range set to ^${published}`);
 } catch (error) {
   console.error(error.message);
   process.exitCode = 1;
