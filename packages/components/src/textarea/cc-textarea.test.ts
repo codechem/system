@@ -254,4 +254,31 @@ describe('cc-textarea', () => {
       expect(data().get('message')).toBe('Initial');
     });
   });
+
+  describe('form reset', () => {
+    async function inForm(markup: string) {
+      const el = await render(`<form>${markup}</form>`);
+      const form = document.querySelector('form')!;
+      const input = vi.fn(() => el.value);
+      form.addEventListener('input', input);
+      return { el, form, input };
+    }
+
+    it('fires input with the initial value when a reset changes the value', async () => {
+      const { el, form, input } = await inForm('<cc-textarea name="notes" label="Notes" value="Initial"></cc-textarea>');
+      el.value = 'Changed';
+      await el.updateComplete;
+      form.reset();
+      await el.updateComplete;
+      expect(input).toHaveBeenCalledTimes(1);
+      expect(input).toHaveReturnedWith('Initial');
+      expect(field(el).value).toBe('Initial');
+    });
+
+    it('fires nothing when the value is already the initial one', async () => {
+      const { form, input } = await inForm('<cc-textarea name="notes" label="Notes" value="Initial"></cc-textarea>');
+      form.reset();
+      expect(input).not.toHaveBeenCalled();
+    });
+  });
 });

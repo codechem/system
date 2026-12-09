@@ -8,8 +8,8 @@ import '../shared/load-tokens.js';
  *
  * @slot leading - Icon before the text, inside the field
  * @slot chips - Input chips (`<cc-chip type="input">`) before the text, inside the field
- * @fires input - When the user edits the text
- * @fires change - When the user commits an edit (on blur)
+ * @fires input - When the user edits the text, or a form reset changes it
+ * @fires change - When the user commits an edit (on Enter or blur)
  * @csspart input - The inner native input element
  */
 export class CcTextInput extends LitElement {
@@ -87,7 +87,10 @@ export class CcTextInput extends LitElement {
 
   /** @internal */
   formResetCallback() {
-    this.value = this.getAttribute('value') ?? '';
+    const value = this.getAttribute('value') ?? '';
+    if (value === this.value) return;
+    this.value = value;
+    this.dispatchEvent(new Event('input', { bubbles: true, composed: true }));
   }
 
   /** @internal */
@@ -147,6 +150,19 @@ export class CcTextInput extends LitElement {
   /** @internal */
   private handleChange() {
     this.dispatchEvent(new Event('change', { bubbles: true }));
+  }
+
+  /** @internal */
+  private handleKeydown(event: KeyboardEvent) {
+    if (event.key !== 'Enter' || event.isComposing) {
+      return;
+    }
+
+    setTimeout(() => {
+      if (!event.defaultPrevented) {
+        this.internals.form?.requestSubmit();
+      }
+    });
   }
 
   /** @internal */
@@ -342,6 +358,7 @@ export class CcTextInput extends LitElement {
           aria-invalid=${this.error ? 'true' : nothing}
           @input=${this.handleInput}
           @change=${this.handleChange}
+          @keydown=${this.handleKeydown}
         />
         ${this.hideTrailingIcon ? nothing : html`<span class="material-icon trailing" aria-hidden="true">chevron_right</span>`}
       </div>
