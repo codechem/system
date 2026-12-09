@@ -237,4 +237,107 @@ describe('cc-number-input-stepper', () => {
     expect(icon.right).toBeLessThanOrEqual(field(el).getBoundingClientRect().left);
     expect(icon.width).toBe(24);
   });
+
+  describe('Enter in a form', () => {
+    const afterListeners = () => new Promise((resolve) => setTimeout(resolve, 0));
+
+    async function inForm(markup: string) {
+      const el = await render(`<form>${markup}</form>`);
+      const submit = vi.fn((event: Event) => event.preventDefault());
+      document.querySelector('form')!.addEventListener('submit', submit);
+      return { el, submit };
+    }
+
+    it('submits the form once', async () => {
+      const { el, submit } = await inForm('<cc-number-input-stepper name="qty" aria-label="Quantity"></cc-number-input-stepper>');
+      field(el).focus();
+      await userEvent.keyboard('{Enter}');
+      await afterListeners();
+      expect(submit).toHaveBeenCalledTimes(1);
+    });
+
+    it('fires change on Enter after an edit', async () => {
+      const { el } = await inForm('<cc-number-input-stepper name="qty" aria-label="Quantity"></cc-number-input-stepper>');
+      const change = vi.fn();
+      el.addEventListener('change', change);
+      field(el).focus();
+      await userEvent.keyboard('4');
+      await userEvent.keyboard('{Enter}');
+      expect(change).toHaveBeenCalledTimes(1);
+    });
+
+    it('does not submit for other keys', async () => {
+      const { el, submit } = await inForm('<cc-number-input-stepper name="qty" aria-label="Quantity"></cc-number-input-stepper>');
+      field(el).focus();
+      await userEvent.keyboard('4');
+      await afterListeners();
+      expect(submit).not.toHaveBeenCalled();
+    });
+
+    it('does not submit when an app listener calls preventDefault', async () => {
+      const { el, submit } = await inForm('<cc-number-input-stepper name="qty" aria-label="Quantity"></cc-number-input-stepper>');
+      el.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter') event.preventDefault();
+      });
+      field(el).focus();
+      await userEvent.keyboard('{Enter}');
+      await afterListeners();
+      expect(submit).not.toHaveBeenCalled();
+    });
+
+    it('does not submit while an IME is composing', async () => {
+      const { el, submit } = await inForm('<cc-number-input-stepper name="qty" aria-label="Quantity"></cc-number-input-stepper>');
+      field(el).dispatchEvent(
+        new KeyboardEvent('keydown', { key: 'Enter', isComposing: true, bubbles: true, composed: true }),
+      );
+      await afterListeners();
+      expect(submit).not.toHaveBeenCalled();
+    });
+
+    it('does not submit while it is required and empty', async () => {
+      const { el, submit } = await inForm('<cc-number-input-stepper name="qty" aria-label="Quantity" required></cc-number-input-stepper>');
+      field(el).focus();
+      await userEvent.keyboard('{Enter}');
+      await afterListeners();
+      expect(submit).not.toHaveBeenCalled();
+    });
+
+    it('does nothing outside a form', async () => {
+      const el = await render('<cc-number-input-stepper name="qty" aria-label="Quantity"></cc-number-input-stepper>');
+      field(el).focus();
+      const error = vi.fn();
+      window.addEventListener('error', error);
+      await userEvent.keyboard('{Enter}');
+      await afterListeners();
+      window.removeEventListener('error', error);
+      expect(error).not.toHaveBeenCalled();
+    });
+  });
+
+  describe('form reset', () => {
+    async function inForm(markup: string) {
+      const el = await render(`<form>${markup}</form>`);
+      const form = document.querySelector('form')!;
+      const input = vi.fn(() => el.value);
+      form.addEventListener('input', input);
+      return { el, form, input };
+    }
+
+    it('fires input with the initial value when a reset changes the value', async () => {
+      const { el, form, input } = await inForm('<cc-number-input-stepper name="qty" aria-label="Quantity" value="2"></cc-number-input-stepper>');
+      el.value = '5';
+      await el.updateComplete;
+      form.reset();
+      await el.updateComplete;
+      expect(input).toHaveBeenCalledTimes(1);
+      expect(input).toHaveReturnedWith('2');
+      expect(field(el).value).toBe('2');
+    });
+
+    it('fires nothing when the value is already the initial one', async () => {
+      const { form, input } = await inForm('<cc-number-input-stepper name="qty" aria-label="Quantity" value="2"></cc-number-input-stepper>');
+      form.reset();
+      expect(input).not.toHaveBeenCalled();
+    });
+  });
 });

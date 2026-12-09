@@ -6,7 +6,7 @@ import '../shared/load-tokens.js';
 /**
  * Multi-line text field. Mirrors the Figma "Text area" component set.
  *
- * @fires input - When the user edits the text
+ * @fires input - When the user edits the text, or a form reset changes it
  * @fires change - When the user commits an edit (on blur)
  */
 export class CcTextarea extends LitElement {
@@ -67,7 +67,10 @@ export class CcTextarea extends LitElement {
 
   /** @internal */
   formResetCallback() {
-    this.value = this.getAttribute('value') ?? '';
+    const value = this.getAttribute('value') ?? '';
+    if (value === this.value) return;
+    this.value = value;
+    this.dispatchEvent(new Event('input', { bubbles: true, composed: true }));
   }
 
   /** @internal */
