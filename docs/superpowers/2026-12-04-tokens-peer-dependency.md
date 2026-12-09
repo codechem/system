@@ -20,28 +20,27 @@ Both define the same `--cc-*` variables in `@layer cc-tokens`. The components' c
 1. **`packages/components/package.json`:**
    - moved `@codechem/tokens` from `dependencies` to `peerDependencies`;
    - also listed it in `devDependencies` (`*`), so the workspace keeps linking `packages/tokens`.
-2. **`scripts/pin-tokens.mjs`:**
-   - at release, it writes the peer range instead of a dependency;
-   - the range comes from a new `tokensPeerRange()`: `>=0.0.X <0.1.0` while tokens are 0.0.x, `^X.Y.Z` from 0.1.0 on;
-   - so components accept newer non-breaking tokens without a components release.
-   - The previous hard-coded `<0.1.0` would have produced an empty range (`>=0.1.0 <0.1.0`) once tokens reach 0.1.0.
-   - The script now only runs its release steps when executed directly, so the function can be imported by tests.
-3. **`scripts/release-pipeline.test.mjs`:** a test for `tokensPeerRange()`, covering 0.0.x, 0.x, 1.x and invalid input.
-4. **Docs:**
-   - the package README explains the single copy, the `ERESOLVE` error, and that Yarn 1 and `--legacy-peer-deps` need tokens installed explicitly;
-   - `docs/MAINTAINING.md` describes the new release rule;
-   - its version table now says that below 1.0 a new token or component bumps the patch, not the minor. Under the old table a new-token release went from 0.1.0 to 0.2.0, which is outside `^0.1.0`, so `npm install` would have failed for a non-breaking change.
+2. **`scripts/pin-tokens.mjs`:** at release, it writes `^<latest published tokens>` into `peerDependencies` instead of `dependencies`.
+3. **Docs:**
+   - the components README explains the single copy, the `ERESOLVE` error, and that Yarn 1 and `--legacy-peer-deps` need tokens installed explicitly;
+   - the tokens README tells apps that use both packages to keep tokens at a version the components accept;
+   - `docs/MAINTAINING.md` and `CLAUDE.md` describe the new release rule;
+   - the version table in `docs/MAINTAINING.md` now says that below 1.0 a new token or component bumps the patch, not the minor. Under the old table a new-token release went from 0.1.0 to 0.2.0, which is outside `^0.1.0`, so `npm install` would have failed for a non-breaking change.
 
-## Why this range
+## Why `^` and the next release is 0.1.0
 
-`check-token-breaking.mjs` already fails a tokens release that removes a `--cc-*` token without a breaking bump, and a breaking bump below 1.0 is a minor bump (0.0.x to 0.1.0). Every tokens version inside the range is therefore safe for the components. A breaking tokens release falls outside it and makes `npm install` fail until components is released against it.
+Below 1.0, `^0.0.7` accepts only 0.0.7, so the peer dependency alone would turn every tokens patch into an `ERESOLVE`. A first version of this change wrote `>=0.0.X <0.1.0` while tokens were 0.0.x to avoid that.
+
+The team decided that the next release of both packages is 0.1.0: `main` has new tokens (PR #5, marked breaking) and new components. From 0.1.0 on, `^0.1.0` accepts every 0.1.x, so plain `^` is enough and the special 0.0.x range was removed again.
+
+`check-token-breaking.mjs` already fails a tokens release that removes a `--cc-*` token without a breaking bump, and a breaking bump below 1.0 is a minor bump (0.1.x to 0.2.0). Every tokens version inside `^0.1.0` is therefore safe for the components. A breaking tokens release falls outside it and makes `npm install` fail until components is released against it. This relies on the new version table: under the old one, every new token would have been a minor (0.2.0) and fallen outside the range.
 
 ## Verification
 
-- `node --test scripts/*.test.mjs`: 33 tests pass, including the new one.
+- `node --test scripts/*.test.mjs` passes.
 - `npm install` keeps the workspace link (`node_modules/@codechem/tokens -> ../../packages/tokens`) with no nested copy. `npm run build` and `npm run test:coverage` pass.
 - `node scripts/pin-tokens.mjs` still refuses with "packages/tokens changed since tokens-v0.0.7; release tokens first", as expected after the token changes on `main`.
-- **Real installs.** These used a packed components tarball with the tokens entry rewritten, against the published tokens 0.0.6 and 0.0.7:
+- **Real installs**, made with the first (0.0.x range) version of this change. They used a packed components tarball with the tokens entry rewritten, against the published tokens 0.0.6 and 0.0.7. The `^0.1.0` range behaves like the `>=0.0.6 <0.1.0` rows for 0.1.x versions:
 
 | Components declares | App runs | Result |
 |---|---|---|
@@ -55,4 +54,5 @@ Both define the same `--cc-*` variables in `@layer cc-tokens`. The components' c
 - **Changed install behaviour.** Apps with a mismatched tokens version now get `ERESOLVE` instead of a second copy. Mention it in the release notes of the next components release.
 - **Yarn 1, npm 6 and `--legacy-peer-deps`** don't install peer dependencies. Apps using them must add `@codechem/tokens` themselves.
 - **Other fixes considered** and not done: an automatic components release after each tokens release, and moving to 1.0.
-- **No release made.** The next release order is tokens first (`main` has unreleased token changes), then components.
+- **Tokens must not be released as 0.0.8.** Components would then be published with `^0.0.8`, which accepts only 0.0.8, and every later tokens patch would cause `ERESOLVE`. The next tokens release has to be 0.1.0.
+- **No release made.** The next release order is `tokens-v0.1.0` first (`main` has unreleased token changes), then `components-v0.1.0`.

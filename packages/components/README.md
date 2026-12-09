@@ -15,7 +15,7 @@ npm install @codechem/components
 ```
 
 This also installs [`@codechem/tokens`](https://www.npmjs.com/package/@codechem/tokens), the design tokens the components are styled with, and `lit`.
-The tokens package is a peer dependency, the components will use your app's single copy of `@codechem/tokens`. If you install it yourself, use a version the components accept.
+The tokens package is a peer dependency: the components use your app's single copy of `@codechem/tokens`. If you install it yourself, use a version the components accept; npm stops with an `ERESOLVE` error otherwise. Yarn 1 and `npm --legacy-peer-deps` don't install peer dependencies, so with them, run `npm install @codechem/tokens` yourself.
 
 ## Fonts
 
