@@ -10,7 +10,7 @@
   },
   "dependencies": {
     "@codechem/components": "0.0.7",
-    "@codechem/tokens": "0.0.7",
+    "@codechem/tokens": "0.1.0",
     "astro": "^7.4.10"
   }
 }
