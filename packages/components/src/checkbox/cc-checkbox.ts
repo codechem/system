@@ -99,7 +99,7 @@ export class CcCheckbox extends LitElement {
       display: inline-flex;
       align-items: center;
       cursor: pointer;
-      font-family: var(--cc-typeface-typeface);
+      font-family: var(--cc-typeface-font-family);
       font-weight: var(--cc-font-weight-regular);
       font-size: var(--cc-text-size-label-m);
       line-height: var(--cc-line-height-label-m);
@@ -132,8 +132,11 @@ export class CcCheckbox extends LitElement {
       color: var(--_color);
     }
     input:checked + .material-icon {
-      --_color: var(--cc-accent-light);
-      --_color-hover: var(--cc-accent-dark);
+      --_color: var(--cc-accent-high-contrast);
+      --_color-hover: var(--cc-accent-low-contrast);
+    }
+    input:focus-visible:not(:checked) + .material-icon {
+      --_color: var(--cc-border-low-contrast);
     }
     label:hover .material-icon {
       color: var(--_color-hover);
@@ -152,7 +155,13 @@ export class CcCheckbox extends LitElement {
 
     :host(:disabled) label {
       cursor: not-allowed;
-      opacity: 0.4;
+      color: var(--cc-text-disabled);
+    }
+    :host(:disabled) input + .material-icon {
+      --_color: var(--cc-border-lowest-contrast);
+    }
+    :host(:disabled) input:checked + .material-icon {
+      --_color: var(--cc-accent-lowest-contrast);
     }
     :host(:disabled) label:hover .material-icon {
       color: var(--_color);
