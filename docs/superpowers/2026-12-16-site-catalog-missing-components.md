@@ -40,3 +40,15 @@ Demo content:
 ## Not changed
 
 The catalog is still hand-written, so a new component has to be added to it by hand. Deriving the count from the package's `custom-elements.json` would prevent this happening again. That's a separate change.
+
+## Follow-up: navigation drawer demo without scrolling
+
+The first version capped the drawer's height and let it scroll inside the card when the Absence group opened. The scrollbar looked bad, so the demo is now sized so that its tallest state fits.
+
+- **Measured at full size:** 16 px padding, a 27 px logo row, two 40 px gaps, 48 px per item and a 48 px collapse button. A drawer with three items and a two-item group is 423 px open, while the card has 224 px of room.
+- **Demo content** (`scripts/site.ts`): Projects, and an Absence group with one sub-item, Requests.
+  - Closed: 271 px.
+  - Open or as the rail: 319 px.
+  - At the existing 0.7 zoom the tallest state is 223 px, so it fits.
+- **Styles** (`components.astro`): the `max-height` and `overflow: auto` are gone, so the drawer can't scroll. A comment records the 319 px budget, so nobody adds items that no longer fit.
+- **Verified in the built site:** with the group open, and collapsed to the rail, the drawer stays inside the card (148–372 px within 132–388 px) and doesn't scroll. Nested groups and the collapse button are still in the demo.
