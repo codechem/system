@@ -181,6 +181,25 @@ const pad = (n: number) => String(n).padStart(2, '0');
     display: grid;
     gap: 0.25rem;
   }
+  .cell-demo :global(cc-table),
+  .cell-demo :global(.header-row) {
+    width: 100%;
+  }
+  .cell-demo :global(.header-row) {
+    border-collapse: collapse;
+  }
+  .cell-demo :global(.header-row th) {
+    padding: 0;
+    font-weight: inherit;
+    text-align: start;
+  }
+  .cell-demo :global(cc-navigation-drawer) {
+    zoom: 0.7;
+    min-height: 0;
+    max-height: 20rem;
+    overflow: auto;
+    border-radius: 12px;
+  }
 
   .cell-foot {
     display: grid;
