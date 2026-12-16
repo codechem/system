@@ -90,7 +90,7 @@ export class CcNavigationDrawer extends LitElement {
     if (item.children?.length) {
       const open = this.openGroups.has(path);
       const id = `group-${path}`;
-      return html`<li>
+      return html`<li class="group" ?data-open=${open}>
         <button
           type="button"
           class="item"
@@ -161,7 +161,7 @@ export class CcNavigationDrawer extends LitElement {
         flex: 1;
         flex-direction: column;
         gap: var(--cc-gap-gap-5);
-        font-family: var(--cc-typeface-typeface);
+        font-family: var(--cc-typeface-font-family);
         font-variation-settings: 'YOPQ' 300;
       }
 
@@ -211,7 +211,7 @@ export class CcNavigationDrawer extends LitElement {
         border-radius: var(--cc-radius);
         background: transparent;
         color: var(--cc-text-high-emphasis);
-        font-family: var(--cc-typeface-typeface);
+        font-family: var(--cc-typeface-font-family);
         font-size: var(--cc-text-size-label-l);
         line-height: var(--cc-line-height-label-l);
         font-weight: var(--cc-font-weight-medium);
@@ -219,7 +219,6 @@ export class CcNavigationDrawer extends LitElement {
         text-decoration: none;
         cursor: pointer;
       }
-      .item:hover,
       .collapse:hover {
         background: var(--cc-surface-surface-1);
       }
@@ -235,12 +234,31 @@ export class CcNavigationDrawer extends LitElement {
       .collapse .material-icon {
         font-size: var(--cc-icon-md);
       }
+      .item .material-icon {
+        color: var(--cc-text-medium-emphasis);
+      }
       .item[aria-current='page'],
       .item[aria-expanded='true'] {
         background: var(--cc-surface-surface-1);
       }
-      .item[aria-current='page'] {
-        color: var(--cc-accent-light);
+      .item[aria-current='page'],
+      .item[aria-current='page'] .material-icon {
+        color: var(--cc-accent-high-contrast);
+      }
+      .item:hover,
+      .item[aria-current='page']:hover,
+      .item[aria-expanded='true']:hover {
+        background: var(--cc-surface-surface-highlight-transparent);
+      }
+      .group[data-open] {
+        display: flex;
+        flex-direction: column;
+        gap: var(--cc-gap-gap-0-5);
+        border-radius: var(--cc-unit-0-5x);
+        background: var(--cc-surface-surface-1);
+      }
+      .group[data-open] .item {
+        border-radius: var(--cc-unit-0-5x);
       }
       .item[aria-expanded='true'] .chevron {
         transform: rotate(180deg);
@@ -248,21 +266,19 @@ export class CcNavigationDrawer extends LitElement {
       .chevron {
         margin-left: auto;
       }
-      .sub {
-        background: var(--cc-surface-surface-1);
-      }
       .sub .item {
         color: var(--cc-text-medium-emphasis);
         padding-left: var(--cc-padding-padding-4);
       }
-      .item[aria-current]:hover,
-      .item[aria-expanded='true']:hover,
-      .sub .item:hover {
-        background: var(--cc-surface-surface-0);
+      .sub .item .material-icon {
+        color: var(--cc-text-low-emphasis);
       }
-      .sub .item[aria-current='page'] {
-        background: var(--cc-surface-surface-0);
-        color: var(--cc-accent-light);
+      .sub .item[aria-current='page'],
+      .sub .item[aria-current='page'] .material-icon {
+        color: var(--cc-accent-high-contrast);
+      }
+      .sub .item:hover {
+        background: var(--cc-surface-surface-highlight-transparent);
       }
 
       .collapse {
