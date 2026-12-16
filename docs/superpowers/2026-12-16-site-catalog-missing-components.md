@@ -52,3 +52,15 @@ The first version capped the drawer's height and let it scroll inside the card w
   - At the existing 0.7 zoom the tallest state is 223 px, so it fits.
 - **Styles** (`components.astro`): the `max-height` and `overflow: auto` are gone, so the drawer can't scroll. A comment records the 319 px budget, so nobody adds items that no longer fit.
 - **Verified in the built site:** with the group open, and collapsed to the rail, the drawer stays inside the card (148–372 px within 132–388 px) and doesn't scroll. Nested groups and the collapse button are still in the demo.
+
+## Follow-up: CodeChem logo in the drawer demo
+
+The drawer demo's `logo` slot showed the plain text "CodeChem", and the rail's `logomark` slot showed "CC". Both now use the site's logo:
+
+- **`catalog.ts`** imports `components/Logo.astro?raw`, the same SVG the header uses, so there's one source.
+  - The `logo` slot shows the mark plus "CodeChem", styled like the header brand (bold, `.logo` mark).
+  - The `logomark` slot shows the mark alone.
+- **`components.astro`:**
+  - `.drawer-brand` sets the mark to 1.4rem and the text to bold.
+  - `vertical-align: top` keeps the drawer's logo row at 27 px. Without it, the drawer's own inline wrapper added baseline space (34 px), and the open drawer stuck 2 px into the card's padding.
+- **Verified in the built site:** the logo row is 27 px; with the group open, the drawer is 319 px unscaled and fills the card's content box exactly (106–329 px within 106–330 px) without scrolling. The rail shows the mark only.
