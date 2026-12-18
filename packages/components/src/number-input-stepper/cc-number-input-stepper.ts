@@ -7,8 +7,8 @@ import '../shared/load-tokens.js';
  * Number input stepper. Mirrors the Figma "Number input stepper" component set.
  *
  * @slot leading - Icon before the number, inside the field
- * @fires input - When the user edits the number or steps it
- * @fires change - When the user commits an edit (on blur) or steps it
+ * @fires input - When the user edits the number or steps it, or a form reset changes it
+ * @fires change - When the user commits an edit (on Enter or blur) or steps it
  * @csspart input - The inner native number input
  * @csspart increase - The up arrow button
  * @csspart decrease - The down arrow button
@@ -82,7 +82,10 @@ export class CcNumberInputStepper extends LitElement {
 
   /** @internal */
   formResetCallback() {
-    this.value = this.getAttribute('value') ?? '';
+    const value = this.getAttribute('value') ?? '';
+    if (value === this.value) return;
+    this.value = value;
+    this.dispatchEvent(new Event('input', { bubbles: true, composed: true }));
   }
 
   /** @internal */
@@ -117,6 +120,19 @@ export class CcNumberInputStepper extends LitElement {
   /** @internal */
   private handleChange() {
     this.dispatchEvent(new Event('change', { bubbles: true }));
+  }
+
+  /** @internal */
+  private handleKeydown(event: KeyboardEvent) {
+    if (event.key !== 'Enter' || event.isComposing) {
+      return;
+    }
+
+    setTimeout(() => {
+      if (!event.defaultPrevented) {
+        this.internals.form?.requestSubmit();
+      }
+    });
   }
 
   /** @internal */
@@ -284,6 +300,7 @@ export class CcNumberInputStepper extends LitElement {
           aria-label=${this.ariaLabel ?? nothing}
           @input=${this.handleInput}
           @change=${this.handleChange}
+          @keydown=${this.handleKeydown}
         />
       </div>
       <div class="stepper">
