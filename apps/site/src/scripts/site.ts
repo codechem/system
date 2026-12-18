@@ -127,17 +127,10 @@ document.querySelectorAll<HTMLElement & { page: number; total: number; pageSize:
 );
 
 document.querySelectorAll<HTMLElement & { items: unknown }>('cc-navigation-drawer[data-demo="navigation"]').forEach((d) => {
+  // Kept small on purpose: with the group open, the drawer must still fit the demo card without scrolling.
   d.items = [
     { label: 'Projects', icon: 'grid_view', selected: true },
-    { label: 'People', icon: 'group' },
-    {
-      label: 'Absence',
-      icon: 'event',
-      children: [
-        { label: 'Requests', icon: 'inbox' },
-        { label: 'Calendar', icon: 'calendar_month' },
-      ],
-    },
+    { label: 'Absence', icon: 'event', children: [{ label: 'Requests', icon: 'inbox' }] },
   ];
 });
 

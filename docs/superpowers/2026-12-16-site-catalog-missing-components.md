@@ -40,3 +40,27 @@ Demo content:
 ## Not changed
 
 The catalog is still hand-written, so a new component has to be added to it by hand. Deriving the count from the package's `custom-elements.json` would prevent this happening again. That's a separate change.
+
+## Follow-up: navigation drawer demo without scrolling
+
+The first version capped the drawer's height and let it scroll inside the card when the Absence group opened. The scrollbar looked bad, so the demo is now sized so that its tallest state fits.
+
+- **Measured at full size:** 16 px padding, a 27 px logo row, two 40 px gaps, 48 px per item and a 48 px collapse button. A drawer with three items and a two-item group is 423 px open, while the card has 224 px of room.
+- **Demo content** (`scripts/site.ts`): Projects, and an Absence group with one sub-item, Requests.
+  - Closed: 271 px.
+  - Open or as the rail: 319 px.
+  - At the existing 0.7 zoom the tallest state is 223 px, so it fits.
+- **Styles** (`components.astro`): the `max-height` and `overflow: auto` are gone, so the drawer can't scroll. A comment records the 319 px budget, so nobody adds items that no longer fit.
+- **Verified in the built site:** with the group open, and collapsed to the rail, the drawer stays inside the card (148–372 px within 132–388 px) and doesn't scroll. Nested groups and the collapse button are still in the demo.
+
+## Follow-up: CodeChem logo in the drawer demo
+
+The drawer demo's `logo` slot showed the plain text "CodeChem", and the rail's `logomark` slot showed "CC". Both now use the site's logo:
+
+- **`catalog.ts`** imports `components/Logo.astro?raw`, the same SVG the header uses, so there's one source.
+  - The `logo` slot shows the mark plus "CodeChem", styled like the header brand (bold, `.logo` mark).
+  - The `logomark` slot shows the mark alone.
+- **`components.astro`:**
+  - `.drawer-brand` sets the mark to 1.4rem and the text to bold.
+  - `vertical-align: top` keeps the drawer's logo row at 27 px. Without it, the drawer's own inline wrapper added baseline space (34 px), and the open drawer stuck 2 px into the card's padding.
+- **Verified in the built site:** the logo row is 27 px; with the group open, the drawer is 319 px unscaled and fills the card's content box exactly (106–329 px within 106–330 px) without scrolling. The rail shows the mark only.
