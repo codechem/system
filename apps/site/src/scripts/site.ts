@@ -125,3 +125,31 @@ frameworks?.addEventListener('tab-select', (e) => {
 document.querySelectorAll<HTMLElement & { page: number; total: number; pageSize: number }>('cc-pagination[data-total]').forEach((p) =>
   Object.assign(p, { page: 1, total: Number(p.dataset.total), pageSize: 10 }),
 );
+
+document.querySelectorAll<HTMLElement & { items: unknown }>('cc-navigation-drawer[data-demo="navigation"]').forEach((d) => {
+  d.items = [
+    { label: 'Projects', icon: 'grid_view', selected: true },
+    { label: 'People', icon: 'group' },
+    {
+      label: 'Absence',
+      icon: 'event',
+      children: [
+        { label: 'Requests', icon: 'inbox' },
+        { label: 'Calendar', icon: 'calendar_month' },
+      ],
+    },
+  ];
+});
+
+document.querySelectorAll<HTMLElement & { columns: unknown; rows: unknown }>('cc-table[data-demo="table"]').forEach((t) =>
+  Object.assign(t, {
+    columns: [
+      { key: 'name', label: 'Name', sortable: true, rowHeader: true },
+      { key: 'role', label: 'Role', sortable: true },
+    ],
+    rows: [
+      { name: 'John Doe', role: 'Designer' },
+      { name: 'Jane Roe', role: 'Developer' },
+    ],
+  }),
+);

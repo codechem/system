@@ -15,10 +15,17 @@ npm install @codechem/components
 ```
 
 This also installs [`@codechem/tokens`](https://www.npmjs.com/package/@codechem/tokens), the design tokens the components are styled with, and `lit`.
+The tokens package is a peer dependency: the components use your app's single copy of `@codechem/tokens`. If you install it yourself, use a version the components accept; npm stops with an `ERESOLVE` error otherwise. Yarn 1 and `npm --legacy-peer-deps` don't install peer dependencies, so with them, run `npm install @codechem/tokens` yourself.
 
 ## Fonts
 
-The components bundle **Kumbh Sans** for text and **Material Icons Round** for icons. They register both fonts when you import a component, so no `<link>` tags are needed. The font files are licensed under the SIL Open Font License (Kumbh Sans) and the Apache License 2.0 (Material Icons); the licence texts are in `dist/fonts/`.
+The components bundle **Kumbh Sans** for text and **Material Icons Round** for icons. Load both, and the `material-icons-round` icon class, once in your app's entry point:
+
+```js
+import '@codechem/components/fonts.css';
+```
+
+No `<link>` tags are needed. Components also try to load the fonts themselves, but that fallback can't find the font files when a dev server pre-bundles the package (in the Vite dev server, icons show as words such as "save"), and it doesn't run on pages without a component. The font files are licensed under the SIL Open Font License (Kumbh Sans) and the Apache License 2.0 (Material Icons); the licence texts are in `dist/fonts/`.
 
 ## Import
 

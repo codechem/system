@@ -5,6 +5,7 @@ import manifest from '@codechem/components/custom-elements.json';
 import '@codechem/tokens/tokens.css';
 import { MarkdownCode, MarkdownPre } from '../src/docs/CodeBlock';
 import '../src/docs/docs.css';
+import '@codechem/components/fonts.css';
 import '@codechem/components';
 import { ComponentDocs } from '../src/docs/ComponentDocs';
 import { documentationTheme } from '../src/theme';
@@ -12,9 +13,8 @@ import { documentationTheme } from '../src/theme';
 setCustomElementsManifest(manifest);
 
 // The @codechem/tokens modes (packages/tokens/README.md, Modes). The first value is the
-// default, which needs no attribute. Theme (data-cc-theme) and Brand (data-cc-brand) are left
-// out until the components support them (Step 3 of docs/figma-update-workflow.md): today
-// several components are built for Dark only and use the fixed --cc-accent-light.
+// default, which needs no attribute. Brand (data-cc-brand) is left out until every component
+// is updated (Step 3 of docs/figma-update-workflow.md).
 const modes = {
   radius: { title: 'Radius', icon: 'component', values: ['soft', 'sharp', 'round'] },
   font: {
@@ -33,30 +33,56 @@ const applyModes = (globals: Record<string, unknown>) => {
   }
 };
 
+// Theme only applies to the component canvas (story view). Docs pages stay Dark: they mix
+// docs.css, which follows the tokens, with Storybook's own blocks in fixed Dark colours
+// (src/theme.ts), so a Light docs page would put light text on light backgrounds.
+const themes = ['dark', 'light'] as const;
+const applyTheme = (theme: unknown, inStory: boolean) => {
+  if (inStory && theme === 'light') document.documentElement.setAttribute('data-cc-theme', 'light');
+  else document.documentElement.removeAttribute('data-cc-theme');
+};
+
 // MDX docs pages render no story, so decorators never run there; follow the toolbar directly.
 const channel = addons.getChannel();
 channel.on('setGlobals', ({ globals }) => applyModes(globals));
 channel.on('globalsUpdated', ({ globals }) => applyModes(globals));
+// Fires before every docs page (MDX and autodocs) renders, so a Light story never leaks into docs.
+channel.on('docsPrepared', () => applyTheme(undefined, false));
 
 const preview: Preview = {
-  globalTypes: Object.fromEntries(
-    Object.entries(modes).map(([key, mode]) => [
-      key,
-      {
-        description: `${mode.title} (data-cc-${key} on <html>)`,
-        toolbar: {
-          title: mode.title,
-          icon: mode.icon,
-          dynamicTitle: true,
-          items: mode.values.map((value, i) => ({ value, title: i === 0 ? `${value} (default)` : value })),
+  globalTypes: {
+    ...Object.fromEntries(
+      Object.entries(modes).map(([key, mode]) => [
+        key,
+        {
+          description: `${mode.title} (data-cc-${key} on <html>)`,
+          toolbar: {
+            title: mode.title,
+            icon: mode.icon,
+            dynamicTitle: true,
+            items: mode.values.map((value, i) => ({ value, title: i === 0 ? `${value} (default)` : value })),
+          },
         },
+      ]),
+    ),
+    theme: {
+      description: 'Theme of the component canvas (data-cc-theme on <html>). Docs pages stay Dark.',
+      toolbar: {
+        title: 'Theme',
+        icon: 'mirror',
+        dynamicTitle: true,
+        items: themes.map((value, i) => ({ value, title: i === 0 ? `${value} (default)` : value })),
       },
-    ]),
-  ),
-  initialGlobals: Object.fromEntries(Object.entries(modes).map(([key, mode]) => [key, mode.values[0]])),
+    },
+  },
+  initialGlobals: {
+    ...Object.fromEntries(Object.entries(modes).map(([key, mode]) => [key, mode.values[0]])),
+    theme: themes[0],
+  },
   decorators: [
-    (story, { globals }) => {
+    (story, { globals, viewMode }) => {
       applyModes(globals);
+      applyTheme(globals.theme, viewMode === 'story');
       return story();
     },
   ],

@@ -2,7 +2,7 @@
 
 Design tokens for the CodeChem design system, as CSS custom properties: colours, typography, spacing, radius and icon sizes. They are exported from the CodeChem Figma Variables and built with [Style Dictionary](https://styledictionary.com).
 
-If you use [`@codechem/components`](https://www.npmjs.com/package/@codechem/components), you already have these: the components install and load them. Install this package on its own to use the tokens without the components.
+If you use [`@codechem/components`](https://www.npmjs.com/package/@codechem/components), you already have these: the components install and load them. Install this package on its own to use the tokens without the components. If you use both, add this package to your app and keep it at a version the components accept; npm stops with an `ERESOLVE` error otherwise.
 
 ## Install
 
