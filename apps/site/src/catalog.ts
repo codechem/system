@@ -223,6 +223,60 @@ export const catalog: Group[] = [
             <cc-list-item label="Ship 0.0.5" supporting-text="Friday" leading="checkbox" selected></cc-list-item>
           </div>`,
       },
+      {
+        slug: 'navigation-drawer',
+        hint: 'Open a group, collapse to the rail',
+        name: 'Navigation drawer',
+        tag: 'cc-navigation-drawer',
+        path: 'navigation-drawer.js',
+        summary: 'An app sidebar with icons, nested groups and a collapsed 64px rail.',
+        demo: `<cc-navigation-drawer aria-label="Main" data-demo="navigation">
+            <span slot="logo">CodeChem</span>
+            <span slot="logomark">CC</span>
+          </cc-navigation-drawer>`,
+      },
+    ],
+  },
+  {
+    name: 'Data display',
+    code: 'DD',
+    entries: [
+      {
+        slug: 'table',
+        hint: 'Click a header to sort',
+        name: 'Table',
+        tag: 'cc-table',
+        path: 'table.js',
+        summary: 'A data table built from columns and rows, with sortable headers and clickable rows.',
+        demo: `<cc-table aria-label="Team members" data-demo="table"></cc-table>`,
+      },
+      {
+        slug: 'table-header',
+        hint: 'Click to cycle the sort',
+        name: 'Table header',
+        tag: 'cc-table-header',
+        path: 'table-header.js',
+        summary: 'A sortable column header for your own tables. It keeps the cell’s aria-sort in sync.',
+        demo: `<table class="header-row">
+            <thead>
+              <tr>
+                <th><cc-table-header sort="ascending">Name</cc-table-header></th>
+                <th><cc-table-header>Start date</cc-table-header></th>
+              </tr>
+            </thead>
+          </table>`,
+      },
+      {
+        slug: 'avatar',
+        hint: 'Three sizes',
+        name: 'Avatar',
+        tag: 'cc-avatar',
+        path: 'avatar.js',
+        summary: 'A profile picture or placeholder in three sizes, with an optional notification badge.',
+        demo: `<cc-avatar size="large" alt="John Doe" notification-badge><span slot="badge">3</span></cc-avatar>
+          <cc-avatar size="medium" alt="John Doe" notification-badge></cc-avatar>
+          <cc-avatar size="small" alt="John Doe"></cc-avatar>`,
+      },
     ],
   },
   {

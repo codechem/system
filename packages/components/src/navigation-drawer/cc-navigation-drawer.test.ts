@@ -108,33 +108,78 @@ describe('cc-navigation-drawer', () => {
     expect(itemButton(el, 'A').getAttribute('aria-expanded')).toBe('false');
   });
 
-  it('colours the selected item with the accent token', async () => {
+  it('colours the selected item and its icon accent-high-contrast on a surface-1 fill', async () => {
     const el = await render();
-    expect(getComputedStyle(itemButton(el, 'Projects')).color).toBe(tokenColor('--cc-accent-light'));
+    const projects = itemButton(el, 'Projects');
+    expect(getComputedStyle(projects).color).toBe(tokenColor('--cc-accent-high-contrast'));
+    expect(getComputedStyle(projects.querySelector('.material-icon')!).color).toBe(tokenColor('--cc-accent-high-contrast'));
+    expect(getComputedStyle(projects).backgroundColor).toBe(tokenBackground('--cc-surface-surface-1'));
   });
 
-  it('fills an item on hover with the surface-1 token', async () => {
+  it('colours primary icons medium-emphasis and sub-item icons low-emphasis, as in Figma', async () => {
     const el = await render();
-    await userEvent.hover(itemButton(el, 'People'));
-    expect(getComputedStyle(itemButton(el, 'People')).backgroundColor).toBe(tokenBackground('--cc-surface-surface-1'));
+    expect(getComputedStyle(itemButton(el, 'People').querySelector('.material-icon')!).color).toBe(tokenColor('--cc-text-medium-emphasis'));
+    itemButton(el, 'Finance').click();
+    await el.updateComplete;
+    const accounts = itemButton(el, 'Accounts');
+    expect(getComputedStyle(accounts).color).toBe(tokenColor('--cc-text-medium-emphasis'));
+    expect(getComputedStyle(accounts.querySelector('.material-icon')!).color).toBe(tokenColor('--cc-text-low-emphasis'));
+  });
+
+  it.each(['People', 'Projects', 'Finance'])('fills a hovered %s item with surface-highlight-transparent', async (label) => {
+    const el = await render();
+    await userEvent.hover(itemButton(el, label));
+    expect(getComputedStyle(itemButton(el, label)).backgroundColor).toBe(tokenBackground('--cc-surface-surface-highlight-transparent'));
     await userEvent.unhover(document.body);
   });
 
-  it('darkens a hovered selected item and an open group, to surface-0', async () => {
-    const el = await render();
-    await userEvent.hover(itemButton(el, 'Projects'));
-    expect(getComputedStyle(itemButton(el, 'Projects')).backgroundColor).toBe(tokenBackground('--cc-surface-surface-0'));
-    await userEvent.unhover(document.body);
-  });
-
-  it('puts an open group\'s children on a surface-1 panel and darkens a hovered child', async () => {
+  it('draws an open group as one surface-1 panel with a 4px radius and a 4px gap', async () => {
     const el = await render();
     itemButton(el, 'Finance').click();
     await el.updateComplete;
-    const panel = shadow(el).querySelector<HTMLElement>('.sub')!;
-    expect(getComputedStyle(panel).backgroundColor).toBe(tokenBackground('--cc-surface-surface-1'));
-    await userEvent.hover(itemButton(el, 'Accounts'));
-    expect(getComputedStyle(itemButton(el, 'Accounts')).backgroundColor).toBe(tokenBackground('--cc-surface-surface-0'));
+    const header = itemButton(el, 'Finance');
+    const group = header.closest('li')!;
+    const sub = shadow(el).querySelector<HTMLElement>('.sub:not([hidden])')!;
+    const style = getComputedStyle(group);
+    expect(style.backgroundColor).toBe(tokenBackground('--cc-surface-surface-1'));
+    expect(style.borderRadius).toBe('4px');
+    expect(sub.getBoundingClientRect().top - header.getBoundingClientRect().bottom).toBeCloseTo(4, 1);
+    expect(getComputedStyle(sub).backgroundColor).toBe('rgba(0, 0, 0, 0)');
+    expect(getComputedStyle(header).backgroundColor).toBe(style.backgroundColor);
+  });
+
+  it('rounds the rows of an open group like the panel, so hover and pressed show the same corners', async () => {
+    const el = await render();
+    expect(getComputedStyle(itemButton(el, 'Finance')).borderRadius).toBe('8px');
+    itemButton(el, 'Finance').click();
+    await el.updateComplete;
+    expect(getComputedStyle(itemButton(el, 'Finance')).borderRadius).toBe('4px');
+    expect(getComputedStyle(itemButton(el, 'Accounts')).borderRadius).toBe('4px');
+    expect(getComputedStyle(itemButton(el, 'People')).borderRadius).toBe('8px');
+  });
+
+  it('only draws the panel while the group is open', async () => {
+    const el = await render();
+    const group = itemButton(el, 'Finance').closest('li')!;
+    expect(getComputedStyle(group).backgroundColor).toBe('rgba(0, 0, 0, 0)');
+    itemButton(el, 'Finance').click();
+    await el.updateComplete;
+    itemButton(el, 'Finance').click();
+    await el.updateComplete;
+    expect(getComputedStyle(group).backgroundColor).toBe('rgba(0, 0, 0, 0)');
+  });
+
+  it('keeps a selected sub-item accent and highlights a hovered one', async () => {
+    const el = await render(false, [
+      { label: 'Finance', icon: 'account_balance', children: [{ label: 'Accounts', icon: 'savings', href: '#accounts', selected: true }, { label: 'Journal', icon: 'menu_book', href: '#journal' }] },
+    ]);
+    if (itemButton(el, 'Finance').getAttribute('aria-expanded') === 'false') itemButton(el, 'Finance').click();
+    await el.updateComplete;
+    const accounts = itemButton(el, 'Accounts');
+    expect(getComputedStyle(accounts).color).toBe(tokenColor('--cc-accent-high-contrast'));
+    expect(getComputedStyle(accounts.querySelector('.material-icon')!).color).toBe(tokenColor('--cc-accent-high-contrast'));
+    await userEvent.hover(itemButton(el, 'Journal'));
+    expect(getComputedStyle(itemButton(el, 'Journal')).backgroundColor).toBe(tokenBackground('--cc-surface-surface-highlight-transparent'));
     await userEvent.unhover(document.body);
   });
 

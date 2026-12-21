@@ -65,8 +65,9 @@ export class CcAlert extends LitElement {
     :host {
       display: block;
       --_main: var(--cc-alert-info-main);
-      --_dark: var(--cc-alert-info-dark);
-      --_light: var(--cc-alert-info-light);
+      --_subtle-bg: var(--cc-alert-info-low-contrast);
+      --_subtle-icon: var(--cc-alert-info-high-contrast);
+      --_subtle-text: var(--cc-alert-info-highest-contrast);
       --_contrast: var(--cc-alert-info-contrast);
     }
     :host([hidden]) {
@@ -74,20 +75,23 @@ export class CcAlert extends LitElement {
     }
     :host([status='error']) {
       --_main: var(--cc-alert-error-main);
-      --_dark: var(--cc-alert-error-dark);
-      --_light: var(--cc-alert-error-light);
+      --_subtle-bg: var(--cc-alert-error-low-contrast);
+      --_subtle-icon: var(--cc-alert-error-high-contrast);
+      --_subtle-text: var(--cc-alert-error-highest-contrast);
       --_contrast: var(--cc-alert-error-contrast);
     }
     :host([status='warning']) {
       --_main: var(--cc-alert-warning-main);
-      --_dark: var(--cc-alert-warning-dark);
-      --_light: var(--cc-alert-warning-light);
+      --_subtle-bg: var(--cc-alert-warning-low-contrast);
+      --_subtle-icon: var(--cc-alert-warning-highest-contrast);
+      --_subtle-text: var(--cc-alert-warning-highest-contrast);
       --_contrast: var(--cc-alert-warning-contrast);
     }
     :host([status='success']) {
       --_main: var(--cc-alert-success-main);
-      --_dark: var(--cc-alert-success-dark);
-      --_light: var(--cc-alert-success-light);
+      --_subtle-bg: var(--cc-alert-success-low-contrast);
+      --_subtle-icon: var(--cc-alert-success-high-contrast);
+      --_subtle-text: var(--cc-alert-success-highest-contrast);
       --_contrast: var(--cc-alert-success-contrast);
     }
 
@@ -98,21 +102,22 @@ export class CcAlert extends LitElement {
       column-gap: var(--cc-gap-gap-2);
       row-gap: var(--cc-gap-gap-0-5);
       padding: var(--cc-padding-padding-2);
-      border-radius: var(--cc-radius);
-      background: var(--_dark);
+      border-radius: var(--cc-radius-lg);
+      background: var(--_subtle-bg);
       box-shadow: inset 0 4px 0 var(--_main);
-      color: var(--_contrast);
+      color: var(--_subtle-text);
       font-family: var(--cc-typeface-typeface);
       font-variation-settings: 'YOPQ' 300;
     }
     :host([variant='solid']) .base {
       background: var(--_main);
       box-shadow: none;
+      color: var(--_contrast);
     }
 
     .icon {
       display: flex;
-      color: var(--_light);
+      color: var(--_subtle-icon);
     }
     :host([variant='solid']) .icon {
       color: var(--_contrast);

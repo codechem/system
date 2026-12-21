@@ -42,15 +42,22 @@ Your unlayered CSS wins over the component-loaded token layer without `!importan
 
 /* Change the accent as a family; do not leave hover and focus green. */
 .billing-workspace {
-  --cc-accent-light: var(--cc-palette-purple-300);
+  --cc-accent-highest-contrast: var(--cc-palette-purple-100);
+  --cc-accent-high-contrast: var(--cc-palette-purple-400);
   --cc-accent-main: var(--cc-palette-purple-600);
-  --cc-accent-dark: var(--cc-palette-purple-800);
-  --cc-accent-shade: var(--cc-palette-purple-900);
-  --cc-accent-transparent: color-mix(in srgb, var(--cc-palette-purple-600) 60%, transparent);
+  --cc-accent-low-contrast: var(--cc-palette-purple-800);
+  --cc-accent-lowest-contrast: var(--cc-palette-purple-900);
+  --cc-accent-transparent: color-mix(in srgb, var(--cc-palette-purple-600) 50%, transparent);
   --cc-accent-contrast: var(--cc-palette-white);
   --cc-border-focus: var(--cc-palette-purple-300);
+  /* Deprecated names, still read by some components until they move to the contrast tokens. */
+  --cc-accent-light: var(--cc-palette-purple-300);
+  --cc-accent-dark: var(--cc-palette-purple-800);
+  --cc-accent-shade: var(--cc-palette-purple-900);
 }
 ```
+
+Override the new and the deprecated names together. A deprecated alias such as `--cc-accent-dark` is resolved on `:root`, so it does not follow an override of `--cc-accent-low-contrast` on a container, and the reverse is also true.
 
 Scope overrides to a container when only part of the application needs them. Custom properties inherit through shadow roots. Test foreground, hover, disabled and focus states together; changing one accent token is not a complete theme.
 
