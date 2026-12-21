@@ -19,15 +19,18 @@ npm install @codechem/components
 | `@codechem/components` | Registered `cc-*` elements, TypeScript declarations, bundled fonts and editor metadata |
 | `@codechem/tokens` | CSS custom properties for color, spacing and typography; installed with the components |
 
-Import only the components you use from your application’s browser entry point:
+Import the fonts once, then only the components you use, from your application’s browser entry point:
 
 ```js
+import '@codechem/components/fonts.css';
 import '@codechem/components/text-input.js';
 import '@codechem/components/checkbox.js';
 import '@codechem/components/button.js';
 ```
 
-For exploration, `import '@codechem/components'` registers the whole library. Per-component imports make your dependencies explicit. Importing a component also loads the design tokens, Kumbh Sans and Material Icons Round; you do not need a Google Fonts request.
+For exploration, `import '@codechem/components'` registers the whole library. Per-component imports make your dependencies explicit. Importing a component also loads the design tokens.
+
+`fonts.css` loads the bundled Kumbh Sans and Material Icons Round fonts and the `material-icons-round` icon class, so icons work even on pages without a component; you do not need a Google Fonts request. Components try to load the fonts themselves too, but that fallback can't find the font files when a dev server pre-bundles the package: in the Vite dev server, icons would show as words such as "save". The `fonts.css` import avoids this in every bundler.
 
 ## Make your first form
 
