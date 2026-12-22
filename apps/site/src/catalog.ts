@@ -1,3 +1,5 @@
+import logo from './components/Logo.astro?raw';
+
 export type Entry = {
   slug: string;
   hint: string;
@@ -231,8 +233,8 @@ export const catalog: Group[] = [
         path: 'navigation-drawer.js',
         summary: 'An app sidebar with icons, nested groups and a collapsed 64px rail.',
         demo: `<cc-navigation-drawer aria-label="Main" data-demo="navigation">
-            <span slot="logo">CodeChem</span>
-            <span slot="logomark">CC</span>
+            <span slot="logo" class="drawer-brand">${logo}<span>CodeChem</span></span>
+            <span slot="logomark" class="drawer-brand">${logo}</span>
           </cc-navigation-drawer>`,
       },
     ],

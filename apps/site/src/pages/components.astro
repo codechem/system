@@ -196,9 +196,19 @@ const pad = (n: number) => String(n).padStart(2, '0');
   .cell-demo :global(cc-navigation-drawer) {
     zoom: 0.7;
     min-height: 0;
-    max-height: 20rem;
-    overflow: auto;
     border-radius: 12px;
+  }
+  /* vertical-align: top stops the drawer's inline logo wrapper adding baseline space under the logo. */
+  .cell-demo :global(.drawer-brand) {
+    display: inline-flex;
+    vertical-align: top;
+    align-items: center;
+    gap: 0.6rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .cell-demo :global(.drawer-brand .logo) {
+    width: 1.4rem;
   }
 
   .cell-foot {
