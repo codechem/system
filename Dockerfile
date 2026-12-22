@@ -22,6 +22,17 @@ RUN npm run build-storybook
 # ---- Serve: static files on nginx, running as a non-root user ----
 FROM nginxinc/nginx-unprivileged:stable-alpine
 
+# The base image lags behind Alpine security fixes, and nginx.org's pinned nginx build
+# (1.30.6) has no patched release yet. Swap to Alpine's patched nginx and drop the
+# nginx.org modules, which static Storybook doesn't use and which hold nginx at 1.30.6.
+# The image's own nginx.conf (pid and temp paths in /tmp, for user 101) is kept.
+USER root
+RUN apk del --no-cache nginx-module-geoip nginx-module-image-filter nginx-module-njs nginx-module-xslt \
+ && apk add --no-cache nginx \
+ && apk upgrade --no-cache \
+ && rm -f /etc/nginx/nginx.conf.apk-new
+USER 101
+
 COPY --from=build /app/apps/storybook/storybook-static /usr/share/nginx/html
 
 EXPOSE 8080
