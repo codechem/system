@@ -1,0 +1,16 @@
+{
+  "opacity-pressed": {
+    "$type": "number",
+    "$value": 70,
+    "$description": "Layer opacity for the Pressed state: the Hovered style at 70%.",
+    "$extensions": {
+      "com.figma.variableId": "VariableID:7322:379",
+      "com.figma.scopes": [
+        "OPACITY"
+      ]
+    }
+  },
+  "$extensions": {
+    "com.figma.modeName": "Mode 1"
+  }
+}

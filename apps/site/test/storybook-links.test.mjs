@@ -32,6 +32,10 @@ test('each component opens its own Storybook Docs page', () => {
     pagination: 'components-pagination--docs',
     accordion: 'components-accordion--docs',
     'list-item': 'components-list-item--docs',
+    'navigation-drawer': 'components-navigation-drawer--docs',
+    table: 'components-table--docs',
+    'table-header': 'components-table-header--docs',
+    avatar: 'components-avatar--docs',
     dialog: 'components-dialog--docs',
   };
   const articles = [...components.matchAll(/<article\b[^>]*\bid="([^"]+)"[^>]*>([\s\S]*?)<\/article>/g)];

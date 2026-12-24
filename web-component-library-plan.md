@@ -201,8 +201,8 @@ Tasks:
 - The default mode of every Figma collection is built into `:root` in `tokens.css`, so a page with no attributes renders as before. The defaults are Dark, the Green brand, Soft radius and Kumbh Sans.
 - Every other mode is an override block in the same `tokens.css`, under `:root[data-cc-<collection>='<mode>']`. The value is the Figma mode name in kebab-case. Only collections with more than one mode get an attribute, one per collection:
   - `data-cc-theme` (Color Tokens: `light`)
-  - `data-cc-brand` (Theme Colors: `blue`, `gray`, `red`, `teal`)
-  - `data-cc-radius` (Radius Style: `sharp`, `round`)
+  - `data-cc-brand` (Theme Colors: `blue`, `teal`, `purple`, `pink`; `gray` and `red` were removed in Figma, see the [2026-12-24 sync](docs/superpowers/2026-12-24-tokens-sync.md))
+  - `data-cc-radius` (Corner Radius: `sharp`, `round`)
   - `data-cc-font` (Typography Style: `geist`, `ibm-plex-sans`, `inter`, `manrope`, `outfit`, `quicksand`)
 - The attributes go on `<html>`. Semantic tokens point at other tokens and are resolved where `:root` declares them, so a mode set on an inner element does not reach them.
 - The Typography collection's Mobile mode is still not built, as before.

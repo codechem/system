@@ -174,6 +174,12 @@
       }
     }
   },
+  "Badge": {
+    "BadgeRadius": {
+      "$value": "{radius-xs}",
+      "$description": "Deprecated: use --cc-radius-xs. Removed in the next breaking release."
+    }
+  },
   "Typeface": {
     "typeface": {
       "$value": "{Typeface.font-family}",

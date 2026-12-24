@@ -1,0 +1,49 @@
+{
+  "border-width-xs": {
+    "$type": "number",
+    "$value": 1,
+    "$description": "Border width for 1px outlines, for example the Filter Chip outline.",
+    "$extensions": {
+      "com.figma.variableId": "VariableID:7310:489",
+      "com.figma.scopes": [
+        "STROKE_FLOAT"
+      ]
+    }
+  },
+  "border-width-sm": {
+    "$type": "number",
+    "$value": 2,
+    "$description": "Border width for thin outlines, for example the ring around the avatar notification badge.",
+    "$extensions": {
+      "com.figma.variableId": "VariableID:7257:11",
+      "com.figma.scopes": [
+        "STROKE_FLOAT"
+      ],
+      "com.figma.aliasData": {
+        "targetVariableId": "VariableID:5f80d11aaef50b9a0b9d500bc0c162b6704375b7/-1:-1",
+        "targetVariableName": "Unit/0,25x",
+        "targetVariableSetId": "VariableCollectionId:4520893acb61e414132e48705e86766a27a6875d/-1:-1",
+        "targetVariableSetName": "Primitives"
+      }
+    }
+  },
+  "border-width-md": {
+    "$type": "number",
+    "$value": 4,
+    "$extensions": {
+      "com.figma.variableId": "VariableID:8069:1262",
+      "com.figma.scopes": [
+        "STROKE_FLOAT"
+      ],
+      "com.figma.aliasData": {
+        "targetVariableId": "VariableID:48c70e1258e85559e8e27a5e0c5fd4dd142349de/-1:-1",
+        "targetVariableName": "Unit/0,5x",
+        "targetVariableSetId": "VariableCollectionId:4520893acb61e414132e48705e86766a27a6875d/-1:-1",
+        "targetVariableSetName": "Primitives"
+      }
+    }
+  },
+  "$extensions": {
+    "com.figma.modeName": "Mode 1"
+  }
+}
