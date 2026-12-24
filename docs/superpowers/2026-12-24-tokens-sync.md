@@ -52,6 +52,23 @@ Removed from `src/`: `theme-colors-red`, `theme-colors-gray` (no longer in Figma
 
 The 7 "token collisions" in the build log are only the file-level `$extensions` mode labels ("Mode 1", "Dark", …) of the export files colliding, not tokens.
 
+## Renamed in the export, not in CSS
+
+Figma renamed `Accent/Main` to `Accent/main`. The CSS name is lowercase either way (`--cc-accent-main`), so `tokens.css` did not change. But `apps/storybook/src/theme.ts` reads the raw export by its exact key for the Storybook UI theme, and threw `No colour token Accent.Main`, which left Storybook spinning. It now reads `Accent.main`. Every other key it reads still resolves. Neither the build nor the tests catch this: the error only happens when the Storybook manager loads in a browser.
+
+## Chip: selected text in Light (review finding)
+
+A PR review found that Light `--cc-accent-contrast` turning white made selected chips unreadable. `cc-chip` used that token for its selected label. Measured in Storybook (Light, Green brand):
+
+| Selected chip | Before the fix | After |
+|---|---|---|
+| outlined | white on pale green, **1.78:1** | `text-high-emphasis`, 9.81:1 |
+| filled | white on `green-400`, **2.15:1** (not in the review) | `text-high-emphasis`, 8.15:1 |
+
+Dark is unchanged (white, 11.66:1 and 8.11:1). The new Figma Chip uses `Text/high-emphasis` for the label of every selected Filter and Input chip, never `Accent/contrast`, so the fix follows Figma: `:host([selected])` sets `--_fg: var(--cc-text-high-emphasis)`. The rest of the Chip update (strokes, fills, the deprecated `accent-light`) stays for its Step 3 PR.
+
+Tests: the selected-filled test now expects `--cc-text-high-emphasis`. A new test checks outlined, filled and input selected chips in Light, where it differs from `--cc-accent-contrast`. The old token makes that test fail. Chip: 50 tests pass. No other component reads `--cc-accent-contrast`.
+
 ## Docs
 
 The brand lists are updated in `packages/tokens/README.md` (Modes), `apps/storybook/src/docs/Tokens.mdx` and `web-component-library-plan.md`. The README's collection name for `data-cc-radius` is now Corner Radius.

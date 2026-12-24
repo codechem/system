@@ -153,7 +153,7 @@ export class CcChip extends LitElement {
       }
 
       :host([selected]) {
-        --_fg: var(--cc-accent-contrast);
+        --_fg: var(--cc-text-high-emphasis);
         --_stroke: var(--cc-accent-light);
       }
       :host([selected][variant='outlined']) {
