@@ -1,4 +1,20 @@
 {
+  "icon-xxs": {
+    "$type": "number",
+    "$value": 14,
+    "$extensions": {
+      "com.figma.variableId": "VariableID:7482:10",
+      "com.figma.scopes": [
+        "ALL_SCOPES"
+      ],
+      "com.figma.aliasData": {
+        "targetVariableId": "VariableID:86c1686be1f9c81f3c91a31fb199b0bd8e51199a/-1:-1",
+        "targetVariableName": "Unit/1,75x",
+        "targetVariableSetId": "VariableCollectionId:4520893acb61e414132e48705e86766a27a6875d/-1:-1",
+        "targetVariableSetName": "Primitives"
+      }
+    }
+  },
   "icon-xs": {
     "$type": "number",
     "$value": 16,
@@ -8,9 +24,9 @@
         "ALL_SCOPES"
       ],
       "com.figma.aliasData": {
-        "targetVariableId": "VariableID:3a7a9d0df8befd68836b6af619849ac41475f117/-1:-1",
+        "targetVariableId": "VariableID:68b9ab71b50aae8884f2564102eec61571b3b24a/-1:-1",
         "targetVariableName": "Unit/2x",
-        "targetVariableSetId": "VariableCollectionId:2a596808b73ed6c047548aa2d01c7ec1e90ff88c/-1:-1",
+        "targetVariableSetId": "VariableCollectionId:4520893acb61e414132e48705e86766a27a6875d/-1:-1",
         "targetVariableSetName": "Primitives"
       }
     }
@@ -24,9 +40,9 @@
         "ALL_SCOPES"
       ],
       "com.figma.aliasData": {
-        "targetVariableId": "VariableID:0ed081d425978f8c3b82055876f065d59241c8df/-1:-1",
+        "targetVariableId": "VariableID:f67aba46484fbe41eb416bd8e30a42c7d55f2ae3/-1:-1",
         "targetVariableName": "Unit/2,5x",
-        "targetVariableSetId": "VariableCollectionId:2a596808b73ed6c047548aa2d01c7ec1e90ff88c/-1:-1",
+        "targetVariableSetId": "VariableCollectionId:4520893acb61e414132e48705e86766a27a6875d/-1:-1",
         "targetVariableSetName": "Primitives"
       }
     }
@@ -40,9 +56,9 @@
         "ALL_SCOPES"
       ],
       "com.figma.aliasData": {
-        "targetVariableId": "VariableID:b70e010832569b5e350539526252166ba51b2335/-1:-1",
+        "targetVariableId": "VariableID:604042538bec55a3eb0eae4039416ab0e2d23d26/-1:-1",
         "targetVariableName": "Unit/3x",
-        "targetVariableSetId": "VariableCollectionId:2a596808b73ed6c047548aa2d01c7ec1e90ff88c/-1:-1",
+        "targetVariableSetId": "VariableCollectionId:4520893acb61e414132e48705e86766a27a6875d/-1:-1",
         "targetVariableSetName": "Primitives"
       }
     }
@@ -56,9 +72,9 @@
         "ALL_SCOPES"
       ],
       "com.figma.aliasData": {
-        "targetVariableId": "VariableID:fcb97f152758a5d47d8f7991b90f112babfa8d2b/-1:-1",
+        "targetVariableId": "VariableID:66923473248250e9b1bb3cc30f5c572ce6c46c26/-1:-1",
         "targetVariableName": "Unit/4x",
-        "targetVariableSetId": "VariableCollectionId:2a596808b73ed6c047548aa2d01c7ec1e90ff88c/-1:-1",
+        "targetVariableSetId": "VariableCollectionId:4520893acb61e414132e48705e86766a27a6875d/-1:-1",
         "targetVariableSetName": "Primitives"
       }
     }
@@ -72,9 +88,9 @@
         "ALL_SCOPES"
       ],
       "com.figma.aliasData": {
-        "targetVariableId": "VariableID:42b679d17c499e11efdbadb4a930090d5c977692/-1:-1",
+        "targetVariableId": "VariableID:b946597b24ed34a02c6d71b52816b8ac27d04434/-1:-1",
         "targetVariableName": "Unit/5x",
-        "targetVariableSetId": "VariableCollectionId:2a596808b73ed6c047548aa2d01c7ec1e90ff88c/-1:-1",
+        "targetVariableSetId": "VariableCollectionId:4520893acb61e414132e48705e86766a27a6875d/-1:-1",
         "targetVariableSetName": "Primitives"
       }
     }

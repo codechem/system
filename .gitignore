@@ -40,3 +40,6 @@ storybook-static/
 
 # Figma update baselines: screenshots are regenerated from the tagged commit, not committed
 docs/baseline/**/*.png
+
+# Raw Figma variables export; the tokens sync copies it into packages/tokens/src
+packages/tokens/figma-export/

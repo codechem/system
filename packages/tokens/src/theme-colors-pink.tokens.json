@@ -5,21 +5,18 @@
       "$value": {
         "colorSpace": "srgb",
         "components": [
-          0.9843137264251709,
-          0.8705882430076599,
-          0.8705882430076599
+          0.9960784316062927,
+          0.843137264251709,
+          0.886274516582489
         ],
         "alpha": 1,
-        "hex": "#FBDEDE"
+        "hex": "#FED7E2"
       },
       "$extensions": {
         "com.figma.variableId": "VariableID:5019:18418",
-        "com.figma.scopes": [
-          "ALL_SCOPES"
-        ],
         "com.figma.aliasData": {
-          "targetVariableId": "VariableID:3e4a76be7d4a52782536de7ac07d9e6b8c4c947f/-1:-1",
-          "targetVariableName": "Palette/red/100",
+          "targetVariableId": "VariableID:84204209d7827c6a69cdaf00a15417926334a137/-1:-1",
+          "targetVariableName": "Palette/pink/100",
           "targetVariableSetId": "VariableCollectionId:4520893acb61e414132e48705e86766a27a6875d/-1:-1",
           "targetVariableSetName": "Primitives"
         }
@@ -30,21 +27,18 @@
       "$value": {
         "colorSpace": "srgb",
         "components": [
-          0.9607843160629272,
-          0.5647059082984924,
-          0.5647059082984924
+          0.9647058844566345,
+          0.529411792755127,
+          0.7019608020782471
         ],
         "alpha": 1,
-        "hex": "#F59090"
+        "hex": "#F687B3"
       },
       "$extensions": {
         "com.figma.variableId": "VariableID:5003:193",
-        "com.figma.scopes": [
-          "ALL_SCOPES"
-        ],
         "com.figma.aliasData": {
-          "targetVariableId": "VariableID:4030ab6bf6b4b6d5bc23ad7ac64abdf771b343b4/-1:-1",
-          "targetVariableName": "Palette/red/300",
+          "targetVariableId": "VariableID:ff858459438978f353e8e34d6ef367414e093054/-1:-1",
+          "targetVariableName": "Palette/pink/300",
           "targetVariableSetId": "VariableCollectionId:4520893acb61e414132e48705e86766a27a6875d/-1:-1",
           "targetVariableSetName": "Primitives"
         }
@@ -55,21 +49,18 @@
       "$value": {
         "colorSpace": "srgb",
         "components": [
-          0.9372549057006836,
-          0.42352941632270813,
-          0.42352941632270813
+          0.7607843279838562,
+          0.23529411852359772,
+          0.5411764979362488
         ],
         "alpha": 1,
-        "hex": "#EF6C6C"
+        "hex": "#C23C8A"
       },
       "$extensions": {
         "com.figma.variableId": "VariableID:5003:190",
-        "com.figma.scopes": [
-          "ALL_SCOPES"
-        ],
         "com.figma.aliasData": {
-          "targetVariableId": "VariableID:217bbaa42b3b5c6b3d5deae141fbecf3bacd5bcd/-1:-1",
-          "targetVariableName": "Palette/red/400",
+          "targetVariableId": "VariableID:6149747bafd6bdda367f89b694ba9371cdc80bdf/-1:-1",
+          "targetVariableName": "Palette/pink/600",
           "targetVariableSetId": "VariableCollectionId:4520893acb61e414132e48705e86766a27a6875d/-1:-1",
           "targetVariableSetName": "Primitives"
         }
@@ -80,21 +71,18 @@
       "$value": {
         "colorSpace": "srgb",
         "components": [
-          0.7921568751335144,
-          0.2078431397676468,
-          0.2078431397676468
+          0.48627451062202454,
+          0.1764705926179886,
+          0.3921568691730499
         ],
         "alpha": 1,
-        "hex": "#CA3535"
+        "hex": "#7C2D64"
       },
       "$extensions": {
         "com.figma.variableId": "VariableID:5003:189",
-        "com.figma.scopes": [
-          "ALL_SCOPES"
-        ],
         "com.figma.aliasData": {
-          "targetVariableId": "VariableID:d44dfacd387134ae6b28dfc3e58cb92b288c55ae/-1:-1",
-          "targetVariableName": "Palette/red/600",
+          "targetVariableId": "VariableID:79029fb231ce15aca5fd17d09bfd12141e592eb0/-1:-1",
+          "targetVariableName": "Palette/pink/800",
           "targetVariableSetId": "VariableCollectionId:4520893acb61e414132e48705e86766a27a6875d/-1:-1",
           "targetVariableSetName": "Primitives"
         }
@@ -105,21 +93,18 @@
       "$value": {
         "colorSpace": "srgb",
         "components": [
-          0.6078431606292725,
-          0.1725490242242813,
-          0.1725490242242813
+          0.3803921639919281,
+          0.13333334028720856,
+          0.3019607961177826
         ],
         "alpha": 1,
-        "hex": "#9B2C2C"
+        "hex": "#61224D"
       },
       "$extensions": {
         "com.figma.variableId": "VariableID:5003:188",
-        "com.figma.scopes": [
-          "ALL_SCOPES"
-        ],
         "com.figma.aliasData": {
-          "targetVariableId": "VariableID:06771289e7b30ceb8f964219c8c742a003796d8d/-1:-1",
-          "targetVariableName": "Palette/red/700",
+          "targetVariableId": "VariableID:cf768d3c697f1318802ed5a306731a44c76f45c3/-1:-1",
+          "targetVariableName": "Palette/pink/900",
           "targetVariableSetId": "VariableCollectionId:4520893acb61e414132e48705e86766a27a6875d/-1:-1",
           "targetVariableSetName": "Primitives"
         }
@@ -130,21 +115,18 @@
       "$value": {
         "colorSpace": "srgb",
         "components": [
-          0.7921568751335144,
-          0.2078431397676468,
-          0.2078431397676468
+          0.7607843279838562,
+          0.23529411852359772,
+          0.5411764979362488
         ],
         "alpha": 0.6000000238418579,
-        "hex": "#CA3535"
+        "hex": "#C23C8A"
       },
       "$extensions": {
         "com.figma.variableId": "VariableID:5003:191",
-        "com.figma.scopes": [
-          "ALL_SCOPES"
-        ],
         "com.figma.aliasData": {
-          "targetVariableId": "VariableID:1f2de9efa8ef8c341be80117ee49d30632740597/-1:-1",
-          "targetVariableName": "Palette/red/opacity-60",
+          "targetVariableId": "VariableID:54fbeca0b077bc88c2491cacce64cd41350aee93/-1:-1",
+          "targetVariableName": "Palette/pink/opacity",
           "targetVariableSetId": "VariableCollectionId:4520893acb61e414132e48705e86766a27a6875d/-1:-1",
           "targetVariableSetName": "Primitives"
         }
@@ -152,6 +134,6 @@
     }
   },
   "$extensions": {
-    "com.figma.modeName": "Red"
+    "com.figma.modeName": "Pink"
   }
 }

@@ -75,8 +75,8 @@ Some Figma collections have more than one mode. The default mode of each is what
 | Attribute | Figma collection | Default (no attribute) | Other values |
 |---|---|---|---|
 | `data-cc-theme` | Color Tokens | Dark | `light` |
-| `data-cc-brand` | Theme Colors | Green | `blue`, `gray`, `red`, `teal` |
-| `data-cc-radius` | Radius Style | Soft | `sharp`, `round` |
+| `data-cc-brand` | Theme Colors | Green | `blue`, `teal`, `purple`, `pink` |
+| `data-cc-radius` | Corner Radius | Soft | `sharp`, `round` |
 | `data-cc-font` | Typography Style | Kumbh Sans | `geist`, `ibm-plex-sans`, `inter`, `manrope`, `outfit`, `quicksand` |
 
 Values are the Figma mode names in kebab-case. Only collections with more than one mode have an attribute. Set them on `<html>`, not on an inner element: tokens such as `--cc-accent-main` point at others (`--cc-brand-main`) and are resolved where `:root` declares them, so a mode set lower in the page does not reach them.

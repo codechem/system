@@ -10,6 +10,11 @@ const resolveFigma = (node, path = []) => {
         ? `rgba(${components.map((c) => Math.round(c * 255)).join(', ')}, ${+alpha.toFixed(2)})`
         : hex.toLowerCase();
     }
+    const scopes = node.$extensions?.['com.figma.scopes'] ?? [];
+    if (scopes.includes('OPACITY') && typeof node.$value === 'number') {
+      node.$value = node.$value / 100;
+      return;
+    }
     if (node.$type === 'number' && !path.includes('Font Weight')) {
       node.$type = 'dimension';
       if (typeof node.$value === 'number') node.$value = `${node.$value}px`;
@@ -31,9 +36,9 @@ const resolveFigma = (node, path = []) => {
 export const modes = {
   'color-light': ":root[data-cc-theme='light']",
   'theme-colors-blue': ":root[data-cc-brand='blue']",
-  'theme-colors-gray': ":root[data-cc-brand='gray']",
-  'theme-colors-red': ":root[data-cc-brand='red']",
   'theme-colors-teal': ":root[data-cc-brand='teal']",
+  'theme-colors-purple': ":root[data-cc-brand='purple']",
+  'theme-colors-pink': ":root[data-cc-brand='pink']",
   'radius-style-sharp': ":root[data-cc-radius='sharp']",
   'radius-style-round': ":root[data-cc-radius='round']",
   'typography-style-geist': ":root[data-cc-font='geist']",

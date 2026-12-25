@@ -1,11 +1,56 @@
 {
-  "radius-sm": {
+  "radius-none": {
     "$type": "number",
     "$value": 0,
     "$extensions": {
+      "com.figma.variableId": "VariableID:8158:2",
+      "com.figma.scopes": [
+        "CORNER_RADIUS"
+      ]
+    }
+  },
+  "radius-xs": {
+    "$type": "number",
+    "$value": 0,
+    "$description": "Tiny elements such as badges and small indicators.",
+    "$extensions": {
+      "com.figma.variableId": "VariableID:7422:10",
+      "com.figma.scopes": [
+        "CORNER_RADIUS"
+      ],
+      "com.figma.aliasData": {
+        "targetVariableId": "VariableID:01f25c2548f5e35d0d29fb66fed75d3c769638aa/-1:-1",
+        "targetVariableName": "Unit/0",
+        "targetVariableSetId": "VariableCollectionId:4520893acb61e414132e48705e86766a27a6875d/-1:-1",
+        "targetVariableSetName": "Primitives"
+      }
+    }
+  },
+  "radius-sm": {
+    "$type": "number",
+    "$value": 0,
+    "$description": "Small elements such as chips, date cells and checkboxes.",
+    "$extensions": {
+      "com.figma.variableId": "VariableID:7422:11",
+      "com.figma.scopes": [
+        "CORNER_RADIUS"
+      ],
+      "com.figma.aliasData": {
+        "targetVariableId": "VariableID:01f25c2548f5e35d0d29fb66fed75d3c769638aa/-1:-1",
+        "targetVariableName": "Unit/0",
+        "targetVariableSetId": "VariableCollectionId:4520893acb61e414132e48705e86766a27a6875d/-1:-1",
+        "targetVariableSetName": "Primitives"
+      }
+    }
+  },
+  "radius": {
+    "$type": "number",
+    "$value": 0,
+    "$description": "Default radius: buttons, inputs, menus.",
+    "$extensions": {
       "com.figma.variableId": "VariableID:5068:9576",
       "com.figma.scopes": [
-        "ALL_SCOPES"
+        "CORNER_RADIUS"
       ],
       "com.figma.aliasData": {
         "targetVariableId": "VariableID:01f25c2548f5e35d0d29fb66fed75d3c769638aa/-1:-1",
@@ -18,10 +63,11 @@
   "radius-lg": {
     "$type": "number",
     "$value": 0,
+    "$description": "Large surfaces such as cards, dialogs and accordions.",
     "$extensions": {
       "com.figma.variableId": "VariableID:5069:12980",
       "com.figma.scopes": [
-        "ALL_SCOPES"
+        "CORNER_RADIUS"
       ],
       "com.figma.aliasData": {
         "targetVariableId": "VariableID:01f25c2548f5e35d0d29fb66fed75d3c769638aa/-1:-1",
@@ -31,22 +77,15 @@
       }
     }
   },
-  "Badge": {
-    "BadgeRadius": {
-      "$type": "number",
-      "$value": 0,
-      "$extensions": {
-        "com.figma.variableId": "VariableID:6136:24979",
-        "com.figma.scopes": [
-          "ALL_SCOPES"
-        ],
-        "com.figma.aliasData": {
-          "targetVariableId": "VariableID:01f25c2548f5e35d0d29fb66fed75d3c769638aa/-1:-1",
-          "targetVariableName": "Unit/0",
-          "targetVariableSetId": "VariableCollectionId:4520893acb61e414132e48705e86766a27a6875d/-1:-1",
-          "targetVariableSetName": "Primitives"
-        }
-      }
+  "round": {
+    "$type": "number",
+    "$value": 999,
+    "$description": "Always circular or pill-shaped, in every style: avatars, switches, pills.",
+    "$extensions": {
+      "com.figma.variableId": "VariableID:7422:12",
+      "com.figma.scopes": [
+        "CORNER_RADIUS"
+      ]
     }
   },
   "$extensions": {

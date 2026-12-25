@@ -320,8 +320,25 @@ describe('cc-chip', () => {
     it('uses the Figma colours for a selected filled chip', async () => {
       const el = await render('<cc-chip variant="filled" selected>Label</cc-chip>');
       expect(style(el).backgroundColor).toBe(tokenColor('--cc-accent-dark'));
-      expect(style(el).color).toBe(tokenColor('--cc-accent-contrast'));
+      expect(style(el).color).toBe(tokenColor('--cc-text-high-emphasis'));
       expect(style(el).boxShadow).toContain(tokenColor('--cc-accent-light'));
+    });
+
+    it('keeps selected labels on high-emphasis text in the Light theme', async () => {
+      // In Dark, accent-contrast and high-emphasis are both white; only Light tells them apart.
+      document.documentElement.setAttribute('data-cc-theme', 'light');
+      try {
+        document.body.innerHTML =
+          '<cc-chip selected>Label</cc-chip><cc-chip variant="filled" selected>Label</cc-chip><cc-chip type="input" selected>Label</cc-chip>';
+        const chips = [...document.querySelectorAll('cc-chip')] as CcChip[];
+        await Promise.all(chips.map((el) => el.updateComplete));
+        for (const el of chips) {
+          expect(style(el).color).toBe(tokenColor('--cc-text-high-emphasis'));
+          expect(style(el).color).not.toBe(tokenColor('--cc-accent-contrast'));
+        }
+      } finally {
+        document.documentElement.removeAttribute('data-cc-theme');
+      }
     });
 
     it('lets a selected input chip override its filled fill', async () => {
