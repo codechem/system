@@ -4,17 +4,40 @@ import type { ComponentProps } from 'astro/types';
 import { syntax } from '../syntax';
 
 interface Props {
-  code: string;
+  code?: string;
+  /** One snippet per tab. Replaces `code`. */
+  tabs?: { value: string; label: string; code: string }[];
+  tabsLabel?: string;
+  /** Lets scripts find this tablist without relying on its label. */
+  tabsId?: string;
   lang?: ComponentProps<typeof Highlight>['lang'];
   label?: string;
   dark?: boolean;
 }
-const { code, lang = 'plaintext', label = 'Copy code', dark = false } = Astro.props;
+const { code = '', tabs = [], tabsLabel, tabsId, lang = 'plaintext', label = 'Copy code', dark = false } = Astro.props;
 ---
 
-<div class:list={['code', { 'code-dark': dark }]}>
-  <button class="copy" type="button" data-copy={code} aria-label={label}>
-    <span class="material-icons-round" aria-hidden="true">content_copy</span>
-  </button>
-  <Highlight code={code} lang={lang} theme={syntax} />
-</div>
+{tabs.length ? (
+  <div class:list={['code', { 'code-dark': dark }]}>
+    <div class="code-head">
+      <div role="tablist" aria-label={tabsLabel} class="tablist" data-tabs={tabsId}>
+        {tabs.map((tab, i) => <cc-tab type="line" data-tab={tab.value} selected={i === 0 || undefined}>{tab.label}</cc-tab>)}
+      </div>
+      <button class="copy" type="button" data-copy={tabs[0].code} aria-label={label}>
+        <span class="material-icons-round" aria-hidden="true">content_copy</span>
+      </button>
+    </div>
+    <div class="snippets">
+      {tabs.map((tab, i) => (
+        <Highlight code={tab.code} lang={lang} theme={syntax} data-tab={tab.value} {...(i > 0 && { hidden: true })} />
+      ))}
+    </div>
+  </div>
+) : (
+  <div class:list={['code', { 'code-dark': dark }]}>
+    <button class="copy" type="button" data-copy={code} aria-label={label}>
+      <span class="material-icons-round" aria-hidden="true">content_copy</span>
+    </button>
+    <Highlight code={code} lang={lang} theme={syntax} />
+  </div>
+)}
