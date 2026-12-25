@@ -1,7 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import { catalog, entries } from '../catalog';
-import { palettes, storybook, version } from '../site';
+import { accents, shade } from '../accents';
+import { storybook, version } from '../site';
 import { Code as Highlight } from 'astro:components';
 import Code from '../components/Code.astro';
 import { syntax } from '../syntax';
@@ -255,8 +256,8 @@ const roles = [
             <div class="control">
               <span class="control-label"><span id="home-accent">Accent</span><span class="control-value" data-accent-name></span></span>
               <div class="swatches" role="radiogroup" aria-labelledby="home-accent">
-                {palettes.map((p) => (
-                  <button type="button" role="radio" data-palette={p} aria-label={p[0].toUpperCase() + p.slice(1)} style={`--swatch: var(--cc-palette-${p}-600)`}></button>
+                {accents.map((a) => (
+                  <button type="button" role="radio" data-palette={a.palette} aria-label={a.palette[0].toUpperCase() + a.palette.slice(1)} style={`--swatch: ${shade(a, 'main')}`}></button>
                 ))}
               </div>
             </div>

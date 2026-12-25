@@ -1,4 +1,5 @@
 import '@codechem/components';
+import { accentTokens, accents, brandTokens, shade } from '../accents';
 
 document.addEventListener('click', async (e) => {
   const target = e.target as HTMLElement;
@@ -41,7 +42,6 @@ const highlightTheme = (vars: string[][]) => {
   return [line(`${sx('attr', ':root')} ${sx('punct', '{')}`), ...body, `<span class="ln">${sx('punct', '}')}</span>`].join('');
 };
 
-const accentSteps: Record<string, string> = { light: '300', main: '600', dark: '800', shade: '900', transparent: 'opacity' };
 const defaultPalette = 'green';
 const title = (s: string) => s[0].toUpperCase() + s.slice(1);
 
@@ -58,10 +58,14 @@ for (const lab of document.querySelectorAll<HTMLElement>('[data-lab]')) {
   let palette = defaultPalette;
 
   const apply = () => {
-    const accent = Object.entries(accentSteps).map(([role, step]) => [`--cc-accent-${role}`, `var(--cc-palette-${palette}-${step})`]);
-    const vars = [...accent, ['--cc-radius', `${radius.value}px`]];
-    for (const [name, value] of vars) stage.style.setProperty(name, value);
-    band?.style.setProperty('--tint', `var(--cc-palette-${palette}-800)`);
+    const accent = accents.find((a) => a.palette === palette)!;
+    const isDefault = palette === defaultPalette;
+    for (const [name, value] of accentTokens(accent, document.documentElement.getAttribute('data-cc-theme'))) {
+      if (isDefault) stage.style.removeProperty(name);
+      else stage.style.setProperty(name, value);
+    }
+    stage.style.setProperty('--cc-radius', `${radius.value}px`);
+    band?.style.setProperty('--tint', shade(accent, 'dark'));
     lab.querySelector('.radius-value')!.textContent = `${radius.value}px`;
     if (accentName) accentName.textContent = title(palette);
     // Roving tabindex: the radio group is one tab stop, arrow keys move within it.
@@ -73,7 +77,7 @@ for (const lab of document.querySelectorAll<HTMLElement>('[data-lab]')) {
     if (output) {
       // Only what differs from the tokens' defaults; an unchanged theme needs no CSS.
       const changed = [
-        ...(palette === defaultPalette ? [] : accent),
+        ...(isDefault ? [] : brandTokens(accent)),
         ...(radius.value === radius.defaultValue ? [] : [['--cc-radius', `${radius.value}px`]]),
       ];
       output.innerHTML = highlightTheme(changed);

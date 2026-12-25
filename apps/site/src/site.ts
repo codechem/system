@@ -18,5 +18,3 @@ export const external = [
   { label: 'GitHub', href: 'https://github.com/codechem/system' },
   { label: 'npm', href: 'https://www.npmjs.com/package/@codechem/components' },
 ];
-
-export const palettes = ['green', 'teal', 'cyan', 'blue', 'purple', 'pink', 'red', 'orange', 'yellow'];

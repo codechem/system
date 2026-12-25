@@ -1,0 +1,92 @@
+# Site colour picker after tokens 1.0.0 (2026-12-25)
+
+## Goal
+
+Make the accent picker on the homepage and the Theming lab recolour every component again. Before this change, only Chip, Link and Switch followed it.
+
+## Cause
+
+- The picker set only the old token names (`--cc-accent-light`, `-main`, `-dark`, `-shade`, `-transparent`) on the stage element.
+- Updated components (Button, Checkbox, Radio, Tabs, Navigation drawer) read the new names (`--cc-accent-high-contrast`, `-low-contrast` and so on).
+- The new names are worked out once, on `:root`, from `--cc-brand-*`. An element inside the page inherits the finished colour, so setting `--cc-brand-*` on the stage would not work either.
+
+## Colours
+
+Tokens 1.0.0 has five Figma brands. Cyan, red, orange and yellow have full palettes but no Figma brand, so they reuse Green's steps. No Figma or token change is needed.
+
+| Accent | lightest | light | main | dark | darkest | transparent |
+|---|---|---|---|---|---|---|
+| green, teal, blue (Figma) | 100 | 400 | 600 | 800 | 900 | `-opacity` |
+| purple, pink (Figma) | 100 | 300 | 600 | 800 | 900 | `-opacity` |
+| orange, yellow | 100 | 400 | 600 | 800 | 900 | `-opacity` |
+| red | 100 | 400 | 600 | 800 | 900 | `red-opacity-60` |
+| cyan | 100 | 400 | **700** | 800 | 900 | `-opacity` |
+
+- **Cyan:** white button text on cyan-600 is 3.90:1, below WCAG AA's 4.5:1. Cyan-700 gives 5.20:1.
+- **Yellow:** passes as is (4.70:1).
+- **Every swatch:** white on main is at least 4.52:1. The high-contrast step on the Dark background is at least 5.46:1, and on the Light background at least 5.50:1.
+- **Red:** Figma names its transparent colour `red-opacity-60`. Without the override, red would have had no tint on selected chips and outlined buttons.
+
+## Changes
+
+- **`apps/site/src/accents.ts` (new):** the colour list, read by both pages and the picker script.
+  - `accentTokens(accent, theme)` returns what the stage sets: the six semantic accent tokens, then `derivedTokens`.
+  - `derivedTokens` re-declares, as references to the contrast tokens, what `tokens.css` derives on `:root`: `--cc-border-focus` and the deprecated `accent-light`, `-dark` and `-shade`, which Chip, Link and Switch still read. On the scoped element they follow its own contrast steps.
+  - In Light, only the four contrast steps swap, as `tokens.css` does.
+- **`brandTokens(accent)`:** what **Copy CSS** shows, for `:root`. That's the six `--cc-brand-*` tokens, from which `tokens.css` derives every accent token in both themes. It also sets `--cc-accent-light: var(--cc-accent-high-contrast)`, because the deprecated alias is a fixed green.
+- **`apps/site/src/scripts/site.ts`:** the picker uses these lists. Choosing Green, the default, removes the stage overrides instead of setting green values, so the stage shows the real defaults.
+- **Swatches** use each accent's main step (cyan shows 700). The old `palettes` list in `src/site.ts` is removed.
+- **Theming page, "Apply it":** a scoped selector needs the accent tokens, not the brand. The example is now generated from `accentTokens` (purple, Dark), with a comment on the deprecated lines. The text explains when to use each, and that in Light only the four contrast lines change.
+- **Theming lab note:** the CSS now says it needs `@codechem/tokens` 0.1.0 or later. `--cc-brand-*` and the new accent names first shipped in 0.1.0. On 0.0.x, the brand lines do nothing, and the `--cc-accent-light` line points to a missing token, so links lose their accent colour. Published packages are unaffected: only someone pasting the new snippet into a 0.0.x app would see this.
+
+## Verification
+
+- **Site tests: 9/9 pass** (`npm test -w @codechem/site`). New tests in `apps/site/test/accents.test.mjs`:
+  - both pickers offer every accent;
+  - the picker sets every `--cc-accent-*` token in `tokens.css` except `accent-contrast`, plus every other token derived from the accent or brand (today `border-focus`), in both themes. This fails if a future token release adds one;
+  - Copy CSS overrides every `--cc-brand-*` token;
+  - in each theme, every accent maps its tokens to the same brand shades as `tokens.css`;
+  - the five Figma brands use the exact steps of their `tokens.css` brand blocks;
+  - every palette colour referenced exists in `tokens.css`. This test found the red-opacity name;
+  - white on each main step is at least 4.5:1.
+- **Browser (dev server)**, on both the Theming lab and the homepage:
+  - all 9 swatches change main, high contrast, Chip, Button, Radio, Switch, Checkbox, Tabs and the calendar;
+  - the focus ring follows the accent;
+  - with `data-cc-theme="light"`, the steps swap;
+  - Green leaves only `--cc-radius` on the stage;
+  - no console errors.
+- **`tsc --noEmit`:** only the existing `node:fs` error in `src/site.ts` (no `@types/node`), unrelated.
+
+- **Mutation checks:**
+  - setting purple to Green's steps fails the Figma steps test;
+  - breaking the Light swap fails the theme test;
+  - both pass again after restoring.
+
+## Left out
+
+- CI still does not run the site tests (`release.yml` runs the script and component tests only).
+- The badge in the homepage stage stays green on purpose (`color="green"`).
+
+## Review
+
+A reviewer agent read the diff against `main` and verified it by running code. It ran the tests, recomputed the contrast from `tokens.css`, and drove both pickers in headless Chromium, including Copy CSS pasted onto `:root` in both themes. **Verdict: ready to merge with fixes.** It found no critical issues.
+
+| Severity | Finding | Fix |
+|---|---|---|
+| Important | The scoped "Apply it" example hard-coded Dark steps in `border-focus` and the three deprecated names. Following the "swap the contrast steps" text in Light gave a light focus ring and light Link/Chip/Switch colours on a light page. | `derivedTokens` now writes them as `var(--cc-accent-*)` references, so only the four contrast lines change by theme. A comment marks the deprecated lines. Checked in the browser: in Light, the focus ring and `accent-light` resolve to purple-800 on the stage. |
+| Minor | The Light test compared `accentTokens` with itself. | It now reads each theme's brand-to-accent mapping from `tokens.css`. |
+| Minor | Nothing checked the Figma steps. | A test compares the five Figma brands with their `tokens.css` blocks. |
+| Minor | The example teaches deprecated tokens without saying why. | Added a comment in the example. `accent-shade` stays, because the alias exists in tokens 1.0.0. |
+| Minor | No check for other tokens derived from the accent. | The coverage test now includes every token whose value is `var(--cc-accent-…)` or `var(--cc-brand-…)`. |
+
+**Declined to judge:**
+- the stage keeping its shades if the theme changes after a pick (the site has no theme switch);
+- the radius slider only setting `--cc-radius`;
+- the empty `:root {}` copy text;
+- the green badge;
+- CI not running the site tests;
+- visual quality.
+
+The first four predate this change or are intentional. The last two are listed above or are outside the review's scope.
+
+After the fixes: site tests 9/9 pass, and `tsc` shows only the old `node:fs` error.

@@ -1,7 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
 import Code from '../components/Code.astro';
-import { palettes } from '../site';
+import { accentTokens, accents, shade } from '../accents';
+
+const scoped = accentTokens(accents.find((a) => a.palette === 'purple')!, 'dark');
 ---
 
 <Base title="Theming">
@@ -17,8 +19,8 @@ import { palettes } from '../site';
           <div class="control">
             <span class="control-label"><span id="lab-accent">Accent</span><span class="control-value" data-accent-name></span></span>
             <div class="swatches" role="radiogroup" aria-labelledby="lab-accent">
-              {palettes.map((p) => (
-                <button type="button" role="radio" data-palette={p} aria-label={p[0].toUpperCase() + p.slice(1)} style={`--swatch: var(--cc-palette-${p}-600)`}></button>
+              {accents.map((a) => (
+                <button type="button" role="radio" data-palette={a.palette} aria-label={a.palette[0].toUpperCase() + a.palette.slice(1)} style={`--swatch: ${shade(a, 'main')}`}></button>
               ))}
             </div>
           </div>
@@ -42,7 +44,7 @@ import { palettes } from '../site';
           <div class="code code-dark">
             <pre><code data-css></code></pre>
           </div>
-          <p class="note">The tokens' stylesheet sits in a CSS cascade layer, so a plain <code>:root</code> rule always wins.</p>
+          <p class="note">The tokens' stylesheet sits in a CSS cascade layer, so a plain <code>:root</code> rule always wins. Needs <code>@codechem/tokens</code> 0.1.0 or later.</p>
         </div>
       </div>
 
@@ -86,8 +88,9 @@ import { palettes } from '../site';
 
     <section class="install-theme" aria-labelledby="apply-title">
       <h2 id="apply-title">Apply it</h2>
-      <p>Paste the rule into any stylesheet that loads after the components. Scope it to a selector instead of <code>:root</code> to theme one part of a page.</p>
-      <Code lang="css" code={`.marketing {\n  --cc-accent-main: var(--cc-palette-purple-600);\n  --cc-radius: 12px;\n}`} />
+      <p>Paste the rule into any stylesheet that loads after the components. On <code>:root</code>, the brand tokens recolour every accent in both themes.</p>
+      <p>To theme one part of a page, set the accent tokens on its selector instead. They are worked out once, on <code>:root</code>, so a scoped <code>--cc-brand-*</code> changes nothing. This example uses the Dark theme steps; in Light, swap the highest and high contrast steps with the lowest and low ones. The lines below them follow on their own.</p>
+      <Code lang="css" code={`.marketing {\n${scoped.map(([n, v]) => `${n === '--cc-accent-light' ? '  /* Deprecated, for Chip, Link and Switch in components 0.1.x */\n' : ''}  ${n}: ${v};`).join('\n')}\n  --cc-radius: 12px;\n}`} />
     </section>
   </main>
 </Base>
