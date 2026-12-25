@@ -81,7 +81,7 @@ Some Figma collections have more than one mode. The default mode of each is what
 
 Values are the Figma mode names in kebab-case. Only collections with more than one mode have an attribute. Set them on `<html>`, not on an inner element: tokens such as `--cc-accent-main` point at others (`--cc-brand-main`) and are resolved where `:root` declares them, so a mode set lower in the page does not reach them.
 
-Only Kumbh Sans is bundled (by `@codechem/components`). `data-cc-font` changes the family name only: if you pick another font, load it yourself, for example from Google Fonts, or the browser falls back to `sans-serif`.
+Only Kumbh Sans is bundled (by `@codechem/components`). `data-cc-font` changes the family name only. With `@codechem/components` (0.2.0 or later), picking another font makes the components load that one family from Google Fonts, unless the page already has a face for it. With the tokens alone, load the font yourself, or the browser falls back to `sans-serif`.
 
 Read the font from `--cc-typeface-font-family`, the canonical token that components use. `--cc-font-family` is its source, the value `data-cc-font` switches.
 
