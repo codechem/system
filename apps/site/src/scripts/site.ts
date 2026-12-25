@@ -15,7 +15,7 @@ document.addEventListener('click', async (e) => {
   const list = tab?.closest('[role="tablist"]');
   if (tab && list && !tab.hasAttribute('disabled')) {
     list.querySelectorAll('cc-tab').forEach((t) => t.toggleAttribute('selected', t === tab));
-    list.dispatchEvent(new CustomEvent('tab-select', { detail: tab.textContent!.trim() }));
+    list.dispatchEvent(new CustomEvent('tab-select', { detail: (tab as HTMLElement).dataset.tab ?? tab.textContent!.trim() }));
   }
 
   const opener = target.closest<HTMLElement>('[data-open]');
@@ -63,7 +63,7 @@ const check = (buttons: HTMLButtonElement[], on: (b: HTMLButtonElement) => boole
     b.setAttribute('aria-checked', String(on(b)));
     b.tabIndex = on(b) ? 0 : -1;
   });
-const themeTabs = () => [...document.querySelectorAll<HTMLElement>('.code-head [role="tablist"][aria-label="Theme"] cc-tab')];
+const themeTabs = document.querySelector<HTMLElement>('[data-tabs="theme"]');
 
 for (const lab of document.querySelectorAll<HTMLElement>('[data-lab]')) {
   const stage = document.getElementById(lab.dataset.lab!)!;
@@ -78,7 +78,7 @@ for (const lab of document.querySelectorAll<HTMLElement>('[data-lab]')) {
   const themeGroup = lab.querySelector<HTMLElement>('[data-theme-control]');
   const themeButtons = [...(themeGroup?.querySelectorAll<HTMLButtonElement>('button') ?? [])];
   let palette = defaultPalette;
-  let theme = themeGroup ? 'dark' : document.documentElement.getAttribute('data-cc-theme');
+  let theme = document.documentElement.getAttribute('data-cc-theme') ?? 'dark';
 
   const apply = () => {
     const accent = accents.find((a) => a.palette === palette)!;
@@ -120,17 +120,19 @@ for (const lab of document.querySelectorAll<HTMLElement>('[data-lab]')) {
   arrowKeys(group, swatches, () => swatches.findIndex((b) => b.dataset.palette === palette), select);
 
   // The Theme control and the example's tabs show the same theme; either one switches both.
+  const syncTabs = () =>
+    themeTabs?.querySelector<HTMLElement>(`cc-tab[data-tab="${theme}"]:not([selected])`)?.click();
   const setTheme = (next: string) => {
-    if (next === theme) return;
+    if (next === theme || !themeButtons.some((b) => b.dataset.theme === next)) return;
     theme = next;
     apply();
-    themeTabs().find((t) => t.textContent!.trim() === title(next) && !t.hasAttribute('selected'))?.click();
+    syncTabs();
   };
   if (themeGroup) {
     const chooseTheme = (b: HTMLButtonElement) => setTheme(b.dataset.theme!);
     themeButtons.forEach((b) => b.addEventListener('click', () => chooseTheme(b)));
     arrowKeys(themeGroup, themeButtons, () => themeButtons.findIndex((b) => b.dataset.theme === theme), chooseTheme);
-    themeTabs()[0]?.closest('[role="tablist"]')!.addEventListener('tab-select', (e) => setTheme((e as CustomEvent<string>).detail.toLowerCase()));
+    themeTabs?.addEventListener('tab-select', (e) => setTheme((e as CustomEvent<string>).detail));
   }
   radius.addEventListener('input', apply);
   reset?.addEventListener('click', () => {
@@ -140,13 +142,16 @@ for (const lab of document.querySelectorAll<HTMLElement>('[data-lab]')) {
     swatches.find((b) => b.dataset.palette === palette)?.focus();
   });
   apply();
+  if (themeGroup) syncTabs();
 }
 
 document.querySelectorAll<HTMLElement>('.code-head [role="tablist"]').forEach((tabs) =>
   tabs.addEventListener('tab-select', (e) => {
     const name = (e as CustomEvent<string>).detail;
     const box = tabs.closest('.code')!;
-    box.querySelectorAll<HTMLElement>('pre[data-tab]').forEach((pre) => {
+    const panes = [...box.querySelectorAll<HTMLElement>('pre[data-tab]')];
+    if (!panes.some((pre) => pre.dataset.tab === name)) return;
+    panes.forEach((pre) => {
       pre.hidden = pre.dataset.tab !== name;
       if (!pre.hidden) box.querySelector<HTMLElement>('.code-head [data-copy]')!.dataset.copy = pre.textContent!;
     });

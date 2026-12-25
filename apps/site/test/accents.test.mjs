@@ -84,10 +84,10 @@ test('the scoped example on the Theming page has a tab for each theme', () => {
   const page = readFileSync(new URL('../dist/theming/index.html', import.meta.url), 'utf8');
   const text = (html) => html.replace(/<[^>]+>/g, '').replace(/&#x27;|&#39;/g, "'");
   const snippet = (theme) => text(page.match(new RegExp(`<pre[^>]*data-tab="${theme}"[\\s\\S]*?</pre>`))[0]);
-  assert.match(page, /<div role="tablist" aria-label="Theme"[^>]*>\s*<cc-tab[^>]*>Dark<\/cc-tab>\s*<cc-tab[^>]*>Light<\/cc-tab>/);
+  assert.match(page, /<div role="tablist" aria-label="Theme" class="tablist" data-tabs="theme"[^>]*>\s*<cc-tab[^>]*data-tab="dark"[^>]*>Dark<\/cc-tab>\s*<cc-tab[^>]*data-tab="light"[^>]*>Light<\/cc-tab>/);
   const purple = accents.find((a) => a.palette === 'purple');
   for (const theme of ['Dark', 'Light']) {
-    const css = snippet(theme);
+    const css = snippet(theme.toLowerCase());
     for (const [name, value] of accentTokens(purple, theme.toLowerCase())) assert.ok(css.includes(`${name}: ${value};`), `${theme}: ${name}`);
   }
 });

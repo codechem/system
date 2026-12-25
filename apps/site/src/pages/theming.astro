@@ -9,7 +9,10 @@ const rule = (theme: string) =>
   `.marketing {\n${accentTokens(purple, theme)
     .map(([n, v]) => `${n === '--cc-accent-light' ? '  /* Deprecated, for Chip, Link and Switch in components 0.1.x */\n' : ''}  ${n}: ${v};`)
     .join('\n')}\n  --cc-radius: 12px;\n}`;
-const scoped = { Dark: rule('dark'), Light: rule('light') };
+const scoped = [
+  { value: 'dark', label: 'Dark', code: rule('dark') },
+  { value: 'light', label: 'Light', code: rule('light') },
+];
 ---
 
 <Base title="Theming">
@@ -104,7 +107,7 @@ const scoped = { Dark: rule('dark'), Light: rule('light') };
       <h2 id="apply-title">Apply it</h2>
       <p>Paste the rule into any stylesheet that loads after the components. On <code>:root</code>, the brand tokens recolour every accent in both themes.</p>
       <p>To theme one part of a page, set the accent tokens on its selector instead. They are worked out once, on <code>:root</code>, so a scoped <code>--cc-brand-*</code> changes nothing. The contrast steps differ between Dark and Light, so pick the theme your page uses. The tabs follow the lab's Theme control.</p>
-      <Code lang="css" dark tabs={scoped} tabsLabel="Theme" label="Copy CSS" />
+      <Code lang="css" dark tabs={scoped} tabsLabel="Theme" tabsId="theme" label="Copy CSS" />
     </section>
   </main>
 </Base>

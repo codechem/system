@@ -139,3 +139,35 @@ The lab preview can now switch between Dark and Light, not just the CSS example.
   - the homepage swatches and their keyboard still work, and the homepage has no control;
   - no console errors.
 - `tsc`: only the old `node:fs` error.
+
+## Review 2 (whole PR) and fixes
+
+The `/code-review` skill reviewed `origin/main...fix/site-colour-picker`. It found no bugs in the new code: one important finding and four minor ones.
+
+**Important, not fixed here:**
+- **The finding:** with the default Green in the Light preview, selected Chip outlines and Link text are the pale `#4ad99b`. The other colours give the dark shade.
+- **Why:** `--cc-accent-light` is a deprecated alias frozen at that colour, with no Light value in tokens 1.0.0. `cc-link` and `cc-chip` still read it. So a real Light app with the default brand has **1.46:1** link text (9.08:1 in Dark).
+- **The preview is right:** it shows what consumers get. The picker only overrides the alias for the other colours.
+- **The fix belongs in the packages**, in a separate PR: either point the alias at `--cc-accent-high-contrast` in tokens, or move Link and Chip to the new accent tokens.
+
+**Minor, fixed:**
+
+| Finding | Fix |
+|---|---|
+| The Theming lab always started in Dark, ignoring `<html data-cc-theme>` | Both labs start from `<html data-cc-theme>` (default Dark), and the snippet tab is synced on load |
+| The lab found the snippet tabs by `aria-label="Theme"` and the visible tab text | `Code` takes `tabsId` (rendered as `data-tabs`). The lab uses `[data-tabs="theme"]` and matches each `cc-tab`'s `data-tab` value. Values that aren't a theme are ignored |
+| Tabs and snippets were matched by visible text | `tabs` is now a list of `{ value, label, code }`. Each `cc-tab` and its `pre` carry `data-tab={value}`, and `tab-select` sends that value (falling back to the text for tabs without one, like the homepage demo tabs). The handler ignores a value with no matching snippet instead of hiding them all. The homepage framework tabs got `data-tab` too |
+| `tabs={{}}` rendered an empty head, and copy copied "undefined" | `Code` checks `tabs.length` and falls back to the plain block |
+
+**After the fixes:**
+- site tests 11/11 pass;
+- `tsc` shows only the old `node:fs` error.
+
+**Checked in the browser:**
+- the control and the snippet tabs sync both ways;
+- copy follows the selected tab;
+- a made-up tab value changes nothing;
+- the homepage framework tabs switch their snippet and copy text, and the homepage demo tabs still select;
+- no console errors.
+
+A page starting in Light wasn't checked in the browser: the site never sets `data-cc-theme`.
