@@ -2,15 +2,22 @@
 import Base from '../layouts/Base.astro';
 import Code from '../components/Code.astro';
 import { accentTokens, accents, shade } from '../accents';
+import { lightPreview } from '../site';
 
-const scoped = accentTokens(accents.find((a) => a.palette === 'purple')!, 'dark');
+const purple = accents.find((a) => a.palette === 'purple')!;
+const rule = (theme: string) =>
+  `.marketing {\n${accentTokens(purple, theme)
+    .map(([n, v]) => `${n === '--cc-accent-light' ? '  /* Deprecated, for Chip, Link and Switch in components 0.1.x */\n' : ''}  ${n}: ${v};`)
+    .join('\n')}\n  --cc-radius: 12px;\n}`;
+const scoped = { Dark: rule('dark'), Light: rule('light') };
 ---
 
 <Base title="Theming">
+  <Fragment set:html={`<style>[data-preview-theme='light'] {${lightPreview}}</style>`} />
   <main id="main" class="lab-page">
     <div class="prose">
       <h1>Theming lab</h1>
-      <p class="lede">The components read every colour and radius from <code>--cc-*</code> custom properties. Pick an accent and a radius, then copy the CSS into your app.</p>
+      <p class="lede">The components read every colour and radius from <code>--cc-*</code> custom properties. Pick an accent and a radius, preview them in Dark or Light, then copy the CSS into your app.</p>
     </div>
 
     <div class="lab" data-lab="lab-stage">
@@ -22,6 +29,13 @@ const scoped = accentTokens(accents.find((a) => a.palette === 'purple')!, 'dark'
               {accents.map((a) => (
                 <button type="button" role="radio" data-palette={a.palette} aria-label={a.palette[0].toUpperCase() + a.palette.slice(1)} style={`--swatch: ${shade(a, 'main')}`}></button>
               ))}
+            </div>
+          </div>
+          <div class="control">
+            <span class="control-label" id="lab-theme">Theme</span>
+            <div class="segmented" role="radiogroup" aria-labelledby="lab-theme" data-theme-control>
+              <button type="button" role="radio" data-theme="dark">Dark</button>
+              <button type="button" role="radio" data-theme="light">Light</button>
             </div>
           </div>
           <label class="control">
@@ -89,8 +103,8 @@ const scoped = accentTokens(accents.find((a) => a.palette === 'purple')!, 'dark'
     <section class="install-theme" aria-labelledby="apply-title">
       <h2 id="apply-title">Apply it</h2>
       <p>Paste the rule into any stylesheet that loads after the components. On <code>:root</code>, the brand tokens recolour every accent in both themes.</p>
-      <p>To theme one part of a page, set the accent tokens on its selector instead. They are worked out once, on <code>:root</code>, so a scoped <code>--cc-brand-*</code> changes nothing. This example uses the Dark theme steps; in Light, swap the highest and high contrast steps with the lowest and low ones. The lines below them follow on their own.</p>
-      <Code lang="css" code={`.marketing {\n${scoped.map(([n, v]) => `${n === '--cc-accent-light' ? '  /* Deprecated, for Chip, Link and Switch in components 0.1.x */\n' : ''}  ${n}: ${v};`).join('\n')}\n  --cc-radius: 12px;\n}`} />
+      <p>To theme one part of a page, set the accent tokens on its selector instead. They are worked out once, on <code>:root</code>, so a scoped <code>--cc-brand-*</code> changes nothing. The contrast steps differ between Dark and Light, so pick the theme your page uses. The tabs follow the lab's Theme control.</p>
+      <Code lang="css" dark tabs={scoped} tabsLabel="Theme" label="Copy CSS" />
     </section>
   </main>
 </Base>
@@ -143,6 +157,34 @@ const scoped = accentTokens(accents.find((a) => a.palette === 'purple')!, 'dark'
     display: flex;
     align-items: center;
     gap: 0.25rem;
+  }
+  .segmented {
+    display: inline-flex;
+    justify-self: start;
+    padding: 0.2rem;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--bg-sunk);
+  }
+  .segmented button {
+    height: 1.9rem;
+    padding: 0 0.9rem;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--ink-2);
+    font: inherit;
+    font-size: 0.875rem;
+    cursor: pointer;
+  }
+  .segmented button:hover {
+    color: var(--ink);
+  }
+  .segmented button[aria-checked='true'] {
+    background: var(--bg);
+    color: var(--ink);
+    font-weight: 600;
+    box-shadow: 0 0 0 1px var(--line-strong);
   }
   .reset {
     display: inline-flex;

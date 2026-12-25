@@ -4,17 +4,39 @@ import type { ComponentProps } from 'astro/types';
 import { syntax } from '../syntax';
 
 interface Props {
-  code: string;
+  code?: string;
+  /** One snippet per tab, keyed by the tab label. Replaces `code`. */
+  tabs?: Record<string, string>;
+  tabsLabel?: string;
   lang?: ComponentProps<typeof Highlight>['lang'];
   label?: string;
   dark?: boolean;
 }
-const { code, lang = 'plaintext', label = 'Copy code', dark = false } = Astro.props;
+const { code = '', tabs, tabsLabel, lang = 'plaintext', label = 'Copy code', dark = false } = Astro.props;
+const names = Object.keys(tabs ?? {});
 ---
 
-<div class:list={['code', { 'code-dark': dark }]}>
-  <button class="copy" type="button" data-copy={code} aria-label={label}>
-    <span class="material-icons-round" aria-hidden="true">content_copy</span>
-  </button>
-  <Highlight code={code} lang={lang} theme={syntax} />
-</div>
+{tabs ? (
+  <div class:list={['code', { 'code-dark': dark }]}>
+    <div class="code-head">
+      <div role="tablist" aria-label={tabsLabel} class="tablist">
+        {names.map((name, i) => <cc-tab type="line" selected={i === 0 || undefined}>{name}</cc-tab>)}
+      </div>
+      <button class="copy" type="button" data-copy={tabs[names[0]]} aria-label={label}>
+        <span class="material-icons-round" aria-hidden="true">content_copy</span>
+      </button>
+    </div>
+    <div class="snippets">
+      {names.map((name, i) => (
+        <Highlight code={tabs[name]} lang={lang} theme={syntax} data-tab={name} {...(i > 0 && { hidden: true })} />
+      ))}
+    </div>
+  </div>
+) : (
+  <div class:list={['code', { 'code-dark': dark }]}>
+    <button class="copy" type="button" data-copy={code} aria-label={label}>
+      <span class="material-icons-round" aria-hidden="true">content_copy</span>
+    </button>
+    <Highlight code={code} lang={lang} theme={syntax} />
+  </div>
+)}

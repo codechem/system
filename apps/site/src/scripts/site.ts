@@ -45,6 +45,26 @@ const highlightTheme = (vars: string[][]) => {
 const defaultPalette = 'green';
 const title = (s: string) => s[0].toUpperCase() + s.slice(1);
 
+const arrowKeys = (group: HTMLElement, buttons: HTMLButtonElement[], current: () => number, choose: (b: HTMLButtonElement) => void) =>
+  group.addEventListener('keydown', (e) => {
+    const i = current();
+    const step: Record<string, number> = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 };
+    let next: number | undefined;
+    if (e.key in step) next = (i + step[e.key] + buttons.length) % buttons.length;
+    else if (e.key === 'Home') next = 0;
+    else if (e.key === 'End') next = buttons.length - 1;
+    if (next === undefined) return;
+    e.preventDefault();
+    choose(buttons[next]);
+    buttons[next].focus();
+  });
+const check = (buttons: HTMLButtonElement[], on: (b: HTMLButtonElement) => boolean) =>
+  buttons.forEach((b) => {
+    b.setAttribute('aria-checked', String(on(b)));
+    b.tabIndex = on(b) ? 0 : -1;
+  });
+const themeTabs = () => [...document.querySelectorAll<HTMLElement>('.code-head [role="tablist"][aria-label="Theme"] cc-tab')];
+
 for (const lab of document.querySelectorAll<HTMLElement>('[data-lab]')) {
   const stage = document.getElementById(lab.dataset.lab!)!;
   const radius = lab.querySelector<HTMLInputElement>('input[type="range"]')!;
@@ -55,12 +75,15 @@ for (const lab of document.querySelectorAll<HTMLElement>('[data-lab]')) {
   const reset = lab.querySelector<HTMLButtonElement>('[data-reset]');
   const accentName = lab.querySelector('[data-accent-name]');
   const band = lab.closest<HTMLElement>('[data-tint]');
+  const themeGroup = lab.querySelector<HTMLElement>('[data-theme-control]');
+  const themeButtons = [...(themeGroup?.querySelectorAll<HTMLButtonElement>('button') ?? [])];
   let palette = defaultPalette;
+  let theme = themeGroup ? 'dark' : document.documentElement.getAttribute('data-cc-theme');
 
   const apply = () => {
     const accent = accents.find((a) => a.palette === palette)!;
     const isDefault = palette === defaultPalette;
-    for (const [name, value] of accentTokens(accent, document.documentElement.getAttribute('data-cc-theme'))) {
+    for (const [name, value] of accentTokens(accent, theme)) {
       if (isDefault) stage.style.removeProperty(name);
       else stage.style.setProperty(name, value);
     }
@@ -68,12 +91,12 @@ for (const lab of document.querySelectorAll<HTMLElement>('[data-lab]')) {
     band?.style.setProperty('--tint', shade(accent, 'dark'));
     lab.querySelector('.radius-value')!.textContent = `${radius.value}px`;
     if (accentName) accentName.textContent = title(palette);
-    // Roving tabindex: the radio group is one tab stop, arrow keys move within it.
-    swatches.forEach((b) => {
-      const on = b.dataset.palette === palette;
-      b.setAttribute('aria-checked', String(on));
-      b.tabIndex = on ? 0 : -1;
-    });
+    check(swatches, (b) => b.dataset.palette === palette);
+    if (themeGroup) {
+      if (theme === 'light') stage.setAttribute('data-preview-theme', 'light');
+      else stage.removeAttribute('data-preview-theme');
+      check(themeButtons, (b) => b.dataset.theme === theme);
+    }
     if (output) {
       // Only what differs from the tokens' defaults; an unchanged theme needs no CSS.
       const changed = [
@@ -94,18 +117,21 @@ for (const lab of document.querySelectorAll<HTMLElement>('[data-lab]')) {
     apply();
   };
   swatches.forEach((b) => b.addEventListener('click', () => select(b)));
-  group.addEventListener('keydown', (e) => {
-    const i = swatches.findIndex((b) => b.dataset.palette === palette);
-    const step: Record<string, number> = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 };
-    let next: number | undefined;
-    if (e.key in step) next = (i + step[e.key] + swatches.length) % swatches.length;
-    else if (e.key === 'Home') next = 0;
-    else if (e.key === 'End') next = swatches.length - 1;
-    if (next === undefined) return;
-    e.preventDefault();
-    select(swatches[next]);
-    swatches[next].focus();
-  });
+  arrowKeys(group, swatches, () => swatches.findIndex((b) => b.dataset.palette === palette), select);
+
+  // The Theme control and the example's tabs show the same theme; either one switches both.
+  const setTheme = (next: string) => {
+    if (next === theme) return;
+    theme = next;
+    apply();
+    themeTabs().find((t) => t.textContent!.trim() === title(next) && !t.hasAttribute('selected'))?.click();
+  };
+  if (themeGroup) {
+    const chooseTheme = (b: HTMLButtonElement) => setTheme(b.dataset.theme!);
+    themeButtons.forEach((b) => b.addEventListener('click', () => chooseTheme(b)));
+    arrowKeys(themeGroup, themeButtons, () => themeButtons.findIndex((b) => b.dataset.theme === theme), chooseTheme);
+    themeTabs()[0]?.closest('[role="tablist"]')!.addEventListener('tab-select', (e) => setTheme((e as CustomEvent<string>).detail.toLowerCase()));
+  }
   radius.addEventListener('input', apply);
   reset?.addEventListener('click', () => {
     palette = defaultPalette;
@@ -116,15 +142,16 @@ for (const lab of document.querySelectorAll<HTMLElement>('[data-lab]')) {
   apply();
 }
 
-const frameworks = document.getElementById('framework-tabs');
-frameworks?.addEventListener('tab-select', (e) => {
-  const name = (e as CustomEvent<string>).detail;
-  const box = frameworks.closest('.code')!;
-  box.querySelectorAll<HTMLElement>('pre[data-framework]').forEach((pre) => {
-    pre.hidden = pre.dataset.framework !== name;
-    if (!pre.hidden) box.querySelector<HTMLElement>('.code-head [data-copy]')!.dataset.copy = pre.textContent!;
-  });
-});
+document.querySelectorAll<HTMLElement>('.code-head [role="tablist"]').forEach((tabs) =>
+  tabs.addEventListener('tab-select', (e) => {
+    const name = (e as CustomEvent<string>).detail;
+    const box = tabs.closest('.code')!;
+    box.querySelectorAll<HTMLElement>('pre[data-tab]').forEach((pre) => {
+      pre.hidden = pre.dataset.tab !== name;
+      if (!pre.hidden) box.querySelector<HTMLElement>('.code-head [data-copy]')!.dataset.copy = pre.textContent!;
+    });
+  }),
+);
 
 document.querySelectorAll<HTMLElement & { page: number; total: number; pageSize: number }>('cc-pagination[data-total]').forEach((p) =>
   Object.assign(p, { page: 1, total: Number(p.dataset.total), pageSize: 10 }),

@@ -80,6 +80,29 @@ test('the Figma brands use the steps from tokens.css', () => {
   }
 });
 
+test('the scoped example on the Theming page has a tab for each theme', () => {
+  const page = readFileSync(new URL('../dist/theming/index.html', import.meta.url), 'utf8');
+  const text = (html) => html.replace(/<[^>]+>/g, '').replace(/&#x27;|&#39;/g, "'");
+  const snippet = (theme) => text(page.match(new RegExp(`<pre[^>]*data-tab="${theme}"[\\s\\S]*?</pre>`))[0]);
+  assert.match(page, /<div role="tablist" aria-label="Theme"[^>]*>\s*<cc-tab[^>]*>Dark<\/cc-tab>\s*<cc-tab[^>]*>Light<\/cc-tab>/);
+  const purple = accents.find((a) => a.palette === 'purple');
+  for (const theme of ['Dark', 'Light']) {
+    const css = snippet(theme);
+    for (const [name, value] of accentTokens(purple, theme.toLowerCase())) assert.ok(css.includes(`${name}: ${value};`), `${theme}: ${name}`);
+  }
+});
+
+test('the Theming lab can preview the Light theme', () => {
+  const page = readFileSync(new URL('../dist/theming/index.html', import.meta.url), 'utf8');
+  assert.match(page, /role="radiogroup" aria-labelledby="lab-theme" data-theme-control[^>]*>\s*<button[^>]*data-theme="dark"[^>]*>Dark<\/button>\s*<button[^>]*data-theme="light"[^>]*>Light<\/button>/);
+  const rule = declarations(page.match(/\[data-preview-theme='light'\] \{([^}]*)\}/)[1]);
+  const root = declarations(block(':root'));
+  const light = declarations(block(":root[data-cc-theme='light']"));
+  for (const [name, value] of light) assert.equal(rule.get(name), value, name);
+  for (const [name, value] of root) if (value.includes('var(') && !light.has(name)) assert.equal(rule.get(name), value, name);
+  assert.equal(rule.get('--cc-accent-dark'), 'var(--cc-accent-low-contrast)');
+});
+
 test('every palette colour the picker uses exists in tokens.css', () => {
   for (const accent of accents) {
     for (const [, value] of [...accentTokens(accent, 'dark'), ...brandTokens(accent)]) {

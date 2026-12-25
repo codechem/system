@@ -90,3 +90,52 @@ A reviewer agent read the diff against `main` and verified it by running code. I
 The first four predate this change or are intentional. The last two are listed above or are outside the review's scope.
 
 After the fixes: site tests 9/9 pass, and `tsc` shows only the old `node:fs` error.
+
+## Follow-up: Dark/Light switch for the scoped example
+
+The "Apply it" example told Light users to swap the contrast lines by hand. It now has a **Dark | Light** tab switch, chosen over one combined snippet. Each tab shows the full rule for that theme, and the copy button copies the one shown. Copy CSS in the lab needs no switch: its `:root` brand rule works in both themes.
+
+- **`src/components/Code.astro`:** an optional `tabs` prop (label → snippet) renders the same `cc-tab` head as the homepage framework snippet. Without `tabs`, it renders as before.
+- **`src/scripts/site.ts`:** the tab handler now works for any `.code-head` tablist and shows the `pre[data-tab]` that matches. The homepage framework tabs use it too (`data-framework` → `data-tab`, and the `framework-tabs` id is gone).
+- **The `.snippets` grid styles** moved from `index.astro` to `global.css`, so both tabbed blocks keep one height when switching.
+- **Theming page:** both rules come from `accentTokens(purple, theme)`.
+
+**Verification:**
+- Site tests 10/10 pass. A new test checks that the built page has Dark and Light tabs, and that each snippet has every token with that theme's value.
+- **Browser:**
+  - Light shows purple-900/800/300/100 for the four contrast tokens;
+  - copy follows the selected tab;
+  - the height stays the same;
+  - the homepage framework tabs still switch the snippet and copy text without changing height;
+  - no console errors.
+
+## Follow-up: Light preview in the Theming lab
+
+The lab preview can now switch between Dark and Light, not just the CSS example.
+
+- **Why not set `data-cc-theme` on the preview:** tokens.css only applies Light on `:root[data-cc-theme='light']`, and putting it on `<html>` would also switch the site's own colours.
+- **`src/site.ts` → `lightPreview`:** built from the installed tokens.css when the site builds. It contains:
+  - every `:root` token whose value uses `var()`, re-declared so it resolves on the preview (e.g. `--cc-accent-dark: var(--cc-accent-low-contrast)`);
+  - then all 122 Light overrides.
+
+  The build fails if either block is missing.
+- **`theming.astro`:** emits the rule as `[data-preview-theme='light'] { … }` and adds a **Theme** control (Dark | Light) to the lab.
+  - It's a two-button radio group in the panel's own style. `cc-radio-group` was not used, because its labels use the Dark theme's white text and the panel is light.
+  - The intro text mentions the preview.
+- **`src/scripts/site.ts`:**
+  - each lab keeps a theme. The Theming lab uses its control; the homepage still reads `<html data-cc-theme>`;
+  - the picker sets the accent tokens for that theme, and the preview gets `data-preview-theme="light"`;
+  - the control and the example's Dark/Light tabs stay in sync, so switching either one switches both;
+  - Reset leaves the theme alone, because it's a preview setting and not part of the copied CSS;
+  - the swatches' arrow-key code is shared with the new control (`arrowKeys`, `check`).
+
+**Verification:**
+- Site tests 11/11 pass. A new test checks the control markup, and that the built rule has every Light override and every `var()` token from `:root` with the same values as tokens.css.
+- **Browser, fidelity:** for Green, Purple and Cyan, I compared the colours of all 243 elements in the preview, including shadow DOM, with the whole page in real Light (`<html data-cc-theme="light">`). **0 differences.** 232 of them differ from Dark.
+- **Browser, behaviour:**
+  - the control and the snippet tabs sync both ways;
+  - arrow keys move the choice and focus, with one tab stop;
+  - Reset keeps the theme;
+  - the homepage swatches and their keyboard still work, and the homepage has no control;
+  - no console errors.
+- `tsc`: only the old `node:fs` error.

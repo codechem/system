@@ -407,6 +407,16 @@ code {
 .code-dark pre {
   padding-right: 1.25rem;
 }
+.snippets {
+  display: grid;
+}
+.snippets > pre {
+  grid-area: 1 / 1;
+}
+.snippets > pre[hidden] {
+  display: block;
+  visibility: hidden;
+}
 
 /* Lab controls (home band and theming page) */
 
