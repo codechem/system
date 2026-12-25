@@ -36,7 +36,7 @@ Then use their tags in your markup:
 
 Prefer to register everything? Use `import '@codechem/components'` instead.
 
-Component imports load the design tokens automatically. `fonts.css` loads the bundled **Kumbh Sans** and **Material Icons Round** fonts and the `material-icons-round` icon class, with no Google Fonts request. Components also load the fonts themselves, but that fallback breaks when a dev server pre-bundles the package (Vite dev shows icon names as words), so import `fonts.css` once in every app.
+Component imports load the design tokens automatically. `fonts.css` loads the bundled **Kumbh Sans** and **Material Icons Round** fonts and the `material-icons-round` icon class, with no Google Fonts request. Only when `<html data-cc-font>` picks another typeface do the components load that one family from Google Fonts. Components also load the fonts themselves, but that fallback breaks when a dev server pre-bundles the package (Vite dev shows icon names as words), so import `fonts.css` once in every app.
 
 For framework setup, forms, events and component APIs, see the [getting started guide](https://system.codechem.dev/getting-started/) and [Storybook](https://storybook.system.codechem.dev/).
 

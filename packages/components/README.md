@@ -27,6 +27,8 @@ import '@codechem/components/fonts.css';
 
 No `<link>` tags are needed. Components also try to load the fonts themselves, but that fallback can't find the font files when a dev server pre-bundles the package (in the Vite dev server, icons show as words such as "save"), and it doesn't run on pages without a component. The font files are licensed under the SIL Open Font License (Kumbh Sans) and the Apache License 2.0 (Material Icons); the licence texts are in `dist/fonts/`.
 
+The other `data-cc-font` typefaces (Geist, IBM Plex Sans, Inter, Manrope, Outfit, Quicksand) are not bundled. When `<html data-cc-font>` picks one, the components add that family's Google Fonts stylesheet once, so the page then requests it from `fonts.googleapis.com` and `fonts.gstatic.com` (allow both in a Content Security Policy). They skip it if the page already has a face for the family, so to self-host a font, declare its `@font-face` in a stylesheet that loads before the components (for example a `<link>` in `<head>`). A face added later, or one whose file failed to load, doesn't count. The default Kumbh Sans never contacts Google.
+
 ## Import
 
 ```js
