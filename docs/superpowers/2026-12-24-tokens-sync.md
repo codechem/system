@@ -2,7 +2,7 @@
 
 ## Goal
 
-Bring `packages/tokens` up to date with the new Figma file (`v85quD774pp0PKYMRdMVb7`). The designers changed the Theme Colors (brands) and Corner Radius collections and added two collections since the 0.1.x export. The release is **tokens 0.2.0**, a breaking minor below 1.0.
+Bring `packages/tokens` up to date with the new Figma file (`v85quD774pp0PKYMRdMVb7`). The designers changed the Theme Colors (brands) and Corner Radius collections and added two collections since the 0.1.x export. The release is **tokens 1.0.0**, a major (breaking) release, as decided by the senior engineer.
 
 ## Source
 
@@ -80,9 +80,19 @@ The brand lists are updated in `packages/tokens/README.md` (Modes), `apps/storyb
 - Storybook docs tests: 12/12 pass.
 - Site tests: 2/2 pass. `storybook-links.test.mjs` already failed on `main` (it expected 19 catalog entries; #21 added four). It now covers navigation drawer, table, table header and avatar. CI does not run the site tests (`release.yml` runs the script tests and the component tests only), so the failure never showed in the pipeline.
 - Release script tests: 32/32 pass.
-- `scripts/check-token-breaking.mjs` would pass even for a patch, because the alias keeps every `--cc-*` name. Removing the `red` and `gray` brands is breaking for anyone using them, so the release is tagged `tokens-v0.2.0` by choice.
+- `scripts/check-token-breaking.mjs` would pass even for a patch, because the alias keeps every `--cc-*` name. Removing the `red` and `gray` brands is breaking for anyone using them, so the release is tagged `tokens-v1.0.0` by choice. The check treats 0.1.1 → 1.0.0 as breaking, and 1.0.0 publishes under the `latest` dist-tag.
+
+## Release order
+
+The published components 0.1.2 declare the peer range `^0.1.1`, which does not accept 1.0.0 (npm reports a peer conflict when the two are installed together). Release in this order:
+
+1. `tokens-v1.0.0`. The `bump-site` run it starts is expected to fail its pin step on that conflict. That does not matter, because step 2 starts another run.
+2. `components-v0.1.3` straight after. `pin-tokens.mjs` sets its peer range to `^1.0.0`, and it ships the Chip fix. Without that fix, tokens 1.0.0 makes selected chips unreadable in Light.
+3. The `bump-site` run for the components release sees a new tokens major, so it opens a pull request (tokens 1.0.0, components 0.1.3) instead of committing to `main`. Merge it to deploy.
+
+From 1.0.0, every breaking token change needs a major: `isBreakingBump` only accepts a higher major number once the version is at least 1.
 
 ## Open
 
-- The 36 deprecated aliases say "removed in the next breaking release", and 0.2.0 is one. They are **kept**: 17 components that have not been updated yet still read at least one of them (most only `--cc-typeface-typeface`; Chip, Link and Switch also read old accent names). They go once those components are updated.
+- The 36 deprecated aliases say "removed in the next breaking release", and 1.0.0 is one. They are **kept**: 17 components that have not been updated yet still read at least one of them (most only `--cc-typeface-typeface`; Chip, Link and Switch also read old accent names). They go once those components are updated. After 1.0.0, removing them takes a 2.0.0 release.
 - `packages/tokens/figma-export/` is the raw export. It is now in `.gitignore`, so the next export can go to the same folder.
