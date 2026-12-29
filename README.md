@@ -7,9 +7,9 @@
 
 UI components built with [Lit](https://lit.dev), styled with shared design tokens, and delivered as standard web components. Use them in your existing app without adopting another UI framework.
 
-[Website](https://system.codechem.dev) · [Storybook](https://storybook.system.codechem.dev/) · [npm](https://www.npmjs.com/package/@codechem/components) · [Report an issue](https://github.com/codechem/system/issues)
+[Website](https://system.codechem.com) · [Storybook](https://storybook.system.codechem.com/) · [npm](https://www.npmjs.com/package/@codechem/components) · [Report an issue](https://github.com/codechem/system/issues)
 
-[![Preview of CodeChem UI components](apps/site/public/social-preview.png)](https://system.codechem.dev)
+[![Preview of CodeChem UI components](apps/site/public/social-preview.png)](https://system.codechem.com)
 
 ## Get started
 
@@ -38,7 +38,7 @@ Prefer to register everything? Use `import '@codechem/components'` instead.
 
 Component imports load the design tokens automatically. `fonts.css` loads the bundled **Kumbh Sans** and **Material Icons Round** fonts and the `material-icons-round` icon class, with no Google Fonts request. Components also load the fonts themselves, but that fallback breaks when a dev server pre-bundles the package (Vite dev shows icon names as words), so import `fonts.css` once in every app.
 
-For framework setup, forms, events and component APIs, see the [getting started guide](https://system.codechem.dev/getting-started/) and [Storybook](https://storybook.system.codechem.dev/).
+For framework setup, forms, events and component APIs, see the [getting started guide](https://system.codechem.com/getting-started/) and [Storybook](https://storybook.system.codechem.com/).
 
 ## Make it yours
 
@@ -50,7 +50,7 @@ Components use `--cc-*` CSS custom properties for styling. Override tokens in yo
 }
 ```
 
-Defaults are loaded inside `@layer cc-tokens`, so your overrides work without `!important`. See the [theming guide](https://system.codechem.dev/theming/) for more.
+Defaults are loaded inside `@layer cc-tokens`, so your overrides work without `!important`. See the [theming guide](https://system.codechem.com/theming/) for more.
 
 Only need the design tokens? Install [`@codechem/tokens`](https://www.npmjs.com/package/@codechem/tokens) and import `@codechem/tokens/tokens.css` independently of the components.
 

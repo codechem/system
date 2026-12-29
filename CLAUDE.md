@@ -9,7 +9,7 @@ CodeChem design system: framework-agnostic Lit web components (`<cc-*>`) styled 
 - `packages/tokens` (`@codechem/tokens`): Figma Variables JSON in `src/` → Style Dictionary → `dist/tokens.css` + `dist/tokens-sheet.js` (the CSS wrapped in `@layer cc-tokens`, as a string).
 - `packages/components` (`@codechem/components`): the Lit components.
 - `apps/storybook` (`@codechem/storybook`): Storybook + MDX docs (Getting started, Tokens, Icons).
-- `apps/site` (`@codechem/site`): Astro public frontpage/docs (system.codechem.dev). It depends on the **published** npm versions of the packages (pinned, e.g. `0.0.5`), not the workspace sources. Design intent lives in `apps/site/PRODUCT.md`.
+- `apps/site` (`@codechem/site`): Astro public frontpage/docs (system.codechem.com). It depends on the **published** npm versions of the packages (pinned, e.g. `0.0.5`), not the workspace sources. Design intent lives in `apps/site/PRODUCT.md`.
 
 ## Commands
 
