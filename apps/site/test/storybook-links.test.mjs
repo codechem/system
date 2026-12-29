@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
-const base = process.env.PUBLIC_STORYBOOK_URL || 'https://storybook.system.codechem.dev/';
+const base = process.env.PUBLIC_STORYBOOK_URL || 'https://storybook.system.codechem.com/';
 const home = readFileSync(new URL('../dist/index.html', import.meta.url), 'utf8');
 const components = readFileSync(new URL('../dist/components/index.html', import.meta.url), 'utf8');
 

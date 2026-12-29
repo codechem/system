@@ -2,7 +2,7 @@
 
 Thanks for helping improve CodeChem Design System. [Open an issue](https://github.com/codechem/system/issues) to report a bug or discuss a change, or submit a pull request with a focused change and tests.
 
-Looking to use the components in an app? Start with the [README](../README.md) and [documentation](https://system.codechem.dev/getting-started/). Release and deployment instructions live in the [maintainer guide](MAINTAINING.md).
+Looking to use the components in an app? Start with the [README](../README.md) and [documentation](https://system.codechem.com/getting-started/). Release and deployment instructions live in the [maintainer guide](MAINTAINING.md).
 
 ## Local setup
 
