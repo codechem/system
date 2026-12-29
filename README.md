@@ -9,7 +9,7 @@ UI components built with [Lit](https://lit.dev), styled with shared design token
 
 [Website](https://system.codechem.com) · [Storybook](https://storybook.system.codechem.com/) · [npm](https://www.npmjs.com/package/@codechem/components) · [Report an issue](https://github.com/codechem/system/issues)
 
-[![Preview of CodeChem UI components](apps/site/public/social-preview.png)](https://system.codechem.com)
+[![CodeChem components changing between green, blue, purple, pink and teal colour schemes, in dark and light](docs/component-themes.gif)](https://system.codechem.com)
 
 ## Get started
 
