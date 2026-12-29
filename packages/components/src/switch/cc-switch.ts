@@ -6,15 +6,15 @@ import '../shared/load-tokens.js';
  * Switch. Mirrors the Figma "Switch" component set.
  *
  * @slot - Label text. Without one, set `aria-label`.
- * @fires change - When the user toggles the switch
- * @fires input - When the user toggles the switch
+ * @fires change - When the user toggles the switch, or a form reset changes it
+ * @fires input - When the user toggles the switch, or a form reset changes it
  * @csspart switch - The inner native checkbox input
  */
 export class CcSwitch extends LitElement {
   /** @internal */
   static formAssociated = true;
   /** @internal */
-  static shadowRootOptions = { ...LitElement.shadowRootOptions, delegatesFocus: true };
+  static shadowRootOptions: ShadowRootInit = { ...LitElement.shadowRootOptions, delegatesFocus: true };
 
   static properties = {
     checked: { type: Boolean },
@@ -61,7 +61,11 @@ export class CcSwitch extends LitElement {
 
   /** @internal */
   formResetCallback() {
-    this.checked = this.hasAttribute('checked');
+    const checked = this.hasAttribute('checked');
+    if (checked === this.checked) return;
+    this.checked = checked;
+    this.dispatchEvent(new Event('input', { bubbles: true, composed: true }));
+    this.dispatchEvent(new Event('change', { bubbles: true }));
   }
 
   /** @internal */

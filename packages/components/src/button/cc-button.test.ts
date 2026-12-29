@@ -282,3 +282,39 @@ describe('cc-button', () => {
     });
   });
 });
+
+describe('cc-button in a fieldset', () => {
+  const markup = (disabled: string) =>
+    `<form><fieldset ${disabled}><cc-button type="submit">Send</cc-button></fieldset></form>`;
+
+  it('does not click, submit or take focus while the fieldset is disabled', async () => {
+    const [b] = await render(markup('disabled'));
+    const submit = vi.fn((event: Event) => event.preventDefault());
+    const click = vi.fn();
+    document.querySelector('form')!.addEventListener('submit', submit);
+    b.addEventListener('click', click);
+    inner(b).click();
+    b.click();
+    b.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    expect(submit).not.toHaveBeenCalled();
+    expect(click).not.toHaveBeenCalled();
+    expect(inner(b).disabled).toBe(true);
+    expect(b.disabled).toBe(false);
+  });
+
+  it('works again as soon as the fieldset is enabled', async () => {
+    const [b] = await render(markup('disabled'));
+    const submit = vi.fn((event: Event) => event.preventDefault());
+    document.querySelector('form')!.addEventListener('submit', submit);
+    document.querySelector('fieldset')!.disabled = false;
+    inner(b).click();
+    expect(submit).toHaveBeenCalledTimes(1);
+  });
+
+  it('stays disabled by its own attribute when the fieldset is enabled', async () => {
+    const [b] = await render('<form><fieldset disabled><cc-button disabled>Send</cc-button></fieldset></form>');
+    document.querySelector('fieldset')!.disabled = false;
+    await b.updateComplete;
+    expect(inner(b).disabled).toBe(true);
+  });
+});

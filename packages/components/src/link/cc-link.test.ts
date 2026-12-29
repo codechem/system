@@ -55,7 +55,7 @@ describe('cc-link', () => {
 
   it('uses the Figma colour', async () => {
     const el = await render('<cc-link href="/docs">Docs</cc-link>');
-    expect(getComputedStyle(anchor(el)).color).toBe(tokenColor('--cc-accent-light'));
+    expect(getComputedStyle(anchor(el)).color).toBe(tokenColor('--cc-accent-high-contrast'));
   });
 
   it('shows the underline only on hover', async () => {
@@ -129,5 +129,23 @@ describe('cc-link', () => {
       await userEvent.hover(el);
       expect(underline(el).display).toBe('none');
     });
+  });
+});
+
+describe('cc-link theming', () => {
+  afterEach(() => {
+    document.documentElement.removeAttribute('data-cc-theme');
+    document.documentElement.removeAttribute('data-cc-brand');
+  });
+
+  it.each([
+    ['light', 'green'],
+    ['dark', 'blue'],
+    ['light', 'pink'],
+  ])('follows the accent in %s with the %s brand', async (theme, brand) => {
+    document.documentElement.dataset.ccTheme = theme;
+    document.documentElement.dataset.ccBrand = brand;
+    const el = await render('<cc-link href="#">Docs</cc-link>');
+    expect(getComputedStyle(anchor(el)).color).toBe(tokenColor('--cc-accent-high-contrast'));
   });
 });

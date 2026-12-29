@@ -12,18 +12,27 @@ export class CcRadio extends LitElement {
     value: { type: String },
     checked: { type: Boolean, reflect: true },
     disabled: { type: Boolean, reflect: true },
+    groupDisabled: { type: Boolean, attribute: 'data-group-disabled', reflect: true },
   };
 
   declare value: string;
   declare checked: boolean;
   declare disabled: boolean;
+  /** @internal Set by the group while a `<fieldset disabled>` disables it. */
+  declare groupDisabled: boolean;
 
   constructor() {
     super();
     this.value = 'on';
     this.checked = false;
     this.disabled = false;
+    this.groupDisabled = false;
     this.addEventListener('click', this.handleHostClick);
+  }
+
+  /** @internal */
+  get isDisabled() {
+    return this.disabled || this.groupDisabled;
   }
 
   connectedCallback() {
@@ -33,13 +42,13 @@ export class CcRadio extends LitElement {
 
   updated() {
     this.setAttribute('aria-checked', String(this.checked));
-    if (this.disabled) this.setAttribute('aria-disabled', 'true');
+    if (this.isDisabled) this.setAttribute('aria-disabled', 'true');
     else this.removeAttribute('aria-disabled');
   }
 
   /** @internal */
   private handleHostClick = (event: MouseEvent) => {
-    if (!this.disabled) return;
+    if (!this.isDisabled) return;
     event.preventDefault();
     event.stopImmediatePropagation();
   };
@@ -100,13 +109,13 @@ export class CcRadio extends LitElement {
         outline: 2px solid var(--cc-border-focus);
       }
 
-      :host([disabled]) {
+      :host(:is([disabled], [data-group-disabled])) {
         cursor: not-allowed;
         color: var(--cc-text-disabled);
         --_color: var(--cc-border-lowest-contrast);
         --_color-hover: var(--cc-border-lowest-contrast);
       }
-      :host([disabled]:active) .box {
+      :host(:is([disabled], [data-group-disabled]):active) .box {
         opacity: 1;
       }
     `,

@@ -81,7 +81,9 @@ form.addEventListener('submit', (event) => {
 });
 ```
 
-Disabled controls are not submitted. Checkbox and Switch submit their `value` only when checked. Repeated names can produce multiple entries; use `data.getAll(name)` for a group of checkboxes.
+Pressing Enter in a text field submits through the form's first submit button, and does nothing when that button is disabled. A native submit button is passed as `event.submitter`; `cc-button` is not, because browsers only accept native buttons there. Resetting a form restores the initial values and fires `input` on the controls whose value changed; Checkbox, Switch, Radio group and Calendar also fire `change`.
+
+Disabled controls, including everything inside `<fieldset disabled>`, are not submitted. Checkbox and Switch submit their `value` only when checked. Repeated names can produce multiple entries; use `data.getAll(name)` for a group of checkboxes.
 
 The Calendar currently has no public `name` API. Mirror its committed value into a named hidden input when including it in `FormData`. Chips, tabs, pagination, table headers and list items do not submit your application’s selection state automatically.
 

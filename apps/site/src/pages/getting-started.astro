@@ -12,7 +12,7 @@ const iconUsage = `<cc-button>
 
 const sections = [
   ['install', 'Install'],
-  ['fonts', 'Fonts are included'],
+  ['fonts', 'Load the fonts'],
   ['import', 'Import components'],
   ['use', 'Use them'],
   ['frameworks', 'Frameworks'],
@@ -35,8 +35,10 @@ const sections = [
       <p>The package brings its tokens and <code>lit</code> along as dependencies.</p>
       <Code lang="bash" code="npm i @codechem/components" />
 
-      <h2 id="fonts">Fonts are included</h2>
-      <p>The components bundle Kumbh Sans for text and Material Icons Round for icons. Importing a component registers both fonts, so there is nothing to load.</p>
+      <h2 id="fonts">Load the fonts</h2>
+      <p>The package bundles Kumbh Sans for text and Material Icons Round for icons. Import them once in your app's entry point:</p>
+      <Code lang="js" code="import '@codechem/components/fonts.css';" />
+      <p>Without this line, icons can show as words such as "save" in the Vite dev server.</p>
 
       <h2 id="import">Import components</h2>
       <p>Importing registers the custom elements and adds the design tokens to the page once. Import everything:</p>

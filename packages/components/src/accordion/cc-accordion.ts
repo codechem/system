@@ -11,7 +11,7 @@ import '../shared/load-tokens.js';
  */
 export class CcAccordion extends LitElement {
   /** @internal */
-  static shadowRootOptions = { ...LitElement.shadowRootOptions, delegatesFocus: true };
+  static shadowRootOptions: ShadowRootInit = { ...LitElement.shadowRootOptions, delegatesFocus: true };
 
   static properties = {
     heading: { type: String },

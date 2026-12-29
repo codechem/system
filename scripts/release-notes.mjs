@@ -63,6 +63,12 @@ export function generateNotes({ cwd, tag, repository }) {
   const sections = new Map(categories.map((category) => [category, []]));
   const authors = new Set();
 
+  // A chore that edits a component or token still changes what apps get, so it is not listed as upkeep.
+  const changesShippedCode = (sha) =>
+    git('show', '--format=', '--name-only', sha, '--', `packages/${pkg}/src`)
+      .split('\n')
+      .some((file) => file && !/\.(test|stories)\.ts$/.test(file));
+
   for (const sha of shas) {
     // NUL separates fields; Git commit messages and author names cannot contain it.
     const [author, subject, body = ''] = git('show', '-s', '--format=%an%x00%s%x00%b', sha).split('\0');
@@ -71,7 +77,8 @@ export function generateNotes({ cwd, tag, repository }) {
     const [, type, scope, breaking, description] = conventional ?? [];
     const category = breaking || /^BREAKING[ -]CHANGE:\s*/m.test(body) ? 'Breaking changes'
       : type === 'feat' ? 'Features' : type === 'fix' ? 'Fixes' : type === 'docs' ? 'Documentation'
-        : /^(build|ci|chore|refactor|perf|style|test)$/.test(type) ? 'Maintenance' : 'Other changes';
+        : type === 'chore' && pkg && changesShippedCode(sha) ? 'Other changes'
+          : /^(build|ci|chore|refactor|perf|style|test)$/.test(type) ? 'Maintenance' : 'Other changes';
     const title = escapeMarkdown(description ?? subject).replace(/\\\(#(\d+)\\\)$|\bpull request #(\d+)\b/gi, (match, squash, merge) => {
       const number = squash ?? merge;
       const link = `[#${number}](${url}/pull/${number})`;

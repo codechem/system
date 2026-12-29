@@ -43,21 +43,43 @@ Importing a component registers its tag and adds the token stylesheet to the pag
 |---|---|
 | `@codechem/components/accordion.js` | `<cc-accordion>` |
 | `@codechem/components/alert.js` | `<cc-alert>` |
+| `@codechem/components/avatar.js` | `<cc-avatar>` |
 | `@codechem/components/badge.js` | `<cc-badge>` |
 | `@codechem/components/button.js` | `<cc-button>` |
+| `@codechem/components/calendar.js` | `<cc-calendar>` |
 | `@codechem/components/checkbox.js` | `<cc-checkbox>` |
 | `@codechem/components/chip.js` | `<cc-chip>` |
 | `@codechem/components/dialog.js` | `<cc-dialog>` |
 | `@codechem/components/link.js` | `<cc-link>` |
 | `@codechem/components/list-item.js` | `<cc-list-item>` |
+| `@codechem/components/navigation-drawer.js` | `<cc-navigation-drawer>` |
 | `@codechem/components/number-input-stepper.js` | `<cc-number-input-stepper>` |
 | `@codechem/components/pagination.js` | `<cc-pagination>` |
 | `@codechem/components/radio.js` | `<cc-radio-group>`, `<cc-radio>` |
+| `@codechem/components/search-bar.js` | `<cc-search-bar>` |
 | `@codechem/components/switch.js` | `<cc-switch>` |
 | `@codechem/components/tab.js` | `<cc-tab>` |
+| `@codechem/components/table-header.js` | `<cc-table-header>` |
+| `@codechem/components/table.js` | `<cc-table>` |
 | `@codechem/components/text-input.js` | `<cc-text-input>` |
 | `@codechem/components/textarea.js` | `<cc-textarea>` |
 | `@codechem/components/tooltip.js` | `<cc-tooltip>` |
+
+## Upgrading
+
+Below 1.0.0, a new minor version can contain breaking changes; a patch does not.
+
+**From 0.1.2 or earlier to the first release after 0.1.3**
+
+- If your app lists `@codechem/tokens` itself, update both packages in one command, or npm stops with `ERESOLVE`: `npm install @codechem/components@latest @codechem/tokens@latest`.
+- The `red` and `gray` brands are gone. Replace `data-cc-brand="red"` or `"gray"` with `green` (the default), `blue`, `teal`, `purple` or `pink`.
+- Link and Chip no longer read `--cc-accent-light`. If you override it, override `--cc-accent-high-contrast` instead.
+- Pressing Enter in a text field now goes through the form's first submit button and does nothing when that button is disabled.
+- Resetting a form now fires `input` and `change` on Checkbox, Switch, Radio group and Calendar when their value changes.
+- `cc-tab` now handles the arrow keys, Home and End inside a `role="tablist"` by focusing and clicking another tab. If your app already does this, remove your listener or call `preventDefault()` in it.
+- `cc-button` and `cc-radio-group` are now disabled inside `<fieldset disabled>`.
+- With `clickable-rows`, the focusable element is a hidden button in the row, no longer the `<tr>`.
+- Table cells without `render` now show lists separated by commas and dates in a short local format.
 
 ## Icons
 

@@ -2,14 +2,15 @@ import { LitElement, css, html, nothing } from 'lit';
 import '../shared/load-tokens.js';
 
 /**
- * Tab. Mirrors the Figma "Tab" component set. Place it inside an element with `role="tablist"`.
+ * Tab. Mirrors the Figma "Tab" component set. Place it inside an element with `role="tablist"`: the arrow keys, Home
+ * and End then move focus to another tab and click it.
  *
  * @slot - Label text
  * @csspart tab - The inner native button element
  */
 export class CcTab extends LitElement {
   /** @internal */
-  static shadowRootOptions = { ...LitElement.shadowRootOptions, delegatesFocus: true };
+  static shadowRootOptions: ShadowRootInit = { ...LitElement.shadowRootOptions, delegatesFocus: true };
 
   static properties = {
     type: { type: String, reflect: true },
@@ -29,6 +30,7 @@ export class CcTab extends LitElement {
     this.selected = false;
     this.disabled = false;
     this.addEventListener('click', this.handleHostClick);
+    this.addEventListener('keydown', this.handleKeydown);
   }
 
   click() {
@@ -40,6 +42,38 @@ export class CcTab extends LitElement {
     if (!this.disabled) return;
     event.preventDefault();
     event.stopImmediatePropagation();
+  };
+
+  /** @internal */
+  private handleKeydown = (event: KeyboardEvent) => {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    const tablist = this.closest('[role="tablist"]');
+    if (!tablist) return;
+    const vertical = tablist.getAttribute('aria-orientation') === 'vertical';
+    const rtl = getComputedStyle(tablist).direction === 'rtl';
+    const next = vertical ? 'ArrowDown' : rtl ? 'ArrowLeft' : 'ArrowRight';
+    const previous = vertical ? 'ArrowUp' : rtl ? 'ArrowRight' : 'ArrowLeft';
+    if (![next, previous, 'Home', 'End'].includes(event.key)) return;
+
+    // Runs after the app's own listeners, so an app that already handles the key can call preventDefault().
+    const move = (bubbled: Event) => {
+      if (bubbled !== event || event.defaultPrevented) return;
+      const tabs = [...tablist.querySelectorAll('cc-tab')].filter(
+        (tab) => tab.closest('[role="tablist"]') === tablist && !tab.disabled && tab.checkVisibility(),
+      );
+      const step = event.key === next ? 1 : -1;
+      const target =
+        event.key === 'Home'
+          ? tabs[0]
+          : event.key === 'End'
+            ? tabs.at(-1)
+            : tabs[(tabs.indexOf(this) + step + tabs.length) % tabs.length];
+      event.preventDefault();
+      if (!target || target === this) return;
+      target.focus();
+      target.click();
+    };
+    window.addEventListener('keydown', move, { once: true });
   };
 
   static styles = css`

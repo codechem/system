@@ -10,7 +10,7 @@ export type TableSortDirection = 'none' | 'ascending' | 'descending';
 export type TableCellContent = string | number | Node | TemplateResult | null | undefined;
 
 /** Describes one column. Methods are optional; without them the cell shows `row[key]` as text. */
-export type TableColumn<Row extends object = object> = {
+export type TableColumn<Row extends object = any> = {
   /** Identifies the column and, by default, the row field it shows. */
   key: string;
   /** Column header text. */
@@ -23,7 +23,10 @@ export type TableColumn<Row extends object = object> = {
   align?: 'start' | 'center' | 'end';
   /** Width of the column header box, e.g. `200px`. The column is never narrower; the table scrolls instead. */
   width?: string;
-  /** Value used for sorting and default display. Defaults to `row[key]`. */
+  /**
+   * Value used for sorting and default display. Defaults to `row[key]`. Lists are shown separated by commas and dates
+   * as a medium-length date in the browser's language; use `render` for any other format.
+   */
   value?(row: Row): unknown;
   /** Cell content: text, a DOM node or a Lit template. Strings are shown as text, never parsed as HTML. */
   render?(row: Row, index: number): TableCellContent;
@@ -34,7 +37,7 @@ export type TableColumn<Row extends object = object> = {
   compare?(a: Row, b: Row): number;
 };
 
-export type TableRowClickDetail = { row: object; index: number };
+export type TableRowClickDetail<Row extends object = any> = { row: Row; index: number };
 
 const collator = new Intl.Collator(undefined, { numeric: true, sensitivity: 'base' });
 
@@ -46,12 +49,21 @@ const isEmpty = (value: unknown): boolean =>
   value === undefined ||
   value === '' ||
   (typeof value === 'number' && Number.isNaN(value)) ||
+  (value instanceof Date && Number.isNaN(value.getTime())) ||
   (Array.isArray(value) && value.every(isEmpty));
 
 const isObject = (value: unknown) =>
   typeof value === 'object' && value !== null && !(value instanceof Date) && !Array.isArray(value);
 
 const hasObjects = (value: unknown) => isObject(value) || (Array.isArray(value) && value.some(isObject));
+
+const dateFormat = new Intl.DateTimeFormat(undefined, { dateStyle: 'medium' });
+
+const displayValue = (value: unknown): unknown => {
+  if (value instanceof Date) return isEmpty(value) ? '' : dateFormat.format(value);
+  if (Array.isArray(value) && !hasObjects(value)) return value.filter((item) => !isEmpty(item)).map(displayValue).join(', ');
+  return value ?? '';
+};
 
 const directions: readonly TableSortDirection[] = ['none', 'ascending', 'descending'];
 
@@ -71,7 +83,7 @@ const compareValues = (a: unknown, b: unknown): number => {
   return collator.compare(String(a), String(b));
 };
 
-const interactive = 'a[href], button, input, select, textarea, label, summary, [tabindex]';
+const interactive = 'a[href], button:not(.row-action), input, select, textarea, label, summary, [tabindex]';
 
 /**
  * Data table. Mirrors the Figma "Employee table" frame (Absence Platform) as a generic table:
@@ -87,10 +99,11 @@ const interactive = 'a[href], button, input, select, textarea, label, summary, [
  * @csspart row - Each body row
  * @csspart cell - Each body cell
  */
-export class CcTable extends LitElement {
+export class CcTable<Row extends object = any> extends LitElement {
   static properties = {
     columns: { attribute: false },
     rows: { attribute: false },
+    rowKey: { attribute: 'row-key' },
     sortKey: { attribute: 'sort-key', reflect: true },
     sortDirection: { attribute: 'sort-direction', reflect: true },
     manualSort: { attribute: 'manual-sort', type: Boolean, reflect: true },
@@ -99,16 +112,25 @@ export class CcTable extends LitElement {
   };
 
   /** Column definitions, in display order. */
-  declare columns: TableColumn[];
+  declare columns: TableColumn<Row>[];
   /** Data rows: plain objects of any shape. The array is not modified. */
-  declare rows: readonly object[];
+  declare rows: readonly Row[];
+  /**
+   * Identifies each record: the name of a unique field such as `id`, or a function returning a unique value. Set it when
+   * `rows` changes (paging, filtering, refetching) and cells hold state such as inputs or focus, so that state stays
+   * with its record. Without it, cells are reused by position.
+   */
+  declare rowKey: string | ((row: Row) => unknown);
   /** Key of the sorted column, or empty when unsorted. */
   declare sortKey: string;
   /** Sort direction of `sortKey`. Clicking a header cycles `none` → `ascending` → `descending` → `none`. */
   declare sortDirection: TableSortDirection;
   /** Keep `rows` in the given order and only report sort changes, e.g. when the server sorts. */
   declare manualSort: boolean;
-  /** Makes rows focusable and clickable, with hover and pressed fills, and fires `row-click`. */
+  /**
+   * Makes rows clickable, with hover and pressed fills, and fires `row-click`. Each row gets a visually hidden button,
+   * named after the row header column, for keyboards and assistive tech.
+   */
   declare clickableRows: boolean;
   /** Accessible name of the table. */
   declare ariaLabel: string | null;
@@ -117,6 +139,7 @@ export class CcTable extends LitElement {
     super();
     this.columns = [];
     this.rows = [];
+    this.rowKey = '';
     this.sortKey = '';
     this.sortDirection = 'none';
     this.manualSort = false;
@@ -138,12 +161,30 @@ export class CcTable extends LitElement {
   }
 
   /** The rows in display order, after sorting. */
-  get displayRows(): readonly object[] {
+  get displayRows(): readonly Row[] {
     return this.displayOrder().map((index) => this.rows[index]);
   }
 
   /** @internal */
   private warnedColumns = new Set<string>();
+
+  /** @internal */
+  private warnedKeys = false;
+
+  /** @internal */
+  private rowKeys(): unknown[] | null {
+    const { rowKey } = this;
+    if (!rowKey) return null;
+    const keys = this.rows.map((row) =>
+      typeof rowKey === 'function' ? rowKey(row) : (row as Record<string, unknown>)[rowKey],
+    );
+    if (new Set(keys).size === keys.length && !keys.some(isEmpty)) return keys;
+    if (!this.warnedKeys) {
+      this.warnedKeys = true;
+      console.warn('<cc-table>: rowKey must give every row a unique, non-empty value. Cells are reused by position instead.');
+    }
+    return null;
+  }
 
   /** @internal */
   private displayOrder(): number[] {
@@ -167,7 +208,7 @@ export class CcTable extends LitElement {
   }
 
   /** @internal */
-  private handleSort(column: TableColumn, event: Event) {
+  private handleSort(column: TableColumn<Row>, event: Event) {
     const header = event.target as CcTableHeader;
     this.sortKey = header.sort === 'none' ? '' : column.key;
     this.sortDirection = header.sort;
@@ -175,28 +216,23 @@ export class CcTable extends LitElement {
   }
 
   /** @internal */
-  private activateRow(event: Event, row: object, index: number) {
+  private activateRow(event: Event, row: Row, index: number) {
     if (!this.clickableRows) return;
-    if (event.type === 'click' && !(document.getSelection()?.isCollapsed ?? true)) return;
     const tr = event.currentTarget as HTMLElement;
+    const fromButton = (event.composedPath()[0] as Element).matches('.row-action');
+    if (!fromButton && !(document.getSelection()?.isCollapsed ?? true)) return;
     for (const node of event.composedPath()) {
       if (node === tr) break;
       if (node instanceof Element && node.matches(interactive)) return;
     }
-    this.dispatchEvent(new CustomEvent<TableRowClickDetail>('row-click', { bubbles: true, detail: { row, index } }));
-  }
-
-  /** @internal */
-  private handleRowKey(event: KeyboardEvent, row: object, index: number) {
-    if (event.target !== event.currentTarget || (event.key !== 'Enter' && event.key !== ' ')) return;
-    event.preventDefault();
-    this.activateRow(event, row, index);
+    this.dispatchEvent(new CustomEvent<TableRowClickDetail<Row>>('row-click', { bubbles: true, detail: { row, index } }));
   }
 
   static styles = [
     iconStyles,
     css`
     :host {
+      color-scheme: var(--cc-color-scheme);
       display: block;
       font-family: var(--cc-typeface-typeface);
       font-variation-settings: 'YOPQ' 300;
@@ -292,9 +328,24 @@ export class CcTable extends LitElement {
     tr.clickable:active {
       background: var(--cc-surface-surface-2-transparent);
     }
-    tr.clickable:focus-visible {
+    tr.clickable:has(.row-action:focus-visible) {
       outline: 2px solid var(--cc-border-focus);
       outline-offset: -2px;
+    }
+    tr.clickable > * {
+      position: relative;
+    }
+    .row-action {
+      position: absolute;
+      inset: 0 auto auto 0;
+      width: 1px;
+      height: 1px;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      overflow: hidden;
+      clip-path: inset(50%);
+      outline: none;
     }
 
     .empty > .content {
@@ -305,7 +356,13 @@ export class CcTable extends LitElement {
 
   render() {
     const order = this.displayOrder();
-    const align = (column: TableColumn) => (column.align && column.align !== 'start' ? column.align : nothing);
+    const keys = this.rowKeys();
+    const namedBy = Math.max(0, this.columns.findIndex((column) => column.rowHeader));
+    const rowName = (row: Row, position: number) => {
+      const text = this.columns[namedBy] && displayValue(fieldValue(this.columns[namedBy], row));
+      return text && !isObject(text) ? String(text) : `Row ${position + 1}`;
+    };
+    const align = (column: TableColumn<Row>) => (column.align && column.align !== 'start' ? column.align : nothing);
     return html`<div class="scroll">
       <table part="table" aria-label=${this.ariaLabel ?? nothing}>
         <thead>
@@ -326,22 +383,25 @@ export class CcTable extends LitElement {
         </thead>
         <tbody>
           ${order.length
-            ? repeat(order, (index) => index, (index) => {
+            ? repeat(order, (index) => (keys ? keys[index] : index), (index, position) => {
                 const row = this.rows[index];
                 return html`<tr
                   part="row"
                   class=${this.clickableRows ? 'clickable' : nothing}
-                  tabindex=${this.clickableRows ? '0' : nothing}
                   @click=${(event: Event) => this.activateRow(event, row, index)}
-                  @keydown=${(event: KeyboardEvent) => this.handleRowKey(event, row, index)}
                 >
-                  ${this.columns.map((column) => {
-                    const content = html`<div class="content">
-                      ${column.render ? column.render(row, index) : (fieldValue(column, row) ?? '')}
-                    </div>`;
+                  ${this.columns.map((column, columnIndex) => {
+                    const id = this.clickableRows && columnIndex === namedBy ? `row-${index}` : nothing;
+                    const action =
+                      id === nothing
+                        ? nothing
+                        : html`<button type="button" class="row-action" aria-label=${rowName(row, position)}></button>`;
+                    const content = html`${action}<div class="content" id=${id}>
+                        ${column.render ? column.render(row, index) : displayValue(fieldValue(column, row))}
+                      </div>`;
                     return column.rowHeader
-                      ? html`<th part="cell" scope="row" data-align=${align(column)}>${content}</th>`
-                      : html`<td part="cell" data-align=${align(column)}>${content}</td>`;
+                      ? html`<th part="cell" scope="row" aria-labelledby=${id} data-align=${align(column)}>${content}</th>`
+                      : html`<td part="cell" aria-labelledby=${id} data-align=${align(column)}>${content}</td>`;
                   })}
                 </tr>`;
               })

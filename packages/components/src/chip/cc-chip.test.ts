@@ -321,7 +321,7 @@ describe('cc-chip', () => {
       const el = await render('<cc-chip variant="filled" selected>Label</cc-chip>');
       expect(style(el).backgroundColor).toBe(tokenColor('--cc-accent-dark'));
       expect(style(el).color).toBe(tokenColor('--cc-text-high-emphasis'));
-      expect(style(el).boxShadow).toContain(tokenColor('--cc-accent-light'));
+      expect(style(el).boxShadow).toContain(tokenColor('--cc-accent-high-contrast'));
     });
 
     it('keeps selected labels on high-emphasis text in the Light theme', async () => {
@@ -419,5 +419,23 @@ describe('cc-chip', () => {
       const [a, b] = Array.from(el.querySelectorAll('[slot]')).map((n) => n.getBoundingClientRect());
       expect([a.width, a.height, b.width, b.height]).toEqual([20, 20, 20, 20]);
     });
+  });
+});
+
+describe('cc-chip theming', () => {
+  afterEach(() => {
+    document.documentElement.removeAttribute('data-cc-theme');
+    document.documentElement.removeAttribute('data-cc-brand');
+  });
+
+  it.each([
+    ['light', 'green'],
+    ['dark', 'blue'],
+    ['light', 'pink'],
+  ])('follows the accent in %s with the %s brand', async (theme, brand) => {
+    document.documentElement.dataset.ccTheme = theme;
+    document.documentElement.dataset.ccBrand = brand;
+    const el = await render('<cc-chip selected>Design</cc-chip>');
+    expect(getComputedStyle(chip(el)).boxShadow).toContain(tokenColor('--cc-accent-high-contrast'));
   });
 });

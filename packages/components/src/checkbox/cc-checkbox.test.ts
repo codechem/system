@@ -266,3 +266,17 @@ describe('cc-checkbox', () => {
     });
   });
 });
+
+describe('cc-checkbox form reset', () => {
+  it('fires input and change with the initial state, only when the state changed', async () => {
+    const el = await render('<form><cc-checkbox checked>Email me</cc-checkbox></form>');
+    const events: string[] = [];
+    const form = document.querySelector('form')!;
+    for (const type of ['input', 'change']) form.addEventListener(type, () => events.push(`${type}:${el.checked}`));
+    form.reset();
+    expect(events).toEqual([]);
+    el.checked = false;
+    form.reset();
+    expect(events).toEqual(['input:true', 'change:true']);
+  });
+});

@@ -17,7 +17,7 @@ import '../shared/load-tokens.js';
  */
 export class CcChip extends LitElement {
   /** @internal */
-  static shadowRootOptions = { ...LitElement.shadowRootOptions, delegatesFocus: true };
+  static shadowRootOptions: ShadowRootInit = { ...LitElement.shadowRootOptions, delegatesFocus: true };
 
   static properties = {
     type: { type: String, reflect: true },
@@ -154,7 +154,7 @@ export class CcChip extends LitElement {
 
       :host([selected]) {
         --_fg: var(--cc-text-high-emphasis);
-        --_stroke: var(--cc-accent-light);
+        --_stroke: var(--cc-accent-high-contrast);
       }
       :host([selected][variant='outlined']) {
         --_bg: color-mix(in srgb, var(--cc-accent-transparent) 60%, transparent);

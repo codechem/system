@@ -189,10 +189,10 @@ export const catalog: Group[] = [
         tag: 'cc-tab',
         path: 'tab.js',
         summary: 'Enclosed or line tabs, placed inside an element with role="tablist".',
-        demo: `<div role="tablist" aria-label="Profile sections" class="tablist">
+        demo: `<div role="tablist" aria-label="Project sections" class="tablist">
             <cc-tab type="line" selected>Overview</cc-tab>
-            <cc-tab type="line">Experience</cc-tab>
-            <cc-tab type="line">Documents</cc-tab>
+            <cc-tab type="line">Team</cc-tab>
+            <cc-tab type="line">Files</cc-tab>
           </div>`,
       },
       {
@@ -222,7 +222,7 @@ export const catalog: Group[] = [
         summary: 'A selectable row with an icon or checkbox, supporting text and a remove action.',
         demo: `<div role="list" class="list">
             <cc-list-item label="Design review" supporting-text="Tomorrow, 10:00" leading="icon" icon="event"></cc-list-item>
-            <cc-list-item label="Ship 0.0.5" supporting-text="Friday" leading="checkbox" selected></cc-list-item>
+            <cc-list-item label="Publish the release" supporting-text="Friday" leading="checkbox" selected></cc-list-item>
           </div>`,
       },
       {

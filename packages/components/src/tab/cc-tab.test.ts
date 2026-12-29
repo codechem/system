@@ -225,3 +225,66 @@ describe('cc-tab', () => {
     expect(style.outlineOffset).toBe('4px');
   });
 });
+
+describe('cc-tab keyboard navigation in a tablist', () => {
+  const setup = async (attributes = '', middle = '') => {
+    await render(
+      `<div role="tablist" ${attributes}><cc-tab selected>One</cc-tab><cc-tab ${middle}>Two</cc-tab><cc-tab>Three</cc-tab></div>`,
+    );
+    const tablist = document.querySelector<HTMLElement>('[role="tablist"]')!;
+    const tabs = [...tablist.querySelectorAll('cc-tab')];
+    await Promise.all(tabs.map((tab) => tab.updateComplete));
+    const clicked: string[] = [];
+    tablist.addEventListener('click', (event) => clicked.push((event.target as Element).textContent!));
+    tabs[0].focus();
+    const focused = () => document.activeElement!.textContent;
+    return { tablist, tabs, clicked, focused };
+  };
+
+  it('moves focus and clicks the next or previous tab, wrapping at the ends', async () => {
+    const { clicked, focused } = await setup();
+    await userEvent.keyboard('{ArrowRight}');
+    expect(focused()).toBe('Two');
+    await userEvent.keyboard('{ArrowLeft}{ArrowLeft}');
+    expect(focused()).toBe('Three');
+    await userEvent.keyboard('{ArrowRight}');
+    expect(clicked).toEqual(['Two', 'One', 'Three', 'One']);
+  });
+
+  it('jumps to the last and first tab with End and Home', async () => {
+    const { clicked } = await setup();
+    await userEvent.keyboard('{End}{Home}');
+    expect(clicked).toEqual(['Three', 'One']);
+  });
+
+  it.each(['disabled', 'hidden'])('skips %s tabs', async (state) => {
+    const { focused } = await setup('', state);
+    await userEvent.keyboard('{ArrowRight}');
+    expect(focused()).toBe('Three');
+  });
+
+  it('follows the reading direction', async () => {
+    const { focused } = await setup('dir="rtl"');
+    await userEvent.keyboard('{ArrowLeft}');
+    expect(focused()).toBe('Two');
+  });
+
+  it('uses the up and down arrows only in a vertical tablist', async () => {
+    const horizontal = await setup();
+    await userEvent.keyboard('{ArrowDown}');
+    expect(horizontal.focused()).toBe('One');
+    const vertical = await setup('aria-orientation="vertical"');
+    await userEvent.keyboard('{ArrowRight}');
+    expect(vertical.focused()).toBe('One');
+    await userEvent.keyboard('{ArrowDown}');
+    expect(vertical.focused()).toBe('Two');
+  });
+
+  it('leaves the key to an app that handles it, and to shortcuts', async () => {
+    const { tablist, clicked } = await setup();
+    await userEvent.keyboard('{Alt>}{ArrowRight}{/Alt}');
+    tablist.addEventListener('keydown', (event) => event.preventDefault());
+    await userEvent.keyboard('{ArrowRight}');
+    expect(clicked).toEqual([]);
+  });
+});

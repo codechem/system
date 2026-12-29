@@ -83,7 +83,7 @@ const roles = [
           <a class="btn" href="/components/">Browse components</a>
           <a class="btn" href={storybook} rel="noopener">Open Storybook</a>
         </div>
-        <button class="install" type="button" data-copy="npm i @codechem/components" aria-label="Copy install command">
+        <button class="install" type="button" data-copy="npm i @codechem/components" aria-label="Copy install command: npm i @codechem/components">
           <span class="prompt" aria-hidden="true">$</span><code>npm i @codechem/components</code>
           <span class="material-icons-round" aria-hidden="true">content_copy</span>
         </button>
@@ -162,7 +162,7 @@ const roles = [
               <div role="list" class="list">
                 <cc-list-item label="Jane Smith approved the timesheet" supporting-text="2 minutes ago" leading="icon" icon="task_alt" hide-remove-button></cc-list-item>
                 <cc-list-item label="Alex Lee uploaded brand-guide.pdf" supporting-text="1 hour ago" leading="icon" icon="description" hide-remove-button></cc-list-item>
-                <cc-list-item label="John Doe released 0.0.4" supporting-text="Yesterday" leading="icon" icon="rocket_launch" hide-remove-button></cc-list-item>
+                <cc-list-item label={`John Doe released ${version}`} supporting-text="Yesterday" leading="icon" icon="rocket_launch" hide-remove-button></cc-list-item>
               </div>
             </article>
           </div>
@@ -296,7 +296,7 @@ const roles = [
           <li><strong>Semantic first.</strong> Surface, text, border and accent tokens switch with the theme. The raw palette is there when you need it.</li>
           <li><strong>Layered.</strong> The constructable sheet sits in <code>@layer cc-tokens</code>, so your overrides win.</li>
         </ul>
-        <button class="install" type="button" data-copy="npm i @codechem/tokens" aria-label="Copy install command">
+        <button class="install" type="button" data-copy="npm i @codechem/tokens" aria-label="Copy install command: npm i @codechem/tokens">
           <span class="prompt" aria-hidden="true">$</span><code>npm i @codechem/tokens</code>
           <span class="material-icons-round" aria-hidden="true">content_copy</span>
         </button>
