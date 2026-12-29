@@ -212,7 +212,10 @@ export class CcTooltip extends LitElement {
       font-size: var(--cc-text-size-label-m);
       line-height: var(--cc-line-height-label-m);
       font-variation-settings: 'YOPQ' 300;
-      white-space: nowrap;
+      box-sizing: border-box;
+      width: max-content;
+      max-width: min(320px, calc(100vw - 2 * var(--cc-padding-padding-1)));
+      overflow-wrap: anywhere;
     }
     .supporting {
       color: var(--cc-text-inverse-low-emphasis);

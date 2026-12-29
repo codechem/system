@@ -18,6 +18,7 @@ export class CcButton extends LitElement {
     color: { type: String, reflect: true },
     size: { type: String, reflect: true },
     disabled: { type: Boolean, reflect: true },
+    formDisabled: { state: true },
     type: { type: String, reflect: true },
     iconOnly: { type: Boolean, attribute: 'icon-only', reflect: true },
     shape: { type: String, reflect: true },
@@ -32,6 +33,8 @@ export class CcButton extends LitElement {
   declare color: 'primary' | 'secondary' | 'destructive';
   declare size: 'small' | 'medium' | 'large';
   declare disabled: boolean;
+  /** @internal */
+  declare formDisabled: boolean;
   declare type: 'button' | 'submit' | 'reset';
   declare iconOnly: boolean;
   declare shape: 'square' | 'round';
@@ -43,6 +46,7 @@ export class CcButton extends LitElement {
     this.color = 'primary';
     this.size = 'medium';
     this.disabled = false;
+    this.formDisabled = false;
     this.type = 'button';
     this.iconOnly = false;
     this.shape = 'square';
@@ -51,7 +55,7 @@ export class CcButton extends LitElement {
 
   /** @internal */
   private handleHostClick = (event: MouseEvent) => {
-    if (this.disabled) {
+    if (this.disabled || this.formDisabled) {
       event.preventDefault();
       event.stopImmediatePropagation();
       return;
@@ -61,6 +65,13 @@ export class CcButton extends LitElement {
     if (this.type === 'submit') form.requestSubmit();
     if (this.type === 'reset') form.reset();
   };
+
+  /** @internal */
+  formDisabledCallback(disabled: boolean) {
+    this.formDisabled = disabled;
+    const button = this.shadowRoot?.querySelector('button');
+    if (button) button.disabled = disabled;
+  }
 
   static styles = css`
     :host {
@@ -212,7 +223,7 @@ export class CcButton extends LitElement {
   `;
 
   render() {
-    return html`<button part="button" ?disabled=${this.disabled} aria-label=${this.ariaLabel ?? nothing}>
+    return html`<button part="button" ?disabled=${this.disabled || this.formDisabled} aria-label=${this.ariaLabel ?? nothing}>
       <slot name="leading"></slot><slot></slot><slot name="trailing"></slot>
     </button>`;
   }

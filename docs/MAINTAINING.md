@@ -21,12 +21,14 @@ Choose the version using these rules. Below 1.0.0, everything moves one place to
 |---|---|---|
 | Token renamed or removed; component attribute, slot, event or part removed or renamed | major | minor |
 | New token or component; new option on a component | minor | patch |
+| Components moves to a tokens version its last release did not accept | major | minor |
 | Token value tweak, bugfix | patch | patch |
 
 Rules the pipeline enforces:
 
 - A tokens release fails if a `--cc-*` token disappeared from the last published version without a breaking bump.
 - `@codechem/tokens` is a **peer dependency** of components, so an app has only one copy of the tokens. Components publishes with the peer range `^<latest published tokens>`. From tokens 0.1.0 on, that accepts every newer non-breaking tokens release (0.1.x below 1.0), so components work with them without a components release, and a breaking tokens release makes `npm install` fail with `ERESOLVE` until components is released against it (the repo keeps `*` for workspace linking). Components also fails to publish if `packages/tokens` changed since the last `tokens-v*` tag. Release tokens first, then components.
+- A components release fails if it needs a tokens version that the last components release did not accept and its own version is not a breaking bump. Components 0.1.3 did this in a patch, and `npm update` failed with `ERESOLVE` in apps that list both packages.
 - After a release, `.github/workflows/bump-site.yml` pins both packages in `apps/site/package.json` to the latest published versions (together, to avoid two copies of tokens), checks the site builds, then either commits patch bumps to `main` and triggers the site deploy, or opens a pull request for a reviewer to merge when the minor or major version changed. It can also be run by hand from the Actions tab.
 
 The full setup is in [CI/CD](superpowers/2026-11-09-ci-cd.md); the per-package design is in [Independent package releases](superpowers/2026-11-12-independent-package-releases.md).
@@ -49,7 +51,7 @@ BREAKING CHANGE: Replace --cc-old-primary with --cc-primary.
 ```
 
 - `feat:` → **Features**; `fix:` → **Fixes**; `docs:` → **Documentation**.
-- `build:`, `ci:`, `chore:`, `refactor:`, `perf:`, `style:`, and `test:` → **Maintenance**.
+- `build:`, `ci:`, `chore:`, `refactor:`, `perf:`, `style:`, and `test:` → **Maintenance**, except a `chore:` that changes shipped code in `packages/<package>/src`, which goes to **Other changes**. Use `feat:` or `fix:` for a component redesign.
 - A `!` marker or `BREAKING CHANGE:` / `BREAKING-CHANGE:` footer → **Breaking changes**.
 - Other subjects → **Other changes**. Empty sections are omitted.
 
@@ -67,7 +69,7 @@ node --test scripts/*.test.mjs
 
 CI runs component coverage and uploads the `component-coverage` artifact even when coverage fails; failed coverage blocks publishing. To block PR merges as well, configure branch protection or a repository ruleset to require the CI workflow's `test` status check.
 
-Add **Semantic PR title** to the ruleset's required checks after the workflow has run. Allow only squash merges and select **Pull request title** as the default squash commit title in repository settings so release notes receive the validated title.
+**Semantic PR title** also fails a breaking PR (`!` in the title) whose description has no `BREAKING CHANGE: <how to upgrade>` line. Add it to the ruleset's required checks after the workflow has run. Allow only squash merges and select **Pull request title and description** as the default squash commit message in repository settings, so release notes receive the validated title and the upgrade steps.
 
 ## Deploying Storybook
 

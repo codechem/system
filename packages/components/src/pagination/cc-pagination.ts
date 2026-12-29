@@ -11,7 +11,7 @@ import '../shared/load-tokens.js';
  */
 export class CcPagination extends LitElement {
   /** @internal */
-  static shadowRootOptions = { ...LitElement.shadowRootOptions, delegatesFocus: true };
+  static shadowRootOptions: ShadowRootInit = { ...LitElement.shadowRootOptions, delegatesFocus: true };
 
   static properties = {
     type: { type: String, reflect: true },

@@ -27,4 +27,10 @@ for (const [name, selector] of Object.entries(modes)) {
   appendFileSync('dist/tokens.css', `\n${readFileSync(`dist/${destination}`, 'utf8')}`);
 }
 
+// Not a Figma variable: lets components and apps match native controls and scrollbars to the theme.
+appendFileSync(
+  'dist/tokens.css',
+  `\n:root {\n  --cc-color-scheme: dark;\n}\n\n${modes['color-light']} {\n  --cc-color-scheme: light;\n}\n`,
+);
+
 rmSync('dist/modes', { recursive: true, force: true });

@@ -80,6 +80,15 @@ code {
   border-radius: 4px;
 }
 
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 .skip {
   position: absolute;
   left: 1rem;
@@ -340,7 +349,7 @@ code {
 }
 .code pre {
   margin: 0;
-  padding: 1.1rem 3.25rem 1.1rem 1.25rem;
+  padding: 1.1rem 1.25rem;
   overflow-x: auto;
   font-size: 0.875rem;
   line-height: 1.7;
@@ -352,6 +361,11 @@ code {
   position: absolute;
   top: 0.6rem;
   right: 0.6rem;
+}
+/* Long lines scroll beside the copy button, not under it. */
+.code > .copy ~ pre {
+  margin-right: 3rem;
+  padding-right: 0.25rem;
 }
 .copy {
   display: grid;
@@ -404,8 +418,10 @@ code {
   padding: 0.5rem 0.6rem 0 0.75rem;
   border-bottom: 1px solid var(--cc-surface-surface-highlight);
 }
-.code-dark pre {
-  padding-right: 1.25rem;
+@media (max-width: 30rem) {
+  .code-head cc-tab::part(tab) {
+    padding-inline: 0.5rem;
+  }
 }
 .snippets {
   display: grid;

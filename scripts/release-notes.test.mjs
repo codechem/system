@@ -1,8 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, rmSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, rmSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { generateNotes } from './release-notes.mjs';
 
@@ -202,4 +202,23 @@ test('package tags use their own baseline and only list commits touching that pa
   assert.ok(result.includes('/compare/tokens-v0.1.0...tokens-v0.1.1'));
   assert.ok(result.includes('tokens two'));
   assert.ok(!result.includes('components'));
+});
+
+test('lists chores that change shipped component code outside Maintenance', (t) => {
+  const { cwd, git, commit } = fixture(t);
+  const change = (path, message) => {
+    mkdirSync(dirname(join(cwd, path)), { recursive: true });
+    writeFileSync(join(cwd, path), message);
+    git('add', '.');
+    commit(message);
+  };
+  change('packages/components/src/alert/cc-alert.ts', 'feat: baseline');
+  git('tag', 'components-v0.1.0');
+  change('packages/components/src/alert/cc-alert.ts', 'chore: update alert');
+  change('packages/components/src/alert/cc-alert.test.ts', 'chore: tidy alert tests');
+  change('packages/components/src/alert/cc-alert.stories.ts', 'chore: tidy alert stories');
+  git('tag', 'components-v0.1.1');
+  const result = generateNotes({ cwd, tag: 'components-v0.1.1', repository: 'codechem/system' });
+  assert.match(result, /### Other changes\n\n- update alert/);
+  assert.match(result, /### Maintenance\n\n- tidy alert tests.*\n- tidy alert stories/);
 });

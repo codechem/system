@@ -98,6 +98,7 @@ export class CcDialog extends LitElement {
 
   static styles = css`
     :host {
+      color-scheme: var(--cc-color-scheme);
       display: block;
     }
     :host([hidden]) {

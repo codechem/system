@@ -31,8 +31,8 @@ const todayIso = () => {
 /**
  * Calendar date picker. Mirrors the Figma "Calendar date picker" component.
  *
- * @fires input - When the user picks a date, before Done confirms it
- * @fires change - When the user confirms the picked date with Done
+ * @fires input - When the user picks a date, before Done confirms it, or a form reset clears the date
+ * @fires change - When the user confirms the picked date with Done, or a form reset clears the date
  */
 export class CcCalendar extends LitElement {
   /** @internal */
@@ -137,8 +137,11 @@ export class CcCalendar extends LitElement {
 
   /** @internal */
   formResetCallback() {
-    this.value = '';
     this.draft = '';
+    if (!this.value) return;
+    this.value = '';
+    this.dispatchEvent(new Event('input', { bubbles: true }));
+    this.dispatchEvent(new Event('change', { bubbles: true }));
   }
 
   /** @internal */
@@ -367,6 +370,7 @@ export class CcCalendar extends LitElement {
 
   static styles = css`
       :host {
+        color-scheme: var(--cc-color-scheme);
         display: inline-block;
         --_cell: 36px;
       }

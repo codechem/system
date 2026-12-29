@@ -11,7 +11,7 @@ import '../shared/load-tokens.js';
  */
 export class CcLink extends LitElement {
   /** @internal */
-  static shadowRootOptions = { ...LitElement.shadowRootOptions, delegatesFocus: true };
+  static shadowRootOptions: ShadowRootInit = { ...LitElement.shadowRootOptions, delegatesFocus: true };
 
   static properties = {
     href: { type: String },
@@ -89,7 +89,7 @@ export class CcLink extends LitElement {
         align-items: center;
         gap: var(--_gap);
         border-radius: var(--cc-radius);
-        color: var(--cc-accent-light);
+        color: var(--cc-accent-high-contrast);
         font-family: var(--cc-typeface-typeface);
         font-weight: var(--cc-font-weight-semi-bold);
         font-size: var(--_font-size);
@@ -140,7 +140,7 @@ export class CcLink extends LitElement {
       :host([disabled]) a {
         opacity: 0.4;
         cursor: not-allowed;
-        color: var(--cc-accent-light);
+        color: var(--cc-accent-high-contrast);
       }
       :host([disabled]) .label::after {
         display: none;

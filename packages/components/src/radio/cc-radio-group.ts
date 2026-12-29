@@ -7,8 +7,8 @@ export { CcRadio } from './cc-radio.js';
  * Radio group. Holds `<cc-radio>` options, submits the selected value and handles arrow keys.
  *
  * @slot - `<cc-radio>` elements
- * @fires change - When the user selects a radio
- * @fires input - When the user selects a radio
+ * @fires change - When the user selects a radio, or a form reset changes the value
+ * @fires input - When the user selects a radio, or a form reset changes the value
  */
 export class CcRadioGroup extends LitElement {
   /** @internal */
@@ -17,6 +17,7 @@ export class CcRadioGroup extends LitElement {
   static properties = {
     name: { type: String, reflect: true },
     value: { type: String },
+    formDisabled: { state: true },
   };
 
   /** @internal */
@@ -26,10 +27,13 @@ export class CcRadioGroup extends LitElement {
 
   declare name: string;
   declare value: string;
+  /** @internal */
+  declare formDisabled: boolean;
 
   constructor() {
     super();
     this.value = '';
+    this.formDisabled = false;
     this.addEventListener('click', this.handleClick);
     this.addEventListener('keydown', this.handleKeyDown);
   }
@@ -47,7 +51,18 @@ export class CcRadioGroup extends LitElement {
 
   /** @internal */
   formResetCallback() {
-    this.value = this.getAttribute('value') ?? '';
+    const value = this.getAttribute('value') ?? '';
+    if (value === this.value) return;
+    this.value = value;
+    this.syncRadios();
+    this.dispatchEvent(new Event('input', { bubbles: true, composed: true }));
+    this.dispatchEvent(new Event('change', { bubbles: true }));
+  }
+
+  /** @internal */
+  formDisabledCallback(disabled: boolean) {
+    this.formDisabled = disabled;
+    this.syncRadios();
   }
 
   focus(options?: FocusOptions) {
@@ -66,18 +81,21 @@ export class CcRadioGroup extends LitElement {
   /** @internal */
   private syncRadios() {
     const radios = this.radios;
-    for (const radio of radios) radio.checked = radio.value === this.value;
-    this.internals.setFormValue(radios.some((r) => r.checked) ? this.value : null);
-    const tabbable = radios.find((r) => r.checked && !r.disabled) ?? radios.find((r) => !r.disabled);
     for (const radio of radios) {
-      if (radio.disabled) radio.removeAttribute('tabindex');
+      radio.checked = radio.value === this.value;
+      radio.groupDisabled = this.formDisabled;
+    }
+    this.internals.setFormValue(radios.some((r) => r.checked) ? this.value : null);
+    const tabbable = radios.find((r) => r.checked && !r.isDisabled) ?? radios.find((r) => !r.isDisabled);
+    for (const radio of radios) {
+      if (radio.isDisabled) radio.removeAttribute('tabindex');
       else radio.tabIndex = radio === tabbable ? 0 : -1;
     }
   }
 
   /** @internal */
   private select(radio: CcRadio) {
-    if (radio.checked || radio.disabled) return;
+    if (radio.checked || radio.isDisabled) return;
     this.value = radio.value;
     this.syncRadios();
     this.dispatchEvent(new Event('input', { bubbles: true, composed: true }));
@@ -87,7 +105,7 @@ export class CcRadioGroup extends LitElement {
   /** @internal */
   private handleClick = (event: MouseEvent) => {
     const radio = (event.target as Element).closest('cc-radio');
-    if (radio && !radio.disabled) this.select(radio);
+    if (radio && !radio.isDisabled) this.select(radio);
   };
 
   /** @internal */
@@ -106,7 +124,7 @@ export class CcRadioGroup extends LitElement {
     const start = radios.indexOf(radio);
     for (let i = 1; i < radios.length; i++) {
       const next = radios[(((start + step * i) % radios.length) + radios.length) % radios.length];
-      if (next.disabled) continue;
+      if (next.isDisabled) continue;
       this.select(next);
       next.focus();
       return;

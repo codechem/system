@@ -145,7 +145,6 @@ describe('cc-tooltip', () => {
     expect(style.color).toBe(tokenColor('color', 'var(--cc-text-inverse-low-emphasis)'));
     expect(style.fontSize).toBe('12px');
     expect(style.lineHeight).toBe('16px');
-    expect(style.whiteSpace).toBe('nowrap');
     const label = el.shadowRoot!.querySelector('.label')!.getBoundingClientRect();
     const line = supporting.getBoundingClientRect();
     expect(line.top - label.bottom).toBeCloseTo(2, 1);
@@ -303,5 +302,27 @@ describe('cc-tooltip', () => {
     expect(anchor().ariaDescribedByElements ?? []).toEqual([]);
     await userEvent.hover(anchor());
     expect(isOpen(el)).toBe(false);
+  });
+});
+
+describe('cc-tooltip text width', () => {
+  const lines = (el: Element) => Math.round(el.getBoundingClientRect().height / parseFloat(getComputedStyle(el).lineHeight));
+
+  it('keeps short text on one line, wider than a narrow anchor', async () => {
+    const el = await render('<button id="save" style="width: 8px; padding: 0">S</button><cc-tooltip for="save">Save all changes</cc-tooltip>');
+    el.show();
+    expect(lines(el.shadowRoot!.querySelector('.label')!)).toBe(1);
+  });
+
+  it.each(['top', 'bottom', 'left', 'right'])('wraps long text to at most 320px (%s)', async (placement) => {
+    const long = 'A long explanation of this field. '.repeat(8);
+    const el = await render(
+      `<button id="save">Save</button><cc-tooltip for="save" placement="${placement}" supporting-text="${long}">${long}</cc-tooltip>`,
+    );
+    el.show();
+    expect(bubble(el).getBoundingClientRect().width).toBeLessThanOrEqual(320);
+    const supporting = el.shadowRoot!.querySelector('.supporting')!;
+    expect(supporting.scrollWidth).toBeLessThanOrEqual(320);
+    expect(lines(supporting)).toBeGreaterThan(1);
   });
 });

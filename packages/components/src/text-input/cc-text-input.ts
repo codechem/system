@@ -1,6 +1,7 @@
 import { LitElement, css, html, nothing } from 'lit';
 import { live } from 'lit/directives/live.js';
 import { iconStyles } from '../shared/icon-styles.js';
+import { submitOnEnter } from '../shared/implicit-submit.js';
 import '../shared/load-tokens.js';
 
 /**
@@ -16,7 +17,7 @@ export class CcTextInput extends LitElement {
   /** @internal */
   static formAssociated = true;
   /** @internal */
-  static shadowRootOptions = { ...LitElement.shadowRootOptions, delegatesFocus: true };
+  static shadowRootOptions: ShadowRootInit = { ...LitElement.shadowRootOptions, delegatesFocus: true };
 
   static properties = {
     label: { type: String },
@@ -154,15 +155,7 @@ export class CcTextInput extends LitElement {
 
   /** @internal */
   private handleKeydown(event: KeyboardEvent) {
-    if (event.key !== 'Enter' || event.isComposing) {
-      return;
-    }
-
-    setTimeout(() => {
-      if (!event.defaultPrevented) {
-        this.internals.form?.requestSubmit();
-      }
-    });
+    submitOnEnter(event, this.internals.form);
   }
 
   /** @internal */
@@ -179,6 +172,7 @@ export class CcTextInput extends LitElement {
     iconStyles,
     css`
       :host {
+        color-scheme: var(--cc-color-scheme);
         display: block;
         inline-size: 320px;
         max-inline-size: 100%;

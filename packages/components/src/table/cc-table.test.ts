@@ -36,6 +36,7 @@ async function render(
 }
 
 const root = (el: CcTable) => el.shadowRoot!;
+const rowButton = (tr: HTMLTableRowElement) => tr.querySelector<HTMLButtonElement>('.row-action')!;
 const bodyRows = (el: CcTable) => [...root(el).querySelectorAll<HTMLTableRowElement>('tbody tr')];
 const column = (el: CcTable, index: number) =>
   bodyRows(el).map((tr) => tr.cells[index].textContent!.trim());
@@ -325,13 +326,13 @@ describe('cc-table', () => {
         'clickable-rows',
       );
       await page.getByRole('checkbox', { name: 'Select John Doe', exact: true }).click();
-      bodyRows(el)[0].focus();
+      rowButton(bodyRows(el)[0]).focus();
       el.sortKey = 'name';
       el.sortDirection = 'ascending';
       await el.updateComplete;
       await expect.element(page.getByRole('checkbox', { name: 'Select John Doe', exact: true })).toBeChecked();
       await expect.element(page.getByRole('checkbox', { name: 'Select Alex Smith', exact: true })).not.toBeChecked();
-      expect(el.shadowRoot!.activeElement).toBe(bodyRows(el)[2]);
+      expect(el.shadowRoot!.activeElement).toBe(rowButton(bodyRows(el)[2]));
       expect(bodyRows(el)[2].cells[0].querySelector('input')!.getAttribute('aria-label')).toBe('Select John Doe');
     });
 
@@ -411,7 +412,7 @@ describe('cc-table', () => {
       el.addEventListener('row-click', () => clicks++);
       await userEvent.click(bodyRows(el)[0].cells[1]);
       expect(clicks).toBe(0);
-      expect(bodyRows(el)[0].hasAttribute('tabindex')).toBe(false);
+      expect(rowButton(bodyRows(el)[0])).toBeNull();
       expect(getComputedStyle(bodyRows(el)[0]).cursor).toBe('auto');
     });
 
@@ -420,7 +421,7 @@ describe('cc-table', () => {
       const seen: string[] = [];
       el.addEventListener('row-click', (event) => seen.push(`${(event.detail.row as Person).name}@${event.detail.index}`));
       await userEvent.click(bodyRows(el)[0].cells[1]);
-      bodyRows(el)[1].focus();
+      rowButton(bodyRows(el)[1]).focus();
       await userEvent.keyboard('{Enter}');
       await userEvent.keyboard(' ');
       expect(seen).toEqual(['Alex Smith@2', 'jane Roe@1', 'jane Roe@1']);
@@ -429,7 +430,30 @@ describe('cc-table', () => {
     it('are reachable with Tab', async () => {
       const el = await render({ columns: [{ key: 'name', label: 'Name' }] }, 'clickable-rows');
       await userEvent.tab();
-      expect(el.shadowRoot!.activeElement).toBe(bodyRows(el)[0]);
+      expect(el.shadowRoot!.activeElement).toBe(rowButton(bodyRows(el)[0]));
+    });
+
+    it('offer a button named after the row header, without renaming the row header cell', async () => {
+      const el = await render({}, 'clickable-rows');
+      const seen: string[] = [];
+      el.addEventListener('row-click', (event) => seen.push(event.detail.row.name));
+      await expect.element(page.getByRole('rowheader', { name: 'John Doe', exact: true })).toBeInTheDocument();
+      const button = page.getByRole('button', { name: 'John Doe', exact: true });
+      (button.element() as HTMLButtonElement).click();
+      expect(seen).toEqual(['John Doe']);
+    });
+
+    it('name the button by row number when the row has no text to use', async () => {
+      await render({ columns: [{ key: 'x', label: 'X', render: () => html`<i></i>` }] }, 'clickable-rows');
+      await expect.element(page.getByRole('button', { name: 'Row 2', exact: true })).toBeInTheDocument();
+    });
+
+    it('do not add scrollable space for the button', async () => {
+      const plain = (await render()).getBoundingClientRect().height;
+      const el = await render({}, 'clickable-rows');
+      const scroll = root(el).querySelector('.scroll')!;
+      expect(el.getBoundingClientRect().height).toBe(plain);
+      expect(scroll.scrollHeight).toBe(scroll.clientHeight);
     });
 
     it('ignore clicks on interactive content inside a cell', async () => {
@@ -493,7 +517,7 @@ describe('cc-table', () => {
       await userEvent.tab();
       await userEvent.tab();
       const row = bodyRows(el)[0];
-      expect(el.shadowRoot!.activeElement).toBe(row);
+      expect(el.shadowRoot!.activeElement).toBe(rowButton(row));
       const style = getComputedStyle(row);
       expect(style.outlineStyle).toBe('solid');
       expect(style.outlineWidth).toBe('2px');
@@ -627,5 +651,94 @@ describe('cc-table', () => {
       const el = await render({}, 'hidden');
       expect(getComputedStyle(el).display).toBe('none');
     });
+  });
+});
+
+describe('cc-table row-key', () => {
+  type Task = { id: number; title: string };
+  const taskColumns: TableColumn<Task>[] = [
+    { key: 'title', label: 'Title', sortable: true },
+    { key: 'note', label: 'Note', render: () => html`<input aria-label="Note" />` },
+  ];
+  const note = (el: CcTable, row: number) => bodyRows(el)[row].querySelector('input')!;
+  const tasks = (...ids: number[]): Task[] => ids.map((id) => ({ id, title: `Task ${id}` }));
+
+  it('does not carry cell state over to another record when the rows change', async () => {
+    const el = await render({ columns: taskColumns, rows: tasks(1, 2) }, 'row-key="id"');
+    note(el, 0).value = 'typed for task 1';
+    el.rows = tasks(3, 4);
+    await el.updateComplete;
+    expect(note(el, 0).value).toBe('');
+  });
+
+  it('keeps cell state with its record when rows are replaced by copies and move', async () => {
+    const el = await render({ columns: taskColumns, rows: tasks(1, 2) }, 'row-key="id"');
+    note(el, 0).value = 'typed for task 1';
+    el.rows = tasks(2, 3, 1);
+    await el.updateComplete;
+    expect([0, 1, 2].map((row) => note(el, row).value)).toEqual(['', '', 'typed for task 1']);
+  });
+
+  it('accepts a function', async () => {
+    const el = await render({ columns: taskColumns, rows: tasks(1) });
+    el.rowKey = (task: Task) => `task-${task.id}`;
+    await el.updateComplete;
+    note(el, 0).value = 'typed for task 1';
+    el.rows = tasks(2, 1);
+    await el.updateComplete;
+    expect(note(el, 1).value).toBe('typed for task 1');
+  });
+
+  it.each([
+    ['duplicate', tasks(1, 1)],
+    ['missing', [{ title: 'A' }, { title: 'B' }]],
+  ])('warns once about %s keys and still shows every row', async (_, rows) => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const el = await render({ columns: taskColumns, rows }, 'row-key="id"');
+    el.requestUpdate();
+    await el.updateComplete;
+    expect(bodyRows(el)).toHaveLength(2);
+    expect(warn.mock.calls.filter(([text]) => String(text).includes('rowKey'))).toHaveLength(1);
+    warn.mockRestore();
+  });
+});
+
+describe('cc-table default cell text', () => {
+  const text = async (value: unknown) =>
+    column(await render({ columns: [{ key: 'v', label: 'Value' }], rows: [{ v: value }] }), 0)[0];
+
+  it('separates list items and skips empty ones', async () => {
+    expect(await text(['red', null, 'blue', 3])).toBe('red, blue, 3');
+  });
+
+  it('shows dates as a short local date, also in lists', async () => {
+    const date = new Date(2027, 1, 15, 13, 30);
+    const short = new Intl.DateTimeFormat(undefined, { dateStyle: 'medium' }).format(date);
+    expect(await text(date)).toBe(short);
+    expect(await text([date])).toBe(short);
+  });
+
+  it('shows an invalid date as an empty cell', async () => {
+    expect(await text(new Date('nope'))).toBe('');
+  });
+
+  it('still renders templates returned by value()', async () => {
+    const el = await render({ columns: [{ key: 'v', label: 'Value', value: () => html`<b>Bold</b>` }], rows: [{}] });
+    expect(root(el).querySelector('tbody b')!.textContent).toBe('Bold');
+  });
+});
+
+describe('cc-table types', () => {
+  it('lets inline columns and row-click listeners read row fields without a cast', async () => {
+    const el = await render();
+    el.columns = [{ key: 'name', label: 'Name', value: (row) => row.name.toUpperCase() }];
+    const typed: CcTable<Person> = el;
+    typed.columns = columns;
+    // @ts-expect-error Person has no field "nope"
+    typed.columns = [{ key: 'name', label: 'Name', value: (row) => row.nope }];
+    typed.columns = [{ key: 'name', label: 'Name', value: (row) => row.name.toUpperCase() }];
+    el.addEventListener('row-click', (event) => event.detail.row.name);
+    await el.updateComplete;
+    expect(column(el, 0)[0]).toBe('JOHN DOE');
   });
 });

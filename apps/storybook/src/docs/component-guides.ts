@@ -316,12 +316,13 @@ export const guides: Record<string, ComponentGuide> = {
     entry: 'tab',
     summary: 'Present a tab control for switching between related views.',
     usage: [
-      'This is a tab primitive, not a complete tabs controller. Your application owns selected state, panel visibility and keyboard navigation.',
-      'Place tabs in role="tablist". On activation, update selected and show the corresponding panel. Disabled tabs must be excluded from navigation.',
+      'This is a tab primitive, not a complete tabs controller. Your application owns selected state and panel visibility.',
+      'Place tabs in role="tablist". Listen for click, then update selected and show the corresponding panel.',
       'Use enclosed for a bordered active tab or line for an underline. Do not use tabs as links to unrelated pages.',
     ],
     accessibility: [
-      'Before shipping a tab interface, wire tab/panel relationships and Arrow, Home and End behavior. The component alone does not implement the full tabs pattern.',
+      'Arrow keys, Home and End move focus to another tab and click it, skipping disabled tabs. Set aria-orientation="vertical" on the tablist to use the up and down arrows. To handle these keys yourself, call preventDefault() in a keydown listener.',
+      'Before shipping a tab interface, wire the tab/panel relationships. The component alone does not implement the full tabs pattern.',
       'Test focus and selection with assistive technology. Use links when your application cannot provide a complete tabs interaction.',
     ],
     markup:
@@ -403,17 +404,18 @@ export const guides: Record<string, ComponentGuide> = {
     entry: 'table',
     summary: 'Show rows of data in columns, with optional sorting and row actions.',
     usage: [
-      'Set columns and rows from JavaScript. Each column has a key and a label; by default a cell shows row[key] as text. Use value() to derive the value and render() to return text, a DOM node or a Lit template.',
+      'Set columns and rows from JavaScript. Each column has a key and a label; by default a cell shows row[key] as text, with lists separated by commas and dates in the browser language. Use value() to derive the value and render() to return text, a DOM node or a Lit template.',
       'Mark columns sortable to make their headers sort buttons. Clicking cycles none, ascending, descending, then emits change with sortKey and sortDirection. Numbers, dates and text sort naturally, booleans sort false first, lists compare item by item, and empty values and empty lists stay last.',
       'For objects, or lists of objects, decide what the sort means: value: (e) => e.projects.length sorts by count, value: (e) => e.projects.map((p) => p.name).sort() sorts by the names. Pass compare(a, b) (ascending) for anything else. A sortable column whose values are objects logs a console warning, because objects cannot be compared.',
       'Set manual-sort when the server sorts: the table keeps rows in the given order and only reports the sort.',
-      'Set clickable-rows to make rows focusable and fire row-click with the row and its index. Clicks on buttons or links inside a row do not trigger it.',
+      'Set row-key to a unique field such as id (or rowKey to a function) when rows change through paging, filtering or refetching and cells hold inputs or focus. Without it, cells are reused by position, so what someone typed stays in place while the record changes.',
+      'Set clickable-rows to make rows clickable and fire row-click with the row and its index. Clicks on buttons or links inside a row do not trigger it.',
       'Cells render inside the component, so page CSS does not reach custom cell content. Use cc-* components, inline styles or <span class="material-icon"> icons.',
-      "TypeScript types (TableColumn, TableSortDirection, TableRowClickDetail) are exported from '@codechem/components/table.js'.",
+      "TypeScript types (CcTable, TableColumn, TableSortDirection, TableRowClickDetail) are exported from '@codechem/components' and '@codechem/components/table.js'. Pass your row type, as in TableColumn<Employee>[] or CcTable<Employee>, to have fields checked.",
     ],
     accessibility: [
       'Give the table an aria-label that describes its data. Mark the column that identifies each row with rowHeader so screen readers announce it with every cell.',
-      'Clickable rows need another way to reach the same action, such as a link or button in the row, because not every assistive technology announces row activation.',
+      'Each clickable row contains a visually hidden button named after the rowHeader column, or the first column without one. Give that column a text value so the button has a useful name; otherwise it is called Row 1, Row 2 and so on.',
     ],
     markup: '<cc-table aria-label="Projects" sort-key="hours" sort-direction="descending"></cc-table>',
     setup: (root) => {

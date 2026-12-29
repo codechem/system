@@ -13,7 +13,7 @@ export class CcTextarea extends LitElement {
   /** @internal */
   static formAssociated = true;
   /** @internal */
-  static shadowRootOptions = { ...LitElement.shadowRootOptions, delegatesFocus: true };
+  static shadowRootOptions: ShadowRootInit = { ...LitElement.shadowRootOptions, delegatesFocus: true };
 
   static properties = {
     label: { type: String },
@@ -133,6 +133,7 @@ export class CcTextarea extends LitElement {
     iconStyles,
     css`
       :host {
+        color-scheme: var(--cc-color-scheme);
         display: block;
         inline-size: 320px;
         max-inline-size: 100%;

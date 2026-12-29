@@ -34,7 +34,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
                     <h3 id={`${c.slug}-title`}>{c.name}</h3>
                     <p>{c.summary}</p>
                   </div>
-                  <button class="import" type="button" data-copy={line} aria-label={`Copy import for ${c.name}`}>
+                  <button class="import" type="button" data-copy={line} aria-label={`Copy import for ${c.name}: ${c.path}`}>
                     <code>{c.path}</code><span class="material-icons-round" aria-hidden="true">content_copy</span>
                   </button>
                   {storybook && <a class="more" href={`${storybook}?path=/docs/components-${c.slug === 'textarea' ? 'text-area' : c.slug}--docs`}>Props and examples in Storybook</a>}
@@ -119,11 +119,12 @@ const pad = (n: number) => String(n).padStart(2, '0');
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
     gap: 1rem;
-    grid-auto-rows: 1fr;
   }
+  /* Each cell shares its three rows with its neighbours, so previews and links line up. */
   .cell {
     display: grid;
-    grid-template-rows: auto auto 1fr;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
     grid-template-columns: minmax(0, 1fr);
     gap: 1rem;
     padding: 1rem;
@@ -156,7 +157,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
     justify-content: center;
     align-content: center;
     gap: 0.9rem;
-    height: 16rem;
+    min-height: 16rem;
     padding: 1rem 1.25rem;
     border-radius: 12px;
   }
@@ -174,8 +175,13 @@ const pad = (n: number) => String(n).padStart(2, '0');
     width: 100%;
     inline-size: 100%;
   }
-  .cell-demo :global(cc-calendar) {
-    zoom: 0.55;
+  @media (max-width: 24rem) {
+    .cell-demo :global(cc-calendar) {
+      zoom: 0.75;
+    }
+    .cell-demo :global(cc-tab::part(tab)) {
+      padding-inline: 0.75rem;
+    }
   }
   .cell-demo :global(.list) {
     display: grid;
@@ -214,8 +220,12 @@ const pad = (n: number) => String(n).padStart(2, '0');
   .cell-foot {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto 1fr auto;
     align-items: start;
     gap: 0.5rem 1rem;
+  }
+  .cell-name {
+    display: contents;
   }
   .cell-name h3 {
     font-size: 1rem;
@@ -223,12 +233,14 @@ const pad = (n: number) => String(n).padStart(2, '0');
     letter-spacing: -0.01em;
   }
   .cell-name p {
-    margin-top: 0.2rem;
+    grid-row: 2;
+    grid-column: 1 / -1;
     color: var(--ink-2);
     font-size: 0.875rem;
     line-height: 1.45;
   }
   .import {
+    grid-area: 1 / 2;
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
@@ -250,6 +262,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
     color: var(--ink-2);
   }
   .more {
+    grid-row: 3;
     grid-column: 1 / -1;
     font-size: 0.875rem;
     font-weight: 600;

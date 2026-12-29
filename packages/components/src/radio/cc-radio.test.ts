@@ -254,3 +254,46 @@ describe('cc-radio', () => {
     expect(getComputedStyle(icon(radio(focused))).color).toBe(tokenColor(token));
   });
 });
+
+describe('cc-radio-group in a fieldset', () => {
+  const markup = '<form><fieldset disabled><cc-radio-group name="contact">' + options + '</cc-radio-group></fieldset></form>';
+
+  it('cannot be focused or changed while the fieldset is disabled', async () => {
+    const group = await render(markup);
+    const change = vi.fn();
+    group.addEventListener('change', change);
+    radio('phone').click();
+    radio('phone').dispatchEvent(new KeyboardEvent('keydown', { key: ' ', bubbles: true }));
+    radio('phone').dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true }));
+    expect(change).not.toHaveBeenCalled();
+    expect(checkedValues()).toEqual([]);
+    expect(radios().map((r) => r.getAttribute('tabindex'))).toEqual([null, null, null]);
+    expect(radios().map((r) => r.getAttribute('aria-disabled'))).toEqual(['true', 'true', 'true']);
+    expect(getComputedStyle(radio('phone')).color).toBe(tokenColor('--cc-text-disabled'));
+    expect(radio('phone').disabled).toBe(false);
+  });
+
+  it('works again as soon as the fieldset is enabled, keeping disabled radios disabled', async () => {
+    const group = await render(markup.replace('value="post"', 'value="post" disabled'));
+    document.querySelector('fieldset')!.disabled = false;
+    radio('phone').click();
+    expect(group.value).toBe('phone');
+    radio('post').click();
+    expect(group.value).toBe('phone');
+  });
+});
+
+describe('cc-radio-group form reset', () => {
+  it('fires input and change with the initial value, only when the value changed', async () => {
+    const group = await render(`<form><cc-radio-group name="contact" value="email">${options}</cc-radio-group></form>`);
+    const events: string[] = [];
+    const form = document.querySelector('form')!;
+    for (const type of ['input', 'change']) form.addEventListener(type, () => events.push(`${type}:${group.value}:${checkedValues()}`));
+    form.reset();
+    expect(events).toEqual([]);
+    group.value = 'post';
+    await group.updateComplete;
+    form.reset();
+    expect(events).toEqual(['input:email:email', 'change:email:email']);
+  });
+});

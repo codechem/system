@@ -359,3 +359,18 @@ describe('cc-calendar', () => {
     await expect.element(page.getByRole('button', { name: 'Cancel', exact: true })).toBeInTheDocument();
   });
 });
+
+describe('cc-calendar form reset', () => {
+  it('fires input and change when it clears a date, and nothing when there is none', async () => {
+    const el = await render('<form><cc-calendar></cc-calendar></form>');
+    const events: string[] = [];
+    const form = document.querySelector('form')!;
+    for (const type of ['input', 'change']) form.addEventListener(type, () => events.push(`${type}:${el.value}`));
+    form.reset();
+    expect(events).toEqual([]);
+    el.value = '2026-12-01';
+    await el.updateComplete;
+    form.reset();
+    expect(events).toEqual(['input:', 'change:']);
+  });
+});

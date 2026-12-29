@@ -20,7 +20,7 @@ const nextSort = {
  */
 export class CcTableHeader extends LitElement {
   /** @internal */
-  static shadowRootOptions = { ...LitElement.shadowRootOptions, delegatesFocus: true };
+  static shadowRootOptions: ShadowRootInit = { ...LitElement.shadowRootOptions, delegatesFocus: true };
 
   static properties = {
     sort: { type: String, reflect: true },

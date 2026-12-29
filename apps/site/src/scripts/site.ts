@@ -6,9 +6,16 @@ document.addEventListener('click', async (e) => {
 
   const copy = target.closest<HTMLElement>('[data-copy]');
   if (copy) {
-    await navigator.clipboard?.writeText(copy.dataset.copy!);
-    copy.dataset.copied = '';
-    setTimeout(() => delete copy.dataset.copied, 1600);
+    const status = document.querySelector('[data-copy-status]')!;
+    status.textContent = '';
+    try {
+      await navigator.clipboard.writeText(copy.dataset.copy!);
+      copy.dataset.copied = '';
+      setTimeout(() => delete copy.dataset.copied, 1600);
+      status.textContent = 'Copied';
+    } catch {
+      status.textContent = 'Could not copy. Select the text and copy it instead.';
+    }
   }
 
   const tab = target.closest('cc-tab');
