@@ -120,6 +120,8 @@ export class CcTableHeader extends LitElement {
       }
       button {
         cursor: pointer;
+        transition: var(--cc-motion-fast) var(--cc-motion-ease);
+        transition-property: background-color;
       }
       button:hover {
         background: var(--cc-surface-surface-highlight-transparent);

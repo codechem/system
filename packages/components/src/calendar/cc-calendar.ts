@@ -431,6 +431,8 @@ export class CcCalendar extends LitElement {
         line-height: var(--cc-line-height-label-m);
         font-variation-settings: 'YOPQ' 300;
         cursor: pointer;
+        transition: var(--cc-motion-fast) var(--cc-motion-ease);
+        transition-property: background-color, color;
       }
       .chip {
         justify-content: space-between;
@@ -447,6 +449,9 @@ export class CcCalendar extends LitElement {
       }
       .chip:disabled {
         cursor: not-allowed;
+      }
+      .expand {
+        transition: transform var(--cc-motion-base) var(--cc-motion-ease);
       }
       .expand::before {
         display: block;
@@ -534,6 +539,8 @@ export class CcCalendar extends LitElement {
         line-height: var(--cc-line-height-label-l);
         font-variation-settings: 'YOPQ' 300;
         cursor: pointer;
+        transition: var(--cc-motion-fast) var(--cc-motion-ease);
+        transition-property: background-color, color, opacity;
       }
       .cell button:hover {
         background: var(--cc-surface-surface-highlight-transparent);

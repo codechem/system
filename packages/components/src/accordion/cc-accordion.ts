@@ -122,13 +122,41 @@ export class CcAccordion extends LitElement {
 
       .chevron {
         font-size: var(--_icon);
+        transition: transform var(--cc-motion-slow) var(--cc-motion-ease);
       }
       details[open] .chevron {
         transform: rotate(180deg);
       }
 
       .content {
+        min-height: 0;
+      }
+      .body {
         padding-top: var(--cc-gap-gap-1);
+      }
+
+      details::details-content {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: 0fr;
+        transition: var(--cc-motion-slow) var(--cc-motion-ease);
+        transition-property: grid-template-rows, content-visibility;
+        transition-behavior: allow-discrete;
+      }
+      details[open]::details-content {
+        grid-template-rows: 1fr;
+      }
+      details:not([open]) .content {
+        overflow: clip;
+      }
+      details[open] .content {
+        animation: clip-content var(--cc-motion-slow);
+      }
+      @keyframes clip-content {
+        from,
+        to {
+          overflow: clip;
+        }
       }
     `,
   ];
@@ -142,7 +170,7 @@ export class CcAccordion extends LitElement {
         </span>
         <span class="material-icon chevron" aria-hidden="true">expand_more</span>
       </summary>
-      <div class="content"><slot></slot></div>
+      <div class="content"><div class="body"><slot></slot></div></div>
     </details>`;
   }
 }

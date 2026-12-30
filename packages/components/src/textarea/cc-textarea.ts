@@ -173,8 +173,10 @@ export class CcTextarea extends LitElement {
         padding: var(--cc-padding-padding-1) var(--cc-padding-padding-1-5);
         border-radius: var(--cc-radius);
         background-color: var(--cc-surface-surface-2);
-        background-image: linear-gradient(var(--_bg-hover), var(--_bg-hover));
-        box-shadow: inset 0 0 0 2px var(--_stroke);
+        box-shadow:
+          inset 0 0 0 2px var(--_stroke),
+          inset 0 0 0 100vmax var(--_bg-hover);
+        transition: box-shadow var(--cc-motion-fast) var(--cc-motion-ease);
       }
       .root:not(.disabled) .field:hover {
         --_bg-hover: var(--cc-surface-surface-highlight-transparent);

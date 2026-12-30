@@ -102,7 +102,7 @@ const preview: Preview = {
           'Guides',
           ['Framework integration', 'Forms and events', 'Styling and theming'],
           'Foundations',
-          ['Tokens', 'Icons'],
+          ['Tokens', 'Icons', 'Motion'],
           'Components',
         ],
       },

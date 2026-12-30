@@ -118,6 +118,7 @@ export class CcCheckbox extends LitElement {
       flex: none;
       width: var(--_box);
       height: var(--_box);
+      transition: opacity var(--cc-motion-fast) var(--cc-motion-ease);
     }
 
     input {
@@ -128,28 +129,38 @@ export class CcCheckbox extends LitElement {
       cursor: inherit;
     }
 
-    .material-icon {
+    .icons {
       position: relative;
-      overflow: visible;
-      clip-path: inset(-2px);
+      display: grid;
       font-size: var(--_icon);
       color: var(--_color);
+      transition: color var(--cc-motion-fast) var(--cc-motion-ease);
     }
-    input:checked + .material-icon {
+    .material-icon {
+      grid-area: 1 / 1;
+      transition: var(--cc-motion-base) var(--cc-motion-ease);
+      transition-property: opacity, filter;
+    }
+    input:not(:checked) + .icons .on,
+    input:checked + .icons .off {
+      opacity: 0;
+      filter: blur(var(--cc-motion-blur));
+    }
+    input:checked + .icons {
       --_color: var(--cc-accent-high-contrast);
       --_color-hover: var(--cc-accent-low-contrast);
     }
-    input:focus-visible:not(:checked) + .material-icon {
+    input:focus-visible:not(:checked) + .icons {
       --_color: var(--cc-border-low-contrast);
     }
-    label:hover .material-icon {
+    label:hover .icons {
       color: var(--_color-hover);
     }
     label:active .box {
       opacity: 0.7;
     }
 
-    input:focus-visible + .material-icon::after {
+    input:focus-visible + .icons::after {
       content: '';
       position: absolute;
       inset: calc(1em / 24);
@@ -161,13 +172,13 @@ export class CcCheckbox extends LitElement {
       cursor: not-allowed;
       color: var(--cc-text-disabled);
     }
-    :host(:disabled) input + .material-icon {
+    :host(:disabled) input + .icons {
       --_color: var(--cc-border-lowest-contrast);
     }
-    :host(:disabled) input:checked + .material-icon {
+    :host(:disabled) input:checked + .icons {
       --_color: var(--cc-accent-lowest-contrast);
     }
-    :host(:disabled) label:hover .material-icon {
+    :host(:disabled) label:hover .icons {
       color: var(--_color);
     }
     :host(:disabled) label:active .box {
@@ -187,7 +198,10 @@ export class CcCheckbox extends LitElement {
           @input=${this.handleInput}
           @change=${this.handleChange}
         />
-        <span class="material-icon" aria-hidden="true">${this.checked ? 'check_box' : 'check_box_outline_blank'}</span>
+        <span class="icons" aria-hidden="true">
+          <span class="material-icon off">check_box_outline_blank</span>
+          <span class="material-icon on">check_box</span>
+        </span>
       </span>
       <slot></slot>
     </label>`;

@@ -229,7 +229,7 @@ describe('cc-radio', () => {
   it('keeps the icon ligature out of the name and is named by aria-label without text', async () => {
     await render(`<cc-radio-group><cc-radio value="a" aria-label="Option A"></cc-radio></cc-radio-group>`);
     await expect.element(page.getByRole('radio', { name: 'Option A', exact: true })).toBeVisible();
-    expect(icon(radio('a')).getAttribute('aria-hidden')).toBe('true');
+    expect(icon(radio('a')).closest('[aria-hidden="true"]')).not.toBeNull();
   });
 
   it('shows a focus ring on keyboard focus', async () => {
@@ -237,7 +237,7 @@ describe('cc-radio', () => {
     await document.querySelector<CcRadioGroup>('cc-radio-group')!.updateComplete;
     document.querySelector('button')!.focus();
     await userEvent.tab();
-    const ring = getComputedStyle(icon(radio('email')), '::after');
+    const ring = getComputedStyle(icon(radio('email')).parentElement!, '::after');
     expect(ring.outlineStyle).toBe('solid');
     expect(ring.outlineColor).toBe(tokenColor('--cc-border-focus'));
   });

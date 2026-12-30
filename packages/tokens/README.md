@@ -61,8 +61,29 @@ Because of the layer, any unlayered CSS of yours overrides these values without 
 | Radius | `--cc-radius`, `--cc-radius-sm`, `--cc-radius-lg`, `--cc-round` |
 | Brand | `--cc-brand-main`, `--cc-brand-light` (what the accent colours point at) |
 | Icon sizes | `--cc-icon-sm`, `--cc-icon-md` |
+| Motion | `--cc-motion-fast`, `--cc-motion-base`, `--cc-motion-slow`, `--cc-motion-ease`, `--cc-motion-blur` |
 
 Prefer the semantic tokens (surface, text, border, accent, …) over the palette. The full list is in `dist/tokens.css`.
+
+### Motion
+
+`fast` (100ms) is for hover and press, `base` (150ms) for toggles and selection, `slow` (300ms) for things that open, close or resize. All three durations are `0ms` when the user prefers reduced motion, so anything built on them turns itself off. `--cc-motion-ease` is the easing of all of them, and `--cc-motion-blur` (2px) is how much the Checkbox and Radio icons blur as they swap; `0px` gives a plain crossfade. They are not Figma variables; they are defined in `scripts/build-modes.mjs`.
+
+To change them, override them for the whole page, one component or one container:
+
+```css
+@media (prefers-reduced-motion: no-preference) {
+  :root {
+    --cc-motion-fast: 80ms;
+    --cc-motion-slow: 400ms;
+  }
+  cc-accordion {
+    --cc-motion-slow: 500ms;
+  }
+}
+```
+
+Keep the media query. Without it, your values also replace the `0ms` for people who prefer reduced motion.
 
 ## Modes
 

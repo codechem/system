@@ -321,6 +321,30 @@ test('documented dialog and chip examples respond to their actions', async () =>
   }
 });
 
+test('the motion playground changes the components and shows the CSS to copy', async () => {
+  const browser = await chromium.launch();
+  try {
+    const page = await browser.newPage();
+    await page.goto(`${base}/iframe.html?id=foundations-motion--docs&viewMode=docs`);
+    const duration = () =>
+      page
+        .locator('.cc-motion-stage cc-switch')
+        .evaluate((element) => getComputedStyle(element.shadowRoot.querySelector('.thumb')).transitionDuration);
+    assert.equal(await duration(), '0.15s');
+    await page.getByRole('slider', { name: 'Base' }).fill('900');
+    assert.equal(await duration(), '0.9s');
+    assert.match(await page.locator('.cc-motion pre').innerText(), /prefers-reduced-motion[\s\S]*--cc-motion-base: 900ms;/);
+    await page.getByRole('button', { name: 'Open dialog', exact: true }).click();
+    await page.getByRole('dialog', { name: 'Dialog' }).waitFor();
+    await page.getByRole('button', { name: 'Close', exact: true }).click();
+    await page.getByRole('dialog', { name: 'Dialog' }).waitFor({ state: 'hidden' });
+    await page.getByRole('button', { name: 'Reset', exact: true }).click();
+    assert.equal(await duration(), '0.15s');
+  } finally {
+    await browser.close();
+  }
+});
+
 test('numeric controls document their callable validation API', async () => {
   const browser = await chromium.launch();
   try {

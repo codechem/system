@@ -23,6 +23,10 @@ for (const [, name, value, comment] of defaults.matchAll(/^\s*(--cc-[\w-]+):\s*(
   if (comment?.includes('Deprecated')) deprecated.add(name);
 }
 
+/** Motion tokens with their normal values; the 0ms values for reduced motion come later in the file. */
+export const motion: Record<string, string> = {};
+for (const [, name, value] of raw.matchAll(/(--cc-motion-[\w-]+):\s*(.+?);/g)) motion[name] ??= value;
+
 const resolve = (value: string, seen = new Set<string>()): string =>
   value.replace(/var\((--cc-[\w-]+)\)/g, (match, name: string) => {
     const next = declared.get(name);

@@ -22,7 +22,8 @@ export default defineConfig({
     },
     browser: {
       enabled: true,
-      provider: playwright(),
+      // Zero-length transitions, so tests can read styles right after a state change.
+      provider: playwright({ contextOptions: { reducedMotion: 'reduce' } }),
       headless: true,
       instances: [{ browser: 'chromium' }],
     },

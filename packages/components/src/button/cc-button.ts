@@ -153,6 +153,8 @@ export class CcButton extends LitElement {
       cursor: pointer;
       background: var(--_bg);
       color: var(--_fg);
+      transition: var(--cc-motion-fast) var(--cc-motion-ease);
+      transition-property: background-color, color, box-shadow, opacity;
     }
     button:hover {
       background: var(--_bg-hover);

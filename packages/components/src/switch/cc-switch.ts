@@ -147,6 +147,9 @@ export class CcSwitch extends LitElement {
       padding: var(--_inset-y) var(--_inset-x);
       border-radius: var(--cc-round);
       background: var(--cc-surface-surface-highlight);
+      transition:
+        background-color var(--cc-motion-base) var(--cc-motion-ease),
+        opacity var(--cc-motion-fast) var(--cc-motion-ease);
     }
 
     .thumb {
@@ -155,13 +158,15 @@ export class CcSwitch extends LitElement {
       height: var(--_thumb-h);
       border-radius: var(--cc-round);
       background: var(--cc-text-low-emphasis);
+      transition: var(--cc-motion-base) var(--cc-motion-ease);
+      transition-property: margin, background-color;
     }
 
     input:checked + .track {
-      justify-content: flex-end;
       background: var(--cc-accent-main);
     }
     input:checked + .track .thumb {
+      margin-inline-start: calc(var(--_w) - var(--_thumb-w) - 2 * var(--_inset-x));
       background: var(--cc-text-high-emphasis);
     }
 

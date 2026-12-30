@@ -321,6 +321,8 @@ export class CcTable<Row extends object = any> extends LitElement {
 
     tr.clickable {
       cursor: pointer;
+      transition: var(--cc-motion-fast) var(--cc-motion-ease);
+      transition-property: background-color;
     }
     tr.clickable:hover {
       background: var(--cc-surface-surface-1-transparent);
