@@ -170,16 +170,16 @@ describe('cc-text-input', () => {
 
   it('lightens the field on hover', async () => {
     const el = await render('<cc-text-input label="Name"></cc-text-input>');
-    const before = getComputedStyle(box(el)).backgroundImage;
+    const before = getComputedStyle(box(el)).boxShadow;
     await userEvent.hover(box(el));
-    expect(getComputedStyle(box(el)).backgroundImage).not.toBe(before);
+    expect(getComputedStyle(box(el)).boxShadow).not.toBe(before);
   });
 
   it('does not react to hover when disabled', async () => {
     const el = await render('<cc-text-input label="Name" disabled></cc-text-input>');
-    const before = getComputedStyle(box(el)).backgroundImage;
+    const before = getComputedStyle(box(el)).boxShadow;
     await userEvent.hover(box(el), { force: true });
-    expect(getComputedStyle(box(el)).backgroundImage).toBe(before);
+    expect(getComputedStyle(box(el)).boxShadow).toBe(before);
   });
 
   it('dims the whole component to 0.7 while pressed', async () => {

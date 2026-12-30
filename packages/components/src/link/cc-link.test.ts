@@ -60,9 +60,9 @@ describe('cc-link', () => {
 
   it('shows the underline only on hover', async () => {
     const el = await render('<cc-link href="/docs">Docs</cc-link>');
-    expect(underline(el).display).toBe('none');
+    expect(underline(el).opacity).toBe('0');
     await userEvent.hover(el);
-    expect(underline(el).display).toBe('block');
+    expect(underline(el).opacity).toBe('1');
     expect(parseFloat(underline(el).height)).toBeCloseTo(1.2, 1);
   });
 
@@ -127,7 +127,7 @@ describe('cc-link', () => {
     it('shows no underline on hover', async () => {
       const el = await render('<cc-link href="/docs" disabled>Docs</cc-link>');
       await userEvent.hover(el);
-      expect(underline(el).display).toBe('none');
+      expect(underline(el).opacity).toBe('0');
     });
   });
 });

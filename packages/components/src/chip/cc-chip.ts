@@ -175,8 +175,9 @@ export class CcChip extends LitElement {
         box-sizing: border-box;
         border-radius: var(--_radius);
         background-color: var(--_bg);
-        background-image: linear-gradient(var(--_overlay-now, transparent), var(--_overlay-now, transparent));
-        box-shadow: inset 0 0 0 1px var(--_stroke);
+        box-shadow:
+          inset 0 0 0 1px var(--_stroke),
+          inset 0 0 0 100vmax var(--_overlay-now, transparent);
         color: var(--_fg);
         font-family: var(--cc-typeface-typeface);
         font-weight: var(--cc-font-weight-regular);
@@ -184,9 +185,11 @@ export class CcChip extends LitElement {
         line-height: var(--cc-line-height-label-m);
         font-variation-settings: 'YOPQ' 300;
         white-space: nowrap;
+        transition: var(--cc-motion-fast) var(--cc-motion-ease);
+        transition-property: background-color, color, box-shadow, opacity;
       }
       :host([variant='filled']:not([selected])) .chip {
-        box-shadow: none;
+        box-shadow: inset 0 0 0 100vmax var(--_overlay-now, transparent);
       }
       .chip[data-leading] {
         --_pl: var(--_px-icon);
@@ -275,6 +278,8 @@ export class CcChip extends LitElement {
         margin-inline-end: var(--_px-icon);
         border-radius: var(--_radius);
         cursor: pointer;
+        transition: var(--cc-motion-fast) var(--cc-motion-ease);
+        transition-property: background-color;
       }
       .close:hover {
         background: var(--cc-surface-transparent-transparent-highlight-2);

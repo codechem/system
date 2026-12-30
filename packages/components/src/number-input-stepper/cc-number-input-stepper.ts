@@ -165,6 +165,7 @@ export class CcNumberInputStepper extends LitElement {
         font-family: var(--cc-typeface-typeface);
         font-variation-settings: 'YOPQ' 300;
         color: var(--cc-text-high-emphasis);
+        transition: opacity var(--cc-motion-fast) var(--cc-motion-ease);
       }
       .root:focus-within {
         --_stroke: var(--cc-border-focus);
@@ -195,6 +196,7 @@ export class CcNumberInputStepper extends LitElement {
           inset 0 var(--cc-unit-0-25x) 0 var(--_stroke),
           inset var(--cc-unit-0-25x) 0 0 var(--_stroke),
           inset 0 calc(var(--cc-unit-0-25x) * -1) 0 var(--_stroke);
+        transition: box-shadow var(--cc-motion-fast) var(--cc-motion-ease);
       }
       .field.has-leading {
         padding: var(--cc-padding-padding-1);
@@ -247,6 +249,8 @@ export class CcNumberInputStepper extends LitElement {
           inset 0 var(--cc-unit-0-25x) 0 var(--_stroke),
           inset calc(var(--cc-unit-0-25x) * -1) 0 0 var(--_stroke),
           inset 0 calc(var(--cc-unit-0-25x) * -1) 0 var(--_stroke);
+        transition: var(--cc-motion-fast) var(--cc-motion-ease);
+        transition-property: background-color, box-shadow;
       }
       .step {
         display: grid;

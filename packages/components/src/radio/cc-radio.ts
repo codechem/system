@@ -87,21 +87,32 @@ export class CcRadio extends LitElement {
         flex: none;
         width: var(--cc-unit-5x);
         height: var(--cc-unit-5x);
+        transition: opacity var(--cc-motion-fast) var(--cc-motion-ease);
       }
-      .material-icon {
+      .icons {
         position: relative;
-        overflow: visible;
-        clip-path: inset(-2px);
+        display: grid;
         font-size: var(--cc-icon-md);
         color: var(--_color);
+        transition: color var(--cc-motion-fast) var(--cc-motion-ease);
       }
-      :host(:hover) .material-icon {
+      .material-icon {
+        grid-area: 1 / 1;
+        transition: var(--cc-motion-base) var(--cc-motion-ease);
+        transition-property: opacity, filter;
+      }
+      :host(:not([checked])) .on,
+      :host([checked]) .off {
+        opacity: 0;
+        filter: blur(var(--cc-motion-blur));
+      }
+      :host(:hover) .icons {
         color: var(--_color-hover);
       }
       :host(:active) .box {
         opacity: 0.7;
       }
-      :host(:focus-visible) .material-icon::after {
+      :host(:focus-visible) .icons::after {
         content: '';
         position: absolute;
         inset: 0;
@@ -123,7 +134,10 @@ export class CcRadio extends LitElement {
 
   render() {
     return html`<span class="box">
-        <span class="material-icon" aria-hidden="true">${this.checked ? 'radio_button_checked' : 'radio_button_unchecked'}</span>
+        <span class="icons" aria-hidden="true">
+          <span class="material-icon off">radio_button_unchecked</span>
+          <span class="material-icon on">radio_button_checked</span>
+        </span>
       </span>
       <slot></slot>`;
   }

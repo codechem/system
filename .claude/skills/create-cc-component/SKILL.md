@@ -50,6 +50,12 @@ Read `packages/components/src/button/cc-button.ts`, `checkbox/cc-checkbox.ts`, `
   - Disabled is opacity 0.4 with `cursor: not-allowed`.
   - Focus is `:focus-visible` with `outline: 2px solid var(--cc-border-focus)`.
 
+### Motion
+
+- Animate state changes with `transition` and the motion tokens: `--cc-motion-fast` for hover and press, `--cc-motion-base` for toggles and selection, `--cc-motion-slow` for opening, closing and resizing, always with `--cc-motion-ease`. Don't copy Figma's prototype durations.
+- The tokens are 0ms under `prefers-reduced-motion`, so don't write that media query in a component.
+- Don't transition focus outlines. Gradients can't transition; use an inset `box-shadow` for a hover overlay.
+
 ### Icons
 
 - Use the Material Icons Round font, never inline SVG: `static styles = [iconStyles, css`...`]`, rendering `<span class="material-icon" aria-hidden="true">name</span>` sized with `font-size`.

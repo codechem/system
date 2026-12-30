@@ -88,6 +88,8 @@ export class CcListItem extends LitElement {
         padding: var(--_py) var(--cc-padding-padding-0-5) var(--_py) var(--_pl);
         border-radius: var(--cc-radius);
         background-color: var(--_bg);
+        transition: var(--cc-motion-fast) var(--cc-motion-ease);
+        transition-property: background-color, opacity;
         font-family: var(--cc-typeface-typeface);
         font-variation-settings: 'YOPQ' 300;
         color: var(--cc-text-high-emphasis);

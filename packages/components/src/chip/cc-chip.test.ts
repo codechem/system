@@ -314,7 +314,7 @@ describe('cc-chip', () => {
     it('uses the Figma colours for the filled chip', async () => {
       const el = await render('<cc-chip variant="filled">Label</cc-chip>');
       expect(style(el).backgroundColor).toBe(tokenColor('--cc-surface-surface-2'));
-      expect(style(el).boxShadow).toBe('none');
+      expect(style(el).boxShadow).not.toContain(tokenColor('--cc-border-medium-contrast'));
     });
 
     it('uses the Figma colours for a selected filled chip', async () => {
@@ -387,16 +387,16 @@ describe('cc-chip', () => {
       el.selected = true;
       await el.updateComplete;
       expect(style(el).backgroundColor).not.toBe('rgba(0, 0, 0, 0)');
-      const resting = style(el).backgroundImage;
+      const resting = style(el).boxShadow;
       await userEvent.hover(body(el));
-      expect(style(el).backgroundImage).not.toBe(resting);
+      expect(style(el).boxShadow).not.toBe(resting);
     });
 
     it('fills an input chip on keyboard focus', async () => {
       const el = await render('<cc-chip type="input">Label</cc-chip>');
-      const resting = style(el).backgroundImage;
+      const resting = style(el).boxShadow;
       await userEvent.tab();
-      expect(style(el).backgroundImage).not.toBe(resting);
+      expect(style(el).boxShadow).not.toBe(resting);
     });
 
     it('is dimmed to 0.4 when disabled', async () => {

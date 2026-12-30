@@ -126,6 +126,11 @@ export class CcTab extends LitElement {
       font-variation-settings: 'YOPQ' 300;
       white-space: nowrap;
       cursor: pointer;
+      transition:
+        color var(--cc-motion-base) var(--cc-motion-ease),
+        box-shadow var(--cc-motion-base) var(--cc-motion-ease),
+        background-color var(--cc-motion-fast) var(--cc-motion-ease),
+        opacity var(--cc-motion-fast) var(--cc-motion-ease);
     }
     button:hover:not(:disabled) {
       background: var(--cc-surface-surface-2);

@@ -105,16 +105,16 @@ describe('cc-textarea', () => {
 
   it('lightens the field on hover', async () => {
     const el = await render('<cc-textarea label="Label"></cc-textarea>');
-    const before = getComputedStyle(part(el, '.field')).backgroundImage;
+    const before = getComputedStyle(part(el, '.field')).boxShadow;
     await userEvent.hover(part(el, '.field'));
-    expect(getComputedStyle(part(el, '.field')).backgroundImage).not.toBe(before);
+    expect(getComputedStyle(part(el, '.field')).boxShadow).not.toBe(before);
   });
 
   it('does not react to hover when disabled', async () => {
     const el = await render('<cc-textarea label="Label" disabled></cc-textarea>');
-    const before = getComputedStyle(part(el, '.field')).backgroundImage;
+    const before = getComputedStyle(part(el, '.field')).boxShadow;
     await userEvent.hover(part(el, '.field'), { force: true });
-    expect(getComputedStyle(part(el, '.field')).backgroundImage).toBe(before);
+    expect(getComputedStyle(part(el, '.field')).boxShadow).toBe(before);
   });
 
   it('draws the focus stroke inside the field on focus', async () => {

@@ -97,6 +97,8 @@ export class CcLink extends LitElement {
         font-variation-settings: 'YOPQ' 300;
         text-decoration: none;
         cursor: pointer;
+        transition: var(--cc-motion-fast) var(--cc-motion-ease);
+        transition-property: color, opacity;
       }
       a:active {
         color: var(--cc-accent-main);
@@ -112,16 +114,17 @@ export class CcLink extends LitElement {
       }
       .label::after {
         content: '';
-        display: none;
+        opacity: 0;
         position: absolute;
         inset-inline: 0;
         bottom: calc(var(--_underline) / -2);
         height: var(--_underline);
         background: currentColor;
+        transition: opacity var(--cc-motion-fast) var(--cc-motion-ease);
       }
       a:hover .label::after,
       a:active .label::after {
-        display: block;
+        opacity: 1;
       }
 
       .icon {
@@ -143,7 +146,7 @@ export class CcLink extends LitElement {
         color: var(--cc-accent-high-contrast);
       }
       :host([disabled]) .label::after {
-        display: none;
+        opacity: 0;
       }
     `,
   ];

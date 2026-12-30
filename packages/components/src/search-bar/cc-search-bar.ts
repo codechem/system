@@ -135,6 +135,7 @@ export class CcSearchBar extends LitElement {
         font-family: var(--cc-typeface-typeface);
         font-variation-settings: 'YOPQ' 300;
         color: var(--cc-text-high-emphasis);
+        transition: opacity var(--cc-motion-fast) var(--cc-motion-ease);
       }
 
       .field {
@@ -148,6 +149,8 @@ export class CcSearchBar extends LitElement {
         border-radius: var(--cc-radius);
         background-color: var(--cc-surface-surface-2);
         box-shadow: inset 0 0 0 2px var(--_stroke);
+        transition: var(--cc-motion-fast) var(--cc-motion-ease);
+        transition-property: background-color, box-shadow;
       }
       .root:not(.disabled) .field:hover {
         background-color: var(--_bg-hover);

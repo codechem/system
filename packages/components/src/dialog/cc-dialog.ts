@@ -118,6 +118,27 @@ export class CcDialog extends LitElement {
       font-family: var(--cc-typeface-typeface);
       font-variation-settings: 'YOPQ' 300;
     }
+    dialog,
+    dialog::backdrop {
+      opacity: 0;
+      transition: var(--cc-motion-slow) var(--cc-motion-ease);
+      transition-property: opacity, display, overlay;
+      transition-behavior: allow-discrete;
+    }
+    dialog[open],
+    dialog[open]::backdrop {
+      opacity: 1;
+    }
+    @starting-style {
+      dialog[open],
+      dialog[open]::backdrop {
+        opacity: 0;
+      }
+    }
+    dialog:not([open]),
+    dialog:not([open])::backdrop {
+      pointer-events: none;
+    }
     dialog:focus-visible {
       outline: none;
     }

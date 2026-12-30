@@ -33,4 +33,26 @@ appendFileSync(
   `\n:root {\n  --cc-color-scheme: dark;\n}\n\n${modes['color-light']} {\n  --cc-color-scheme: light;\n}\n`,
 );
 
+// Not Figma variables: Figma stores motion on prototype links. Zero durations turn every transition off.
+appendFileSync(
+  'dist/tokens.css',
+  `
+:root {
+  --cc-motion-fast: 100ms;
+  --cc-motion-base: 150ms;
+  --cc-motion-slow: 300ms;
+  --cc-motion-ease: ease-out;
+  --cc-motion-blur: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --cc-motion-fast: 0ms;
+    --cc-motion-base: 0ms;
+    --cc-motion-slow: 0ms;
+  }
+}
+`,
+);
+
 rmSync('dist/modes', { recursive: true, force: true });

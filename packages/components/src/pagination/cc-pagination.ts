@@ -128,6 +128,8 @@ export class CcPagination extends LitElement {
         font-weight: var(--cc-font-weight-semi-bold);
         font-variation-settings: 'YOPQ' 300;
         cursor: pointer;
+        transition: var(--cc-motion-fast) var(--cc-motion-ease);
+        transition-property: background-color, color, opacity;
       }
       button:hover {
         background: var(--cc-surface-surface-highlight-transparent);

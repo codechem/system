@@ -148,9 +148,28 @@ export class CcNavigationDrawer extends LitElement {
         min-height: 100%;
         padding: var(--cc-padding-padding-1);
         background: var(--cc-surface-surface-2);
+        transition: width var(--cc-motion-slow) var(--cc-motion-ease);
       }
       :host([collapsed]) {
         width: 64px;
+      }
+      :host(:not([collapsed])) {
+        animation: clip-drawer var(--cc-motion-slow);
+      }
+      :host(:not([collapsed])) .drawer {
+        animation: hold-width var(--cc-motion-slow);
+      }
+      @keyframes clip-drawer {
+        from,
+        to {
+          overflow-x: clip;
+        }
+      }
+      @keyframes hold-width {
+        from,
+        to {
+          min-width: calc(256px - 2 * var(--cc-padding-padding-1));
+        }
       }
       :host([hidden]) {
         display: none;
@@ -218,6 +237,11 @@ export class CcNavigationDrawer extends LitElement {
         text-align: left;
         text-decoration: none;
         cursor: pointer;
+        transition:
+          padding var(--cc-motion-slow) var(--cc-motion-ease),
+          background-color var(--cc-motion-fast) var(--cc-motion-ease),
+          color var(--cc-motion-fast) var(--cc-motion-ease),
+          opacity var(--cc-motion-fast) var(--cc-motion-ease);
       }
       .collapse:hover {
         background: var(--cc-surface-surface-1);
@@ -265,6 +289,7 @@ export class CcNavigationDrawer extends LitElement {
       }
       .chevron {
         margin-left: auto;
+        transition: transform var(--cc-motion-base) var(--cc-motion-ease);
       }
       .sub .item {
         color: var(--cc-text-medium-emphasis);
@@ -303,8 +328,10 @@ export class CcNavigationDrawer extends LitElement {
       :host([collapsed]) .item,
       :host([collapsed]) .sub .item,
       :host([collapsed]) .collapse {
-        justify-content: center;
         padding: var(--cc-padding-padding-1-5);
+      }
+      :host([collapsed]) .collapse {
+        justify-content: flex-end;
       }
     `,
   ];

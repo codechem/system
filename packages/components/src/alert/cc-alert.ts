@@ -151,6 +151,8 @@ export class CcAlert extends LitElement {
       color: inherit;
       font: inherit;
       cursor: pointer;
+      transition: var(--cc-motion-fast) var(--cc-motion-ease);
+      transition-property: background-color;
     }
     ::slotted(button[slot='action']) {
       padding: var(--cc-padding-padding-0-5) var(--cc-padding-padding-1-5);

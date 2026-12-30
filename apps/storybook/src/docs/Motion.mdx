@@ -1,0 +1,88 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { motion } from '../tokens';
+import { MotionPlayground } from './MotionPlayground';
+import './docs.css';
+
+<Meta title="Foundations/Motion" />
+
+# Motion
+
+The components animate their state changes with five tokens. Change the tokens to change the motion; no component has its own setting.
+
+## Try it
+
+Move a slider, then use the components below it. The CSS for your changes appears underneath.
+
+<MotionPlayground />
+
+## Tokens
+
+<table className="cc-docs-table">
+  <thead>
+    <tr>
+      <th>Token</th>
+      <th>Default</th>
+      <th>Used for</th>
+    </tr>
+  </thead>
+  <tbody>
+    {[
+      ['--cc-motion-fast', 'Hover, press and focus on every interactive component'],
+      ['--cc-motion-base', 'Checkbox, Radio, Switch, Tab selection, small arrows'],
+      ['--cc-motion-slow', 'Accordion, Dialog, collapsing the Navigation Drawer'],
+      ['--cc-motion-ease', 'The easing of all of them'],
+      ['--cc-motion-blur', 'How much the Checkbox and Radio icons blur as they swap; 0px is a plain crossfade'],
+    ].map(([name, use]) => (
+      <tr key={name}>
+        <td>
+          <code>{name}</code>
+        </td>
+        <td>{motion[name]}</td>
+        <td>{use}</td>
+      </tr>
+    ))}
+  </tbody>
+</table>
+
+## Change it for the whole app
+
+```css
+@media (prefers-reduced-motion: no-preference) {
+  :root {
+    --cc-motion-fast: 80ms;
+    --cc-motion-slow: 400ms;
+    --cc-motion-ease: cubic-bezier(0.2, 0, 0, 1);
+  }
+}
+```
+
+Keep the media query. The tokens become `0ms` for people who prefer reduced motion, and an override without it replaces that too.
+
+## Change it for one component or area
+
+The tokens inherit, so set them on a component or a container:
+
+```css
+@media (prefers-reduced-motion: no-preference) {
+  cc-accordion {
+    --cc-motion-slow: 500ms;
+  }
+}
+
+/* No hover fades here. Turning motion off needs no media query. */
+.dense-table {
+  --cc-motion-fast: 0ms;
+}
+```
+
+## Use it in your own CSS
+
+```css
+.card {
+  transition: background-color var(--cc-motion-fast) var(--cc-motion-ease);
+}
+```
+
+## Browser differences
+
+The Dialog fades out only in browsers that can keep a closing dialog on top of the page, such as Chrome and Edge. In Firefox and Safari it closes at once. Safari also closes the Accordion at once. Both still animate when they open.
